@@ -7,7 +7,7 @@
 <style>
 /* VOICE: verspielt, ein Handheld-Spiel für Klasse 9, klar lesbar
    IDEA: eine rote Handheld-Konsole mit Bildschirm, Steuerkreuz und A-Knopf
-   PICTURE: Schulgelände in Vogelperspektive aus Pixelblöcken, Figuren im Blockstil
+   PICTURE: Schulgelände, Festival und Backstage in Vogelperspektive aus Pixelblöcken
    COLOUR and TYPE: Konsolenrot, Bildschirm-Anthrazit, Gelb als Akzent; Pixelify Sans + Nunito
    LAYOUT: HUD oben, Bildschirm füllt die Mitte, Steuerung unten; im Kampf wird der Bildschirm groß */
 :root{color-scheme:light;--red:#cf3a42;--dark:#24263a;--ink:#1d1f2e;--acc:#ffd23f;--ok:#25a04c;--bad:#d63c3c;--xp:#4fb3ff}
@@ -15,12 +15,15 @@
 html,body{height:100%;margin:0}
 body{background:radial-gradient(circle at 50% 0,#e2525a,#6e1820 75%);font:16px/1.45 Nunito,system-ui,sans-serif;color:var(--ink);overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 button{font:inherit;cursor:pointer;touch-action:manipulation}
-button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 #app{height:100dvh;max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:8px;padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom));background:linear-gradient(#d8434b,#b02b34);box-shadow:0 20px 60px rgba(0,0,0,.45)}
 .hud{display:flex;align-items:center;gap:10px;color:#fff;font-family:'Pixelify Sans',monospace;font-size:15px;min-height:44px}
 .hud canvas{width:40px;height:40px;image-rendering:pixelated;background:rgba(0,0,0,.18);border-radius:8px}
 .hud .grow{flex:1;display:flex;flex-direction:column;gap:3px}
-.hud .row{display:flex;justify-content:space-between;gap:10px;white-space:nowrap}
+.hud .row{display:flex;justify-content:space-between;gap:6px;white-space:nowrap;font-size:14px}
+@media (max-width:400px){.hud .row{font-size:12.5px}}
+#sndBtn{width:44px;height:44px;border:0;border-radius:10px;background:var(--dark);color:#fff;font-size:20px;flex:none}
+#sndBtn.off{opacity:.45;text-decoration:line-through}
 .hpbar{height:8px;background:rgba(0,0,0,.35);border-radius:4px;overflow:hidden}
 .hpbar i{display:block;height:100%;width:100%;background:#5be37d;transition:width .4s}
 .xpbar{height:5px;background:rgba(0,0,0,.35);border-radius:3px;overflow:hidden}
@@ -34,41 +37,47 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .dlg::after{content:"\25BC";position:absolute;right:12px;bottom:4px;font-size:12px;color:var(--red);animation:bl 1s steps(2) infinite}
 @keyframes bl{50%{opacity:0}}
 [hidden]{display:none!important}
-.pad{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:2px 8px 4px;touch-action:none}
-.dpad{display:grid;grid-template-columns:repeat(3,50px);grid-template-rows:repeat(3,50px);flex:none}
-.dpad button{border:0;background:var(--dark);color:#9aa0c3;font-size:20px;box-shadow:0 4px 0 #11121c}
+.pad{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:2px 6px 4px;touch-action:none}
+.dpad{display:grid;grid-template-columns:repeat(3,46px);grid-template-rows:repeat(3,46px);flex:none}
+.dpad button{border:0;background:var(--dark);color:#9aa0c3;font-size:19px;box-shadow:0 4px 0 #11121c}
 .dpad button:active,.dpad button.on{transform:translateY(3px);box-shadow:0 1px 0 #11121c;color:#fff}
 .dpad .u{grid-area:1/2;border-radius:10px 10px 0 0}.dpad .l{grid-area:2/1;border-radius:10px 0 0 10px}
 .dpad .r{grid-area:2/3;border-radius:0 10px 10px 0}.dpad .d{grid-area:3/2;border-radius:0 0 10px 10px}
 .dpad .c{grid-area:2/2;background:var(--dark);pointer-events:none;box-shadow:0 4px 0 #11121c}
-.mid{display:flex;flex-direction:column;gap:7px;width:92px}
-.mid button{position:relative;min-height:40px;border:0;border-radius:20px;background:#8f222b;color:#fff;font-family:'Pixelify Sans';font-size:15px;box-shadow:0 3px 0 #5e141b}
+.mid{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;max-width:190px}
+.mid button{position:relative;min-height:44px;border:0;border-radius:12px;background:#8f222b;color:#fff;font-family:'Pixelify Sans';font-size:14px;box-shadow:0 3px 0 #5e141b;padding:0 4px}
 .mid button:active{transform:translateY(2px);box-shadow:0 1px 0 #5e141b}
-.mid button.off{opacity:.55;text-decoration:line-through}
-.dot{position:absolute;top:-6px;right:-4px;min-width:22px;height:22px;border-radius:11px;background:var(--acc);color:var(--dark);font-size:13px;line-height:22px;padding:0 5px;animation:pop 1s ease-in-out infinite}
+.dot{position:absolute;top:-7px;right:-5px;min-width:22px;height:22px;border-radius:11px;background:var(--acc);color:var(--dark);font-size:13px;line-height:22px;padding:0 5px;animation:pop 1s ease-in-out infinite}
 @keyframes pop{50%{transform:scale(1.15)}}
 .side{display:flex;flex-direction:column;align-items:center;gap:4px;color:#ffe3e5;font-size:12px;text-align:center;flex:none}
-.abtn{width:68px;height:68px;border-radius:50%;border:0;background:var(--acc);color:var(--dark);font-family:'Pixelify Sans';font-size:26px;box-shadow:0 5px 0 #b8901a}
+.abtn{width:62px;height:62px;border-radius:50%;border:0;background:var(--acc);color:var(--dark);font-family:'Pixelify Sans';font-size:25px;box-shadow:0 5px 0 #b8901a}
 .abtn:active{transform:translateY(4px);box-shadow:0 1px 0 #b8901a}
 #app.inbattle .pad{display:none}
 /* Kampf */
 .battle{position:absolute;inset:0;display:flex;flex-direction:column;background:#f4f1e6;overflow:auto;z-index:4}
 .arena{position:relative;flex:1;min-height:210px;background:linear-gradient(#9fd8f7 0 52%,#7ccf5a 52% 100%)}
 .arena.south{background:linear-gradient(#ffd6a0 0 52%,#c9b48a 52% 100%)}
+.arena.fest{background:linear-gradient(#ffb2d0 0 30%,#ffd98a 52%,#e5c37a 52% 100%)}
+.arena.stage{background:linear-gradient(#1b1438 0 52%,#3a2f55 52% 100%)}
 .arena.boss{background:linear-gradient(#4b2a4f 0 52%,#8a5a3b 52% 100%)}
+.arena.final{background:radial-gradient(circle at 70% 20%,#ffd23f 0 8%,transparent 9%),linear-gradient(#120a24 0 52%,#3d1a4f 52% 100%)}
 .arena::before{content:"";position:absolute;inset:52% 0 0;background:repeating-linear-gradient(90deg,transparent 0 16px,rgba(0,0,0,.05) 16px 32px)}
 .foe,.me{position:absolute;display:flex;align-items:flex-end;gap:10px}
 .foe{top:10px;right:10px;flex-direction:row-reverse;align-items:flex-start}
 .me{bottom:10px;left:10px}
 .spr{position:relative}
 .spr canvas{display:block;image-rendering:pixelated;width:96px;height:96px;position:relative;z-index:1}
-.spr canvas.s1{width:108px;height:108px}.spr canvas.s2{width:120px;height:120px}
+.spr canvas.s1{width:108px;height:108px}.spr canvas.s2{width:120px;height:120px}.spr canvas.big{width:124px;height:124px}
 .spr::after{content:"";position:absolute;left:4px;right:4px;bottom:-6px;height:16px;border-radius:50%;background:rgba(40,80,30,.35)}
 .plate{background:#fffdf5;border:3px solid var(--dark);border-radius:10px;padding:6px 10px;min-width:140px;font-family:'Pixelify Sans';font-size:15px;box-shadow:3px 3px 0 rgba(0,0,0,.2)}
 .plate small{display:block;font-family:Nunito;font-size:13px;color:#555}
 .plate .hpbar{background:#ddd;margin-top:4px}
 .plate .xpbar{background:#ddd;margin-top:3px}
 .foe .plate{margin-top:6px}
+.status{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.status i{font-style:normal;font-family:Nunito;font-size:12px;font-weight:800;padding:1px 6px;border-radius:10px;background:#3a3d5c;color:#fff}
+.toast{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);background:var(--bad);color:#fff;font-family:'Pixelify Sans';font-size:17px;padding:8px 14px;border-radius:10px;border:3px solid #fff;z-index:3;white-space:nowrap;animation:tst 1.6s forwards;pointer-events:none}
+@keyframes tst{0%{opacity:0;transform:translate(-50%,-30%)}12%,75%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0}}
 .hit{animation:hit .45s}
 @keyframes hit{20%,60%{transform:translateX(-6px);filter:brightness(2)}40%,80%{transform:translateX(6px)}}
 .lungeR{animation:lr .35s}@keyframes lr{50%{transform:translate(24px,-12px)}}
@@ -77,15 +86,24 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .qbox{background:#fffdf5;border-top:5px solid var(--dark);padding:12px 14px 14px}
 .qhead{display:flex;justify-content:space-between;align-items:center;font-family:'Pixelify Sans';color:var(--red);font-size:14px;margin-bottom:4px;gap:8px}
 .qhead button,.skbar button{border:2px solid var(--dark);background:#fff;border-radius:8px;min-height:36px;padding:0 10px;font-family:'Pixelify Sans';font-size:14px}
-.skbar{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+.skbar{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px;align-items:center}
 .skbar button{background:#eaf5ff;border-color:#2a6fb0;color:#1d4d7d}
-.skbar button:disabled{opacity:.4;cursor:default}
-.skbar span{font-size:13px;color:#555;align-self:center}
+.skbar button.sp{background:#fff1c2;border-color:#c48a00;color:#6b4b00}
+.skbar button.sp.armed{background:#ffd23f;animation:pop 1s infinite}
+.skbar button:disabled{opacity:.4;cursor:default;animation:none}
+.skbar span{font-size:13px;color:#555}
+.meter{display:inline-flex;gap:3px;vertical-align:middle;margin-left:4px}.meter b{width:10px;height:10px;border-radius:2px;background:#ddd}.meter b.on{background:#f0a800}
+.timer{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-family:'Pixelify Sans';font-size:14px;color:#5a2a2a}
+.timer .tb{flex:1;height:10px;background:#e3dccb;border-radius:5px;overflow:hidden}
+.timer .tb i{display:block;height:100%;width:100%;background:#ff8a3d}
+.timer.auto .tb i{background:#c0392b}
+.timer.low{animation:bl .5s steps(2) infinite}
 .qtext{font-size:18px;font-weight:800;margin:2px 0 10px;line-height:1.35}
 .gap{display:inline-block;min-width:3.2em;border-bottom:3px solid var(--red);text-align:center;color:var(--red)}
 .qtext .okw{color:var(--ok);border-color:var(--ok)}
-.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;transition:filter .3s}
 .opts.one{grid-template-columns:minmax(0,1fr)}
+.opts.fog{filter:blur(7px);pointer-events:none}
 .opts button{min-height:50px;padding:8px 10px;border:3px solid var(--dark);border-radius:10px;background:#fff;font-size:16px;font-weight:800;color:var(--ink);box-shadow:0 3px 0 var(--dark);text-align:center}
 .opts button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--dark)}
 .opts button.right{background:#d8f5df;border-color:var(--ok);box-shadow:0 3px 0 var(--ok)}
@@ -93,7 +111,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .opts button.gone{opacity:.25}
 .opts button:disabled{cursor:default}
 .fb{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:15px}
-.fb.ok{background:#e3f7e8;border:2px solid var(--ok)}.fb.no{background:#fde7e7;border:2px solid var(--bad)}.fb.tip{background:#fff6d6;border:2px solid #e0b100}
+.fb.ok{background:#e3f7e8;border:2px solid var(--ok)}.fb.no{background:#fde7e7;border:2px solid var(--bad)}.fb.tip{background:#fff6d6;border:2px solid #e0b100}.fb.sp{background:#f1e6ff;border:2px solid #7b3fd0}
 .fb strong{display:block;font-size:16px}
 .lvup{margin-top:8px;padding:8px 12px;border-radius:10px;background:#e4f2ff;border:2px solid var(--xp);font-family:'Pixelify Sans';font-size:16px;color:#1d4d7d}
 .go{display:block;width:100%;margin-top:10px;min-height:50px;border:0;border-radius:10px;background:var(--red);color:#fff;font-family:'Pixelify Sans';font-size:18px;box-shadow:0 4px 0 #8f2129}
@@ -135,28 +153,51 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .sk button:disabled{background:#555a77;color:#aab;box-shadow:none;cursor:default}
 .cont{display:block;width:100%;max-width:30em;margin:10px auto 0;padding:12px;border:0;border-radius:12px;background:var(--acc);color:var(--dark);font-family:'Pixelify Sans';font-size:18px;box-shadow:0 5px 0 #b8901a}
 .cont small{display:block;font-family:Nunito;font-size:13px}
-@media (max-width:380px){.dpad{grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,44px)}.mid{width:80px}.abtn{width:60px;height:60px}.card small{font-size:12px}.spr canvas{width:80px;height:80px}.spr canvas.s1{width:90px;height:90px}.spr canvas.s2{width:100px;height:100px}}
+.team{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:30em;margin:0 auto 12px}
+.team button{display:flex;flex-direction:column;align-items:center;gap:2px;width:64px;padding:6px 2px;border:3px solid transparent;border-radius:12px;background:rgba(255,255,255,.1);color:#fff;font-family:'Pixelify Sans';font-size:12px}
+.team button.on{border-color:var(--acc);background:rgba(255,210,63,.18)}
+.team canvas{width:40px;height:40px;image-rendering:pixelated}
+.coins{font-family:'Pixelify Sans';font-size:20px;color:var(--acc);margin:4px 0 10px}
+.shop{display:grid;gap:10px;max-width:30em;margin:0 auto;text-align:left}
+.sitem{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 12px;background:#fff;color:var(--ink);border-radius:14px;padding:10px 12px;box-shadow:0 4px 0 #0c0d16}
+.sitem canvas{grid-row:1/4;width:64px;height:64px;image-rendering:pixelated}
+.sitem b{font-family:'Pixelify Sans';font-size:18px}
+.sitem .ty{display:inline-block;font-size:12px;font-weight:800;color:#fff;border-radius:20px;padding:1px 8px;margin-left:6px;vertical-align:middle}
+.sitem small{font-size:13px;color:#444;line-height:1.35}
+.sitem button{grid-column:2;justify-self:start;min-height:44px;padding:0 16px;border:0;border-radius:10px;background:var(--acc);color:var(--dark);font-family:'Pixelify Sans';font-size:15px;box-shadow:0 3px 0 #b8901a;margin-top:4px}
+.sitem button:disabled{background:#c9c9d6;color:#666;box-shadow:none;cursor:default}
+.cont.alt{background:#fff;box-shadow:0 5px 0 #0c0d16}
+.codebox{display:block;width:100%;max-width:30em;margin:12px auto;padding:14px;border-radius:12px;border:3px solid var(--acc);background:#0f1020;color:var(--acc);font:700 20px/1.35 'Pixelify Sans',monospace;text-align:center;word-break:break-all;-webkit-user-select:all;user-select:all}
+textarea.codebox{min-height:96px;resize:none;color:#fff;-webkit-user-select:text;user-select:text;font-size:18px}
+.err{color:#ff9a9a;font-weight:800;min-height:1.4em}
+.okmsg{color:#8fe8a8;font-weight:800;min-height:1.4em}
+.btnrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:30em;margin:0 auto}
+.btnrow .go{margin:0}
+@media (max-width:370px){.dpad{grid-template-columns:repeat(3,42px);grid-template-rows:repeat(3,42px)}.abtn{width:56px;height:56px}.mid button{font-size:13px}.card small{font-size:12px}.spr canvas{width:80px;height:80px}.spr canvas.s1{width:90px;height:90px}.spr canvas.s2,.spr canvas.big{width:100px;height:100px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <div id="app">
   <div class="hud">
     <canvas id="hudMon" width="12" height="12"></canvas>
     <div class="grow">
-      <div class="row"><span>Lv <b id="hLv">1</b></span><span><b id="hScore">0</b> Punkte</span><span>Abz. <b id="hBadge">0</b>/8</span></div>
+      <div class="row"><span>Lv <b id="hLv">1</b></span><span><b id="hScore">0</b> P</span><span>Abz. <b id="hBadge">0</b>/<span id="hBadgeMax">21</span></span><span><b id="hCoins">0</b> Taler</span></div>
       <div class="hpbar" title="Lebenspunkte"><i id="hHp"></i></div>
       <div class="xpbar" title="Erfahrung"><i id="hXp"></i></div>
     </div>
+    <button id="sndBtn" aria-label="Ton an oder aus" aria-pressed="true">&#9835;</button>
   </div>
   <div class="screen" id="screen">
     <canvas id="cv"></canvas>
     <div class="dlg" id="dlg" hidden></div>
     <div class="battle" id="battle" hidden>
       <div class="arena" id="arena">
-        <div class="foe"><div class="spr"><canvas id="fSpr"></canvas></div><div class="plate"><span id="fName"></span><small id="fInfo"></small><div class="hpbar"><i id="fHp"></i></div></div></div>
+        <div class="foe"><div class="spr"><canvas id="fSpr"></canvas></div><div class="plate"><span id="fName"></span><small id="fInfo"></small><div class="hpbar"><i id="fHp"></i></div><div class="status" id="fStat"></div></div></div>
         <div class="me"><div class="spr"><canvas id="mSpr"></canvas></div><div class="plate"><span id="mName"></span><small id="mInfo"></small><div class="hpbar"><i id="mHp"></i></div><div class="xpbar"><i id="mXp"></i></div></div></div>
+        <div id="toastBox"></div>
       </div>
       <div class="qbox">
         <div class="qhead"><span id="qTopic">Simple Present</span><button id="flee" hidden>Fliehen</button></div>
+        <div class="timer" id="timer" hidden><span id="tLbl"></span><div class="tb"><i id="tFill"></i></div></div>
         <div class="skbar" id="skbar"></div>
         <div class="qtext" id="qText"></div>
         <div class="opts" id="opts"></div>
@@ -167,22 +208,45 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
       <h1>Grammon</h1>
       <p style="font-family:'Pixelify Sans';font-size:18px;color:#fff">Simple Present Edition</p><p style="font-size:13px">Mit Ton spielen: Handy nicht auf lautlos stellen.</p>
       <button class="cont" id="contBtn" hidden></button>
+      <button class="cont alt" id="codeStart">Mit Speichercode laden</button>
       <h2 id="newHead">Wähle dein Grammon</h2>
       <div class="cards" id="cards"></div>
       <ul class="howto">
-        <li>Lauf mit dem Steuerkreuz (oder Pfeiltasten / WASD) über das Schulgelände.</li>
-        <li>Im hohen Gras lauern wilde Grammon. Lauf gegen Trainer mit „!“, um sie herauszufordern.</li>
-        <li>Jede richtige Antwort ist ein Treffer und bringt Erfahrung. Falsche Antworten kosten Lebenspunkte.</li>
-        <li>Mit jedem Level bekommst du einen Skillpunkt. Ab Level 5 und 10 entwickelt sich dein Grammon.</li>
-        <li>8 Trainer, 8 Abzeichen: Ab 4 Abzeichen öffnet sich das Tor zum Neubau, mit 8 das Lehrerzimmer.</li>
-        <li>Heilen kannst du dich auf den roten Kreuzen. Dein Spielstand wird automatisch gespeichert.</li>
+        <li>Lauf mit dem Steuerkreuz (oder Pfeiltasten / WASD) über die Karte. Im hohen Gras lauern wilde Grammon.</li>
+        <li>Trainer mit „!“ fordern dich heraus. Manche laufen Streife: Wenn sie dich sehen, greifen sie an!</li>
+        <li>Jede richtige Antwort ist ein Treffer. Fehler, Countdowns und Konter kosten Lebenspunkte.</li>
+        <li>Bosse greifen von selbst an, während du überlegst, und haben Spezialattacken. Dein Grammon lädt mit richtigen Antworten eine eigene Spezialattacke auf.</li>
+        <li>4 Gebiete, 21 Trainer, 5 Bosse: Schulhof, Neubau & Sporthalle, Sunny Lake Festival und Backstage.</li><li>Neben dem Simple Present lernst du Wortschatz zu „special days and holidays“.</li><li>Sammle Grammotaler und hol dir im Grammon-Zentrum auf dem Schulhof bis zu 7 weitere Grammon, jedes mit eigenen Fähigkeiten und Skills.</li>
+        <li>„Speichern“ gibt dir einen Code. Mit „Laden“ geht es später weiter, auch auf einem anderen Gerät.</li>
       </ul>
     </div>
     <div class="ov" id="skills" hidden>
+      <h1 style="font-size:28px">Team & Skills</h1><p style="font-size:14px">Tippe ein Grammon an, um es ins Team-Feld zu schicken. Jedes Grammon hat einen eigenen Skillbaum.</p><div class="team" id="teamRow"></div>
       <div class="mcard"><canvas id="skSpr"></canvas><div style="flex:1"><b id="skName"></b><small id="skInfo"></small><div class="xpbar"><i id="skXp"></i></div><small id="skNext"></small></div></div>
       <div class="pts" id="skPts"></div>
       <div class="sklist" id="skList"></div>
       <button class="go" id="skClose" style="max-width:20em;margin:14px auto 0">Zurück</button>
+    </div>
+    <div class="ov" id="shopOv" hidden>
+      <h1 style="font-size:30px">Grammon-Zentrum</h1>
+      <p>Hier kannst du mit <b style="color:#fff">Grammotalern</b> neue Grammon in dein Team holen. Taler bekommst du für richtige Antworten und Siege.</p>
+      <div class="coins" id="shopCoins"></div>
+      <div class="shop" id="shopList"></div>
+      <button class="go" id="shopClose" style="max-width:20em;margin:14px auto 0">Zurück</button>
+    </div>
+    <div class="ov" id="saveOv" hidden>
+      <h1 style="font-size:32px">Speichern</h1>
+      <p>Dein Spielstand ist auf diesem Gerät gespeichert. Hier ist dein <b style="color:#fff">Speichercode</b>. Schreib ihn auf oder kopiere ihn. Mit „Laden“ kannst du damit später weiterspielen, auch auf einem anderen Gerät.</p>
+      <div class="codebox" id="saveCode"></div>
+      <div class="okmsg" id="copyMsg"></div>
+      <div class="btnrow"><button class="go" id="copyBtn">Code kopieren</button><button class="go alt" id="saveClose">Zurück</button></div>
+    </div>
+    <div class="ov" id="loadOv" hidden>
+      <h1 style="font-size:32px">Laden</h1>
+      <p>Gib deinen Speichercode ein. Groß- und Kleinschreibung ist egal.</p>
+      <textarea class="codebox" id="loadCode" placeholder="z. B. GRM1-…" spellcheck="false" autocomplete="off" autocapitalize="characters"></textarea>
+      <div class="err" id="loadErr"></div>
+      <div class="btnrow"><button class="go" id="loadBtn">Laden</button><button class="go alt" id="loadClose">Zurück</button></div>
     </div>
     <div class="ov" id="rules" hidden>
       <h1 style="font-size:32px">Regeln</h1>
@@ -197,12 +261,13 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
         <div><b>Fragen nach dem Subjekt</b> (Who …?) ohne do/does: <i>Who <b>makes</b> the best cakes?</i></div>
         <div><b>Signalwörter</b>: always, usually, often, sometimes, never, every day, on Mondays. Sie stehen <b>vor</b> dem Vollverb, aber <b>nach</b> be: <i>He is never late.</i></div>
         <div><b>Simple Present oder Progressive?</b> Gewohnheit (every day, usually) → Simple Present. Gerade jetzt (now, Look!, Listen!, at the moment) → <b>am/is/are + -ing</b>.</div>
+        <div><b>Special days & holidays</b>: birthday = Geburtstag · anniversary = Jahrestag · Christmas Eve = Heiligabend · Christmas Day = 1. Weihnachtstag · Boxing Day = 2. Weihnachtstag (GB) · carol = Weihnachtslied · Easter = Ostern · Easter egg hunt = Ostereiersuche · New Year's Eve = Silvester · Halloween: trick or treat, pumpkin = Kürbis, costume = Kostüm · Thanksgiving (USA) · Bonfire Night (GB, 5. November) · Valentine's Day · St Patrick's Day · Independence Day (USA) · Diwali · Eid · public holiday / bank holiday = Feiertag · celebrate = feiern · decorate = schmücken · wrap = einpacken · present / gift = Geschenk · invite = einladen · invitation = Einladung · candle = Kerze · fireworks = Feuerwerk · parade = Umzug · fall on = auf einen Tag fallen · Happy birthday! · Merry Christmas! · Happy New Year!</div>
       </div>
       <button class="go" id="rulesClose" style="max-width:20em;margin:14px auto 0">Zurück</button>
     </div>
     <div class="ov" id="end" hidden>
       <h1>Geschafft!</h1>
-      <p>Du hast Präsentus Rex besiegt und bist jetzt <b style="color:#fff">Simple-Present-Champion</b> der Schule.</p>
+      <p>Du hast Mister G. und Grammatikon auf der Hauptbühne besiegt und bist der <b style="color:#fff">wahre Simple-Present-Champion</b>!</p>
       <div class="stats">
         <div><strong id="eScore">0</strong>Punkte</div>
         <div><strong id="eAcc">0 %</strong>richtig</div>
@@ -223,9 +288,10 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
       <button class="d" data-d="down" aria-label="runter">&#9660;</button>
     </div>
     <div class="mid">
-      <button id="skillBtn">Skills<span class="dot" id="spDot" hidden>0</span></button>
+      <button id="skillBtn">Team<span class="dot" id="spDot" hidden>0</span></button>
       <button id="rulesBtn">Regeln</button>
-      <button id="sndBtn" aria-label="Ton an oder aus" aria-pressed="true">Ton &#9835;</button>
+      <button id="saveBtn">Speichern</button>
+      <button id="loadBtnPad">Laden</button>
     </div>
     <div class="side"><button class="abtn" id="aBtn" aria-label="A: weiter">A</button>weiter</div>
   </div>
@@ -233,7 +299,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 <script>
 {
 const $=id=>document.getElementById(id);
-const T=16,MW=34,MH=48;
+const T=16;
 
 /* ---------- Fragen: [Satz, Optionen, Index richtig, Erklärung] ---------- */
 const Q={
@@ -352,14 +418,68 @@ const Q={
 ["„Lisa plays volleyball.“ – ___ does Lisa play?",["What","Who","Where","When"],0,"Gefragt wird nach volleyball (einer Sache) → What."],
 ["Who ___ the best cakes in your family? – My grandma.",["makes","does make","make","do make"],0,"Frage nach dem Subjekt (Who …?) ohne do/does, aber mit -s."],
 ["Who ___ to school by bike?",["rides","does ride","ride","do ride"],0,"Frage nach dem Subjekt → kein does, Verb mit -s."]
+],
+7:[
+["On your ___, you get presents and a cake with candles.",["birthday","holiday","weekend","anniversary"],0,"birthday = Geburtstag."],
+["Children go from house to house and say „Trick or treat!“ on ___.",["Halloween","Easter","Christmas","New Year's Eve"],0,"Trick or treat = Süßes oder Saures → Halloween (31. Oktober)."],
+["At Easter, children look for coloured ___.",["eggs","pumpkins","candles","turkeys"],0,"Easter eggs = Ostereier, Easter egg hunt = Ostereiersuche."],
+["On ___, people watch fireworks at midnight.",["New Year's Eve","Easter Monday","Mother's Day","Boxing Day"],0,"New Year's Eve = Silvester."],
+["In the USA, many families eat turkey on ___.",["Thanksgiving","Halloween","Valentine's Day","Bonfire Night"],0,"Thanksgiving = Erntedankfest in den USA (4. Donnerstag im November)."],
+["On ___, people send cards with hearts to someone they love.",["Valentine's Day","Thanksgiving","Boxing Day","Easter"],0,"Valentine's Day = Valentinstag (14. Februar)."],
+["A day when schools and most offices are closed is a public ___.",["holiday","birthday","party","weekday"],0,"public holiday = gesetzlicher Feiertag."],
+["In Britain, 5 November is ___ with bonfires and fireworks.",["Bonfire Night","Thanksgiving","Boxing Day","Pancake Day"],0,"Bonfire Night (Guy Fawkes Night) = 5. November."],
+["Before you give a present, you ___ it in nice paper.",["wrap","decorate","invite","celebrate"],0,"wrap = einpacken."],
+["We ___ the Christmas tree with lights and stars.",["decorate","wrap","invite","carry"],0,"decorate = schmücken, dekorieren."],
+["People sing Christmas ___ in December.",["carols","cards","crackers","candles"],0,"carol = Weihnachtslied."],
+["In Britain, 26 December is called ___.",["Boxing Day","Christmas Eve","Easter Monday","Bank Day"],0,"Boxing Day = 2. Weihnachtsfeiertag in Großbritannien."],
+["Was heißt „Heiligabend“ auf Englisch?",["Christmas Eve","Christmas Day","Holy Evening","Christmas Night"],0,"Heiligabend = Christmas Eve, 1. Weihnachtstag = Christmas Day."],
+["Was heißt „feiern“ auf Englisch?",["celebrate","decorate","invite","party up"],0,"feiern = celebrate."],
+["Was heißt „Geschenk“ auf Englisch?",["present","packet","presence","parcel post"],0,"Geschenk = present (oder gift). presence = Anwesenheit."],
+["Was heißt „Einladung“ auf Englisch?",["invitation","invite card","inviting","guest list"],0,"Einladung = invitation, einladen = invite."],
+["Was heißt „Kerze“ auf Englisch?",["candle","lamp","torch","lantern"],0,"Kerze = candle."],
+["Was heißt „Kürbis“ auf Englisch?",["pumpkin","melon","cucumber","potato"],0,"Kürbis = pumpkin."],
+["Ein gesetzlicher Feiertag heißt in Großbritannien …",["bank holiday","bank day","free day","school day"],0,"In Großbritannien: bank holiday, in den USA meist: public holiday."],
+["What do you say on 31 December at midnight?",["Happy New Year!","Merry Christmas!","Happy Easter!","Happy birthday!"],0,"Happy New Year! = Frohes neues Jahr!"],
+["What do you say to someone on their birthday?",["Happy birthday!","Merry birthday!","Good birthday!","Nice birthday!"],0,"Man sagt: Happy birthday! „Merry“ nur bei Christmas."],
+["Your parents married 20 years ago today. It's their wedding ___.",["anniversary","birthday","holiday","party"],0,"anniversary = Jahrestag."],
+["People wear green and celebrate Irish culture on ___.",["St Patrick's Day","Thanksgiving","Halloween","Boxing Day"],0,"St Patrick's Day = irischer Nationalfeiertag (17. März)."],
+["The Hindu festival of lights is called ___.",["Diwali","Easter","Thanksgiving","Halloween"],0,"Diwali = hinduistisches Lichterfest."],
+["At the end of Ramadan, Muslims celebrate ___.",["Eid","Diwali","Easter","Thanksgiving"],0,"Eid al-Fitr = Fest des Fastenbrechens."],
+["In the USA, the 4th of July is ___.",["Independence Day","Thanksgiving","Halloween","Mother's Day"],0,"Independence Day = Unabhängigkeitstag der USA."]
+],
+8:[
+["Christmas ___ on 25 December every year.",["falls","fall","is falling","falling"],0,"fall on = auf einen Tag fallen; Christmas = it → falls."],
+["My family always ___ a big turkey at Christmas.",["eats","eat","is eating","eating"],0,"my family wird hier wie it behandelt → eats."],
+["We always ___ the house before Christmas.",["decorate","decorates","decorating","are decorate"],0,"we → Grundform; decorate = schmücken."],
+["___ your grandparents visit you at Easter?",["Do","Does","Are","Is"],0,"your grandparents = they → Do."],
+["My brother ___ like Halloween – he hates costumes.",["doesn't","don't","isn't","not"],0,"my brother = he → doesn't."],
+["Children in Britain usually ___ pancakes on Pancake Day.",["eat","eats","eating","are eat"],0,"children = they → Grundform."],
+["Look! Dad ___ the presents right now.",["is wrapping","wraps","wrap","wrapping"],0,"Look! / right now → Present Progressive."],
+["How ___ you ___ New Year's Eve? – With fireworks and a party.",["do … celebrate","does … celebrate","do … celebrates","are … celebrate"],0,"you → do + Grundform."],
+["Our town ___ a big parade on St Patrick's Day.",["has","have","haves","is have"],0,"our town = it → has."],
+["Mia ___ her friends to her birthday party every year.",["invites","invite","inviting","is invite"],0,"Mia = she → invites."],
+["Who ___ the Christmas tree in your family? – My mum.",["decorates","does decorate","decorate","do decorate"],0,"Frage nach dem Subjekt → kein does, Verb mit -s."],
+["We never ___ our presents on Christmas Eve – we open them on 25 December.",["open","opens","opening","are open"],0,"we → Grundform, never vor dem Verb."],
+["Find the mistake: „My sister always bake a cake for my birthday.“",["bake → bakes","always → never","cake → cakes","my → mine"],0,"my sister = she → bakes."],
+["Find the mistake: „Does your family celebrates Thanksgiving?“",["celebrates → celebrate","Does → Do","your → you","family → families"],0,"Nach does steht die Grundform."],
+["Choose the correct sentence.",["In Britain, people send Christmas cards in December.","In Britain, people sends Christmas cards in December.","In Britain, people is send Christmas cards in December.","In Britain, people sending Christmas cards in December."],0,"people = they → send."],
+["It's 31 October. Listen! The children ___ „Trick or treat!“",["are shouting","shout","shouts","shouting"],0,"Listen! → gerade jetzt → are shouting."],
+["What ___ people usually ___ at Halloween? – Scary costumes.",["do … wear","does … wear","do … wears","are … wear"],0,"people = they → do + Grundform."],
+["My uncle always ___ the candles on the birthday cake.",["lights","light","lighting","is light"],0,"my uncle = he → lights."],
+["Banks ___ on bank holidays.",["close","closes","closing","are close"],0,"banks = they → close."],
+["On Mother's Day, my sister often ___ breakfast for our mum.",["makes","make","making","is make"],0,"my sister = she → makes."],
+["Which question is correct?",["When do you celebrate your birthday?","When you celebrate your birthday?","When does you celebrate your birthday?","When do you celebrates your birthday?"],0,"Fragewort + do + you + Grundform."],
+["Everybody ___ „Happy New Year!“ at midnight.",["shouts","shout","shouting","are shout"],0,"everybody → wie he/she/it → shouts."]
 ]};
-const TOPIC={1:"Verbform einsetzen",2:"Rechtschreibung: -s, -es, -ies",3:"Verneinung & Fragen",4:"Signalwörter & ganze Sätze",5:"Simple Present oder Progressive?",6:"Satzbau, Fragewörter, Fehler finden"};
+const TOPIC={1:"Verbform einsetzen",2:"Rechtschreibung: -s, -es, -ies",3:"Verneinung & Fragen",4:"Signalwörter & ganze Sätze",5:"Simple Present oder Progressive?",6:"Satzbau, Fragewörter, Fehler finden",7:"Special days & holidays",8:"Special days & Simple Present"};
 const HINTS={1:"I, you, we, they → Grundform. he, she, it → Verb + s. be: I am, he/she/it is, we/you/they are.",
 2:"-es nach s, sh, ch, x, o · Konsonant + y → -ies · Vokal + y → -s · have → has.",
 3:"do / don't bei I, you, we, they · does / doesn't bei he, she, it. Danach immer die Grundform!",
 4:"Signalwörter (always, often, never …) stehen vor dem Vollverb, aber nach be. now gehört nicht dazu.",
 5:"Gewohnheit (every day, usually) → Simple Present. Gerade jetzt (now, Look!, Listen!, at the moment) → am/is/are + -ing.",
-6:"Fragewort + do/does + Subjekt + Grundform. Fragt man nach dem Subjekt (Who …?), fällt do/does weg."};
+6:"Fragewort + do/does + Subjekt + Grundform. Fragt man nach dem Subjekt (Who …?), fällt do/does weg.",
+7:"birthday = Geburtstag · Christmas Eve = Heiligabend · Easter = Ostern · New Year's Eve = Silvester · public/bank holiday = Feiertag · celebrate = feiern · decorate = schmücken · wrap = einpacken · present = Geschenk · invitation = Einladung.",
+8:"Vokabel UND Verbform: he/she/it (auch family, everybody) → -s · do/does in Fragen · Look!/Listen!/now → -ing · fall on = auf einen Tag fallen."};
 const decks={};
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 function pickQ(lv){const l=lv[Math.random()*lv.length|0];if(!decks[l]||!decks[l].length)decks[l]=shuffle(Q[l].slice());return {lv:l,q:decks[l].pop()}}
@@ -377,8 +497,18 @@ grass1:[".p.p....p.p.","hpyp....pyph",".hh......hh.",".oooooooooo.",".obbbbbbbao
 grass2:["p.yp.pp.py.p","hpyph..hpyph","hhhh....hhhh",".oooooooooo.",".obbbbbbbao.",".oaahaahaho.",".oewkeewkfo.",".oekkeekkfo.",".oeeeeeeefo.",".oeefffeefo.",".offffffffo.","hoo......ooh"],
 slime:["............","............","..oooooooo..",".obbbbbbbao.",".obaaaaaaco.",".oawkaawkco.",".oakkaakkco.",".oaaaaaaaco.",".oaacccaaco.",".occcccccco.","..oooooooo..","............"],
 golem:["...oooooo...","..obbbbbbo..","..obwkbwko..","..obkkbkko..","..oaaaaaao..","..oacccaao..",".oooaaaaooo.","obaoaaaaoabo","obaoaaaaoabo",".oooaaaaooo.","...oao.oao..","...ooo.ooo.."],
-bat:["............","o....oo....o","oo..obbo..oo","obooobbooobo","obbbaaaabbbo","obbwkaakwbbo","oboaaaaaaobo",".o.aaccaa.o.","...aaaaaa...","....o..o....","....o..o....","............"]
+bat:["............","o....oo....o","oo..obbo..oo","obooobbooobo","obbbaaaabbbo","obbwkaakwbbo","oboaaaaaaobo",".o.aaccaa.o.","...aaaaaa...","....o..o....","....o..o....","............"],
+king:[".y.y.yy.y.y.",".yyyyyyyyyy.","..obbbbbbo..","..obwkbwko..","..obkkbkko..","..oaccccao..",".oooaaaaooo.","obaoayyaoabo","obaoaaaaoabo",".oooaaaaooo.","...oao.oao..","...ooo.ooo.."]
 };
+Object.assign(ART,{
+blitz0:[".z........z.",".oz......zo.","..obbbbbbo..",".obbbbbbbao.",".obwkbbwkao.",".obkkbbkkao.",".oaaayyaaao.",".oaayyaaaco.",".oaaaayyaco.",".occcccccco.","..oco..oco..","..ooo..ooo.."],
+frost0:[".....zz.....","....zbbz....","..oooooooo..",".obbbbbbbbo.",".obwkbbwkbo.",".obkkbbkkao.",".obbaaaabao.",".oaabbbbaco.",".oaaaaaaaco.",".occcccccco.","..oco..oco..","..ooo..ooo.."],
+stein0:["...oooooo...","..oaabaaao..",".oaacaaabao.",".oaaaaaaaao.",".oawkaawkao.",".oakkaakkao.",".oacaaaacao.","ooaaccccaaoo","obaaaaaaaabo",".occaaaacco.","..oco..oco..","..ooo..ooo.."],
+schattix0:["...oooooo...","..oaaaaaao..",".oaaaaaaaao.",".oawwaawwao.",".oawkaawkao.",".oaaaaaaaao.",".oaakkkkaao.",".oaaaaaaaao.",".oaaaaaaaao.",".oaoaaoaaoa.",".o.oo.oo.o..","............"],
+melodino0:[".......zz...",".......z.z..","..ooooozo...",".obbbbbbo...","obbwkbbbbo..","obbkkbbbbo..","oyyabbbbbbo.",".oaaaaaaaao.",".oaaaaaaaco.","..occccccoo.","...oo..oo...","...oo..oo..."],
+glitzer0:[".....yy.....","....yzzy....","..oooooooo..",".obbbbbbbbo.","zobwkbbwkboz","zobkkbbkkboz",".obbbaabbbo.",".oaaaaaaaao.","..oaaaaaao..","...oaaaao...","...yo..oy...","............"],
+pixel0:["............","....oooo....","....obbo....","..oooooooo..",".obbbbbbbbo.",".obwkbbwkbo.",".obkkbbkkbo.",".oaaaaaaaao.","oaaczaazcaao","occcccccccco",".ozozozozoz.","..oooooooo.."]
+});
 const W0={w:'#ffffff',k:'#1b1b22'};
 const PAL={
 fire0:{...W0,o:'#3b1d0e',a:'#f08a24',b:'#ffb347',c:'#c25e12',y:'#ffe08a',r:'#e8432d'},
@@ -398,170 +528,349 @@ kraftklotz:{...W0,o:'#2b1606',a:'#b5703a',b:'#e3a46b',c:'#7a4318'},
 progresso:{...W0,o:'#062b2b',a:'#20b2aa',b:'#7fe8df',c:'#0f6f6a'},
 wortwirbel:{...W0,o:'#33081f',a:'#e0428f',b:'#ff9ccb',c:'#9b1e5c'},
 busbert:{...W0,o:'#2a2300',a:'#f2c500',b:'#fff17a',c:'#a88a00'},
-rex:{...W0,o:'#2a0a12',a:'#b3243f',b:'#ffcf4d',c:'#6e1426'}
+zeltzack:{...W0,o:'#1f2a12',a:'#8aa83a',b:'#c6dd7a',c:'#5a7020'},
+snackslime:{...W0,o:'#3a0d08',a:'#e8452f',b:'#ff9a7a',c:'#a42414'},
+bassbaer:{...W0,o:'#170a2a',a:'#5a2fa0',b:'#9a72e0',c:'#3a1a70'},
+glitzerling:{...W0,o:'#3a0a30',a:'#ff6fd0',b:'#ffd1f2',c:'#c0309a'},
+lampion:{...W0,o:'#3a1a00',a:'#ff9a1f',b:'#ffd27a',c:'#c06a00'},
+kabelsalat:{...W0,o:'#0e0e12',a:'#3a3d48',b:'#f2c500',c:'#22242c'},
+echo:{...W0,o:'#1a1d26',a:'#a9b3c6',b:'#e8eef8',c:'#6b7488'},
+zeitwaechter:{...W0,o:'#062226',a:'#1f8f9a',b:'#7fdbe0',c:'#0f5a62'},
+rex:{...W0,o:'#2a0a12',a:'#b3243f',b:'#ffcf4d',c:'#6e1426'},
+festivora:{...W0,o:'#2e1a00',a:'#e8b21f',b:'#fff0a0',c:'#a0700a'},
+beatbass:{...W0,o:'#061a06',a:'#39d353',b:'#b6ff9a',c:'#147a24'},
+grammatikon:{...W0,o:'#14062a',a:'#6a2fd0',b:'#c49aff',c:'#3a1480',y:'#ffd23f'}
 };
+{const base={blitz:{o:'#2a2200',a:'#f2c500',b:'#fff17a',c:'#a88a00',y:'#ffffff',z:'#4fb3ff'},frost:{o:'#0b2a3a',a:'#7fd3f0',b:'#d6f4ff',c:'#3a9cc0',z:'#ffffff',y:'#ffd23f'},
+ stein:{o:'#1e1a14',a:'#8a7a66',b:'#bfb29e',c:'#5c5040',z:'#e8662a',y:'#ffd23f'},schattix:{o:'#120a1e',a:'#4a3a6a',b:'#7a6aa0',c:'#2a1f40',z:'#b46aff',y:'#ffd23f'},
+ melodino:{o:'#2a0a1e',a:'#e05a9a',b:'#ffb0d0',c:'#9a2a62',y:'#ffd23f',z:'#1d1d24'},glitzer:{o:'#2a1a3a',a:'#c49aff',b:'#f0e4ff',c:'#8a5ad0',y:'#ffd23f',z:'#ff8ad0'},
+ pixel:{o:'#14161c',a:'#7a8496',b:'#c3cad8',c:'#4a5260',z:'#ff4a3a',y:'#ffd23f'}};
+ const shade=(h,f)=>'#'+[1,3,5].map(i=>Math.max(0,Math.min(255,Math.round(parseInt(h.substr(i,2),16)*f))).toString(16).padStart(2,'0')).join('');
+ const over=(row,ov)=>row.split('').map((c,i)=>c==='.'&&ov[i]!=='.'?ov[i]:c).join('');
+ for(const id in base){const b0=ART[id+'0'];
+  ART[id+'1']=[over(b0[0],'.z........z.')].concat(b0.slice(1));
+  ART[id+'2']=[over(b0[0],'zy.y.yy.y.yz'),over(b0[1],'z..........z')].concat(b0.slice(2,11),[over(b0[11],'y..........y')]);
+  [1,.88,.76].forEach((f,s)=>{const p={...W0,...base[id]};p.a=shade(p.a,f);p.c=shade(p.c,f);if(s)p.o=shade(p.o,.8);PAL[id+s]=p})}}
 const MONS={
-fire:{id:'fire',names:['Flammquad','Glutblock','Infernoquad'],atks:['Glutwürfel','Feuerkante','Lavawalze'],type:'Feuer',col:'#e8662a',perk:'+5 Bonuspunkte für jede richtige Antwort'},
-water:{id:'water',names:['Blubblock','Blubturm','Tsunablock'],atks:['Blockblase','Wasserquader','Flutwelle'],type:'Wasser',col:'#2f86d1',perk:'Robuster Panzer: weniger Schaden bei Fehlern'},
-grass:{id:'grass',names:['Moosmo','Moosgolem','Waldmonolith'],atks:['Rankenhieb','Wurzelblock','Urwaldsturm'],type:'Pflanze',col:'#3f9a2c',perk:'Heilt sich nach jedem Sieg um 20 LP'}
+fire:{id:'fire',names:['Flammquad','Glutblock','Infernoquad'],atks:['Glutwürfel','Feuerkante','Lavawalze'],sps:['Flammenwirbel','Glutsturm','Inferno-Quader'],type:'Feuer',col:'#e8662a',perk:'+5 Bonuspunkte für jede richtige Antwort',spDesc:'3-facher Schaden',skills:['joker','crit','hunter','pierce','retry','vital']},
+water:{id:'water',names:['Blubblock','Blubturm','Tsunablock'],atks:['Blockblase','Wasserquader','Flutwelle'],sps:['Blubberflut','Tidenhub','Tsunami-Block'],type:'Wasser',col:'#2f86d1',perk:'Robuster Panzer: weniger Schaden bei Fehlern',spDesc:'doppelter Schaden und 25 % Heilung',skills:['hint','armor','regen','retry','vital','focus']},
+grass:{id:'grass',names:['Moosmo','Moosgolem','Waldmonolith'],atks:['Rankenhieb','Wurzelblock','Urwaldsturm'],sps:['Rankenfalle','Wurzelgriff','Urwald-Zorn'],type:'Pflanze',col:'#3f9a2c',perk:'Heilt sich nach jedem Sieg um 20 LP',spDesc:'doppelter Schaden, stoppt Boss-Effekte',skills:['regen','vital','joker','hint','thorns','xpboost']},
+blitz:{id:'blitz',names:['Blitzbit','Voltblock','Gigawatt'],atks:['Funkenwürfel','Stromstoß','Donnerquader'],sps:['Kurzschluss','Hochspannung','Megablitz'],type:'Elektro',col:'#d9a800',perk:'Blitzschnell: 20 % mehr Zeit bei Countdowns',spDesc:'doppelter Schaden, setzt Boss-Angriff zurück, lädt 1 Punkt zurück',skills:['focus','charge','crit','joker','hunter','hint'],price:150},
+frost:{id:'frost',names:['Frostquader','Eisblock','Gletscherkönig'],atks:['Eiswürfel','Frostkante','Gletscherwalze'],sps:['Eishauch','Schockfrost','Ewiges Eis'],type:'Eis',col:'#3a9cc0',perk:'Kühler Kopf: Boss-Angriffe laden 25 % langsamer',spDesc:'doppelter Schaden, friert Countdown und Boss-Angriff eine Frage lang ein',skills:['freeze','armor','focus','retry','hint','vital'],price:200},
+stein:{id:'stein',names:['Steinbert','Felsbert','Bergbert'],atks:['Kieselwurf','Felsbrocken','Bergsturz'],sps:['Steinwall','Felsrutsch','Gebirgsfaust'],type:'Gestein',col:'#8a7a66',perk:'Steinhart: +30 max. LP',spDesc:'doppelter Schaden und eine Steinmauer, die den nächsten Schaden blockt',skills:['vital','armor','thorns','regen','retry','joker'],price:250},
+schattix:{id:'schattix',names:['Schattix','Nachtix','Finsterix'],atks:['Schattenpfote','Nachtstoß','Finsterwelle'],sps:['Schattenstoß','Albtraum','Schwarzes Loch'],type:'Geist',col:'#6a4aa0',perk:'Flüchtig: 15 % Chance, Schaden auszuweichen',spDesc:'doppelter Schaden, dreifach wenn der Gegner einen Effekt aktiv hat',skills:['dodge','pierce','crit','retry','charge','hint'],price:300},
+melodino:{id:'melodino',names:['Melodino','Rhythmino','Symphonix'],atks:['Pfeifton','Trommelschlag','Fortissimo'],sps:['Ohrwurm','Power-Chorus','Große Sinfonie'],type:'Klang',col:'#e05a9a',perk:'Musikalisch: +10 % Erfahrung',spDesc:'doppelter Schaden, 15 % Heilung und doppelte Erfahrung',skills:['xpboost','regen','hint','joker','focus','greed'],price:350},
+glitzer:{id:'glitzer',names:['Glitzerfee','Sternfee','Galaxiafee'],atks:['Glitzerstaub','Sternschnuppe','Galaxiestrahl'],sps:['Sternenregen','Kometenschauer','Supernova'],type:'Stern',col:'#a070e0',perk:'Glücksbringer: +1 Taler pro richtiger Antwort',spDesc:'doppelter Schaden, 10 Taler und ein 50:50 bei der nächsten Frage',skills:['greed','joker','hunter','hint','charge','dodge'],price:400},
+pixel:{id:'pixel',names:['Pixelpanzer','Bitbrecher','Megabyte'],atks:['Pixelschuss','Bitlaser','Datenkanone'],sps:['Pixelkanone','Overclock','System-Crash'],type:'Metall',col:'#5a6478',perk:'Metallhülle: −5 Schaden bei jedem Treffer gegen dich',spDesc:'3-facher Schaden (braucht 4 Ladepunkte)',skills:['armor','pierce','crit','charge','vital','focus'],price:500}
 };
-const FOES={verbix:{name:'Verbix',art:'slime',pal:'verbix'},endungo:{name:'Endungo',art:'slime',pal:'endungo'},fragolem:{name:'Fragolem',art:'golem',pal:'fragolem'},signalo:{name:'Signalo',art:'golem',pal:'signalo'},
-kraftklotz:{name:'Kraftklotz',art:'golem',pal:'kraftklotz'},progresso:{name:'Progresso',art:'bat',pal:'progresso'},wortwirbel:{name:'Wortwirbel',art:'bat',pal:'wortwirbel'},busbert:{name:'Busbert',art:'slime',pal:'busbert'},rex:{name:'Präsentus Rex',art:'golem',pal:'rex'}};
-const SKILLS=[
-{id:'joker',name:'50:50-Joker',desc:r=>'Streicht zwei falsche Antworten weg. '+(r?r+'× pro Kampf.':'Bis zu 3× pro Kampf.')},
-{id:'hint',name:'Regel-Blick',desc:r=>'Zeigt dir die passende Regel als Tipp. '+(r?r+'× pro Kampf.':'Bis zu 3× pro Kampf.')},
-{id:'retry',name:'Zweite Chance',desc:r=>'Nach einem Fehler darfst du ohne Schaden noch einmal wählen. '+(r?r+'× pro Kampf.':'Bis zu 3× pro Kampf.')},
-{id:'crit',name:'Volltreffer',desc:r=>'Chance auf doppelten Schaden beim Gegner: '+(r?15*r+' %.':'15 % pro Stufe.')},
-{id:'armor',name:'Block-Panzer',desc:r=>'Weniger Schaden bei Fehlern: '+(r?'−'+4*r+' LP.':'−4 LP pro Stufe.')},
-{id:'vital',name:'Ausdauer',desc:r=>'Mehr Lebenspunkte: '+(r?'+'+15*r+' max. LP.':'+15 max. LP pro Stufe.')},
-{id:'hunter',name:'Punktejäger',desc:r=>'Mehr Punkte pro richtiger Antwort: '+(r?'+'+4*r+'.':'+4 pro Stufe.')}
-];
+const MONIDS=['fire','water','grass','blitz','frost','stein','schattix','melodino','glitzer','pixel'];
+const FOES={};
+[['verbix','Verbix','slime'],['endungo','Endungo','slime'],['fragolem','Fragolem','golem'],['signalo','Signalo','golem'],['kraftklotz','Kraftklotz','golem'],['progresso','Progresso','bat'],['wortwirbel','Wortwirbel','bat'],['busbert','Busbert','slime'],
+ ['zeltzack','Zeltzack','slime'],['snackslime','Snackschleim','slime'],['bassbaer','Bassbär','golem'],['glitzerling','Glitzerling','bat'],['lampion','Lampion','bat'],['kabelsalat','Kabelsalat','slime'],['echo','Echo','bat'],
+ ['zeitwaechter','Zeitwächter','golem'],['rex','Präsentus Rex','golem'],['festivora','Festivora','bat'],['beatbass','Beatbass','golem'],['grammatikon','Grammatikon','king']].forEach(([id,name,art])=>FOES[id]={name,art,pal:id});
+const SKP={
+joker:{name:'50:50-Joker',desc:r=>'Streicht zwei falsche Antworten weg. '+(r?r+'× pro Kampf.':'Bis zu 3× pro Kampf.')},
+hint:{name:'Regel-Blick',desc:r=>'Zeigt dir die passende Regel als Tipp. '+(r?r+'× pro Kampf.':'Bis zu 3× pro Kampf.')},
+retry:{name:'Zweite Chance',desc:r=>'Nach einem Fehler darfst du ohne Schaden noch einmal wählen. '+(r?r+'× pro Kampf.':'Bis zu 3× pro Kampf.')},
+crit:{name:'Volltreffer',desc:r=>'Chance auf doppelten Schaden beim Gegner: '+(r?15*r+' %.':'15 % pro Stufe.')},
+armor:{name:'Block-Panzer',desc:r=>'Weniger Schaden bei Fehlern und Angriffen: '+(r?'−'+4*r+' LP.':'−4 LP pro Stufe.')},
+vital:{name:'Ausdauer',desc:r=>'Mehr Lebenspunkte: '+(r?'+'+15*r+' max. LP.':'+15 max. LP pro Stufe.')},
+hunter:{name:'Punktejäger',desc:r=>'Mehr Punkte pro richtiger Antwort: '+(r?'+'+4*r+'.':'+4 pro Stufe.')},
+focus:{name:'Fokus',desc:r=>'Mehr Zeit bei Countdowns und langsamere Boss-Angriffe: '+(r?'+'+15*r+' %.':'+15 % pro Stufe.')},
+regen:{name:'Regeneration',desc:r=>'Heilt bei jeder richtigen Antwort: '+(r?'+'+4*r+' LP.':'+4 LP pro Stufe.')},
+thorns:{name:'Stachelhaut',desc:r=>'Chance, einen Boss-Angriff mit einem Treffer zu kontern: '+(r?12*r+' %.':'12 % pro Stufe.')},
+xpboost:{name:'Lernturbo',desc:r=>'Mehr Erfahrung: '+(r?'+'+10*r+' %.':'+10 % pro Stufe.')},
+greed:{name:'Talerjäger',desc:r=>'Mehr Grammotaler pro richtiger Antwort: '+(r?'+'+r+'.':'+1 pro Stufe.')},
+charge:{name:'Schnellladung',desc:r=>'Startet jeden Kampf mit aufgeladener Spezialattacke: '+(r?r+' Ladepunkt'+(r>1?'e':'')+'.':'1 Punkt pro Stufe.')},
+dodge:{name:'Ausweichen',desc:r=>'Chance, Schaden komplett auszuweichen: '+(r?8*r+' %.':'8 % pro Stufe.')},
+pierce:{name:'Durchschlag',desc:r=>'Chance, einen Schutzschild zu durchbrechen: '+(r?25*r+' %.':'25 % pro Stufe.')},
+freeze:{name:'Kältehauch',desc:r=>'Boss-Angriffe laden langsamer: '+(r?'+'+12*r+' %.':'+12 % pro Stufe.')}
+};
+const K=id=>(mon&&mon.skills.includes(id))?(sk[id]||0):0;
+const SPECIALS={konter:{name:'Konterhaltung',tag:'Konter',msg:'Ein Fehler verursacht jetzt doppelten Schaden!'},shield:{name:'Schutzschild',tag:'Schild',msg:'Der nächste normale Treffer wird geblockt. Spezialattacken durchbrechen den Schild.'},
+haste:{name:'Zeitraffer',tag:'Zeitraffer',msg:'Countdown und Angriffe laufen bei der nächsten Frage doppelt so schnell!'},fog:{name:'Wortnebel',tag:'Nebel',msg:'Die Antworten sind bei der nächsten Frage 3 Sekunden lang verschwommen!'},heal:{name:'Heilung',tag:'',msg:'Er heilt sich um einen Treffer.'}};
 
 const PF=[".hhhhhhhh.",".hhhhhhhh.",".hssssssh.",".swksskws.",".ssssssss.",".ssmmmmss.","..ssssss..","tttttttttt","tttttttttt","stttttttts","stttttttts",".pppppppp.",".ppp..ppp.",".bbb..bbb."];
 const PB=[".hhhhhhhh.",".hhhhhhhh.",".hhhhhhhh.",".hhhhhhhh.",".hhhhhhhh.",".hhhhhhhh.","..ssssss..","tttttttttt","tttttttttt","stttttttts","stttttttts",".pppppppp.",".ppp..ppp.",".bbb..bbb."];
 const PS=[".hhhhhhhh.",".hhhhhhhh.",".hhhhhsss.",".hhhsswks.",".hhssssss.",".hsssssmm.","..ssssss..","..tttttt..","..tttttt..","..tttstt..","..tttstt..","..pppppp..","..pp..pp..","..bb..bb.."];
 const step=(a,f)=>f===0?a:a.slice(0,13).concat([f===1?(a===PS?"..bb......":".bbb......"):(a===PS?"......bb..":"......bbb.")]);
 const PP=(h,s,t,p,b)=>({h,s,t,p,b,w:'#ffffff',k:'#1b1b22',m:'#a9664a'});
-const PEOPLE={player:PP('#3b2a1a','#e8b48a','#f08a24','#2f4a7a','#2a2a2a'),jonas:PP('#e0b84a','#f0c49c','#2f80ed','#333a4a','#222'),mia:PP('#7a2e1f','#c98d64','#9b51e0','#2b2b44','#222'),lea:PP('#1f1f1f','#8d5a3b','#27ae60','#f2f2f2','#e53935'),bruno:PP('#9a9a9a','#f1c7a5','#ffffff','#555555','#222'),
-tim:PP('#c0662a','#f0c49c','#e53935','#1f1f1f','#ffffff'),nils:PP('#2b2b2b','#f0c9a4','#4a4a4a','#2f4a7a','#222'),ava:PP('#f2a7c9','#b67b55','#1abc9c','#2b2b44','#e0428f'),rosi:PP('#6b4a2b','#e9bd98','#f2c500','#2f3e57','#222'),
-boss:PP('#c9c9c9','#e9bd98','#7b1f3a','#22223b','#111'),kloppe:PP('#5b3a1e','#e2a77f','#4a6fa5','#3d5c8a','#222'),sani:PP('#d9a441','#f0c49c','#e53935','#ffffff','#222'),emma:PP('#111111','#9a6644','#ff8c42','#3d3d5c','#222')};
+const PEOPLE={lumen:PP('#f2f2f2','#f0c49c','#ffffff','#3d5c8a','#222'),pfleger:PP('#2b1d12','#b67b55','#2f86d1','#2b2b44','#222'),player:PP('#3b2a1a','#e8b48a','#f08a24','#2f4a7a','#2a2a2a'),jonas:PP('#e0b84a','#f0c49c','#2f80ed','#333a4a','#222'),mia:PP('#7a2e1f','#c98d64','#9b51e0','#2b2b44','#222'),lea:PP('#1f1f1f','#8d5a3b','#27ae60','#f2f2f2','#e53935'),bruno:PP('#9a9a9a','#f1c7a5','#ffffff','#555555','#222'),
+kramer:PP('#6b6b6b','#eac3a0','#2d6a4f','#2b2b33','#111'),tim:PP('#c0662a','#f0c49c','#e53935','#1f1f1f','#ffffff'),brandt:PP('#3a2a1a','#d9a37e','#7a8a99','#2b2b33','#111'),nils:PP('#2b2b2b','#f0c9a4','#4a4a4a','#2f4a7a','#222'),ava:PP('#f2a7c9','#b67b55','#1abc9c','#2b2b44','#e0428f'),rosi:PP('#6b4a2b','#e9bd98','#f2c500','#2f3e57','#222'),
+boss:PP('#c9c9c9','#e9bd98','#7b1f3a','#22223b','#111'),kloppe:PP('#5b3a1e','#e2a77f','#4a6fa5','#3d5c8a','#222'),sani:PP('#d9a441','#f0c49c','#e53935','#ffffff','#222'),emma:PP('#111111','#9a6644','#ff8c42','#3d3d5c','#222'),
+jana:PP('#c9302c','#f0c49c','#f2c500','#2b2b44','#222'),kai:PP('#1f1f1f','#c48a62','#111111','#3a3a46','#e53935'),ali:PP('#2b1d12','#b67b55','#ffffff','#c0392b','#222'),lotte:PP('#e6b85c','#f2cdb0','#5fb432','#6b4a2b','#5a3b1a'),gina:PP('#ff6fd0','#f0c49c','#7f3fd0','#2b2b44','#fff'),
+sven:PP('#2b2b2b','#e2a77f','#1d1d24','#1d1d24','#000'),sandra:PP('#7a4a1a','#9a6644','#1d1d24','#1d1d24','#000'),marla:PP('#d43f7a','#f0c49c','#ffd23f','#3a1a4f','#ffd23f'),felix:PP('#a86a3a','#f0c49c','#e53935','#ffffff','#222'),noah:PP('#3a2a1a','#c48a62','#1abc9c','#3d5c8a','#fff'),
+rick:PP('#5a3a1a','#e2a77f','#2b2b2b','#3a3a46','#111'),mona:PP('#111111','#c98d64','#6a2fd0','#1d1d24','#111'),fee:PP('#e8d06a','#f2cdb0','#f2f2f2','#2b2b44','#c0392b'),bodo:PP('#111','#9a6644','#1d1d24','#1d1d24','#000'),bea:PP('#c9302c','#f0c49c','#1d1d24','#1d1d24','#000'),
+tempus:PP('#39d353','#e2a77f','#111111','#22223b','#39d353'),mrg:PP('#ffd23f','#e9bd98','#6a2fd0','#14062a','#ffd23f'),jo:PP('#2b2b2b','#f0c49c','#e53935','#3a3a46','#222')};
 
 function drawArt(g,art,pal,x,y,flip){const w=art[0].length;for(let j=0;j<art.length;j++){const r=art[j];for(let i=0;i<r.length;i++){const c=r[i];if(c==='.')continue;g.fillStyle=pal[c]||'#f0f';g.fillRect(x+(flip?w-1-i:i),y+j,1,1)}}}
 function bigSprite(cv,art,pal,flip){cv.width=12;cv.height=12;const g=cv.getContext('2d');g.clearRect(0,0,12,12);drawArt(g,ART[art],PAL[pal],0,0,flip)}
 
-/* ---------- Karte ---------- */
-const M=Array.from({length:MH},()=>Array(MW).fill('.'));
-const R=(x,y,w,h,c)=>{for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++)M[j][i]=c};
-const S=(x,y,c)=>{M[y][x]=c};
-R(0,0,MW,1,'F');R(0,MH-1,MW,1,'F');R(0,0,1,MH,'F');R(MW-1,0,1,MH,'F');R(0,27,MW,1,'F');S(21,27,'Q');
-// Hauptgebäude
+/* ---------- Karten ---------- */
+const MAPS={},MAPORDER=['school','fest','back','center'];
+function newMap(id,name,w,h,fill){const M=Array.from({length:h},()=>Array(w).fill(fill||'.'));const m={id,name,w,h,M,signs:{},warps:[],tdef:[],ndef:[],trainers:[],npcs:[]};
+ m.R=(x,y,ww,hh,c)=>{for(let j=y;j<y+hh;j++)for(let i=x;i<x+ww;i++)M[j][i]=c};m.S=(x,y,c)=>{M[y][x]=c};MAPS[id]=m;return m}
+function placeTrees(m,list){list.forEach(([x,y])=>{if(m.M[y][x]==='.'||m.M[y][x]===',')m.M[y][x]='T'})}
+function placeSigns(m){for(const k in m.signs){const [x,y]=k.split(',').map(Number);m.M[y][x]='P'}}
+
+/* Schulgelände */
+{const m=newMap('school','Schulgelände',34,48),R=m.R,S=m.S,MM=m.M;
+R(0,0,34,1,'F');R(0,47,34,1,'F');R(0,0,1,48,'F');R(33,0,1,48,'F');R(0,27,34,1,'F');S(21,27,'Q');
 R(2,2,16,12,'#');R(3,3,14,10,'f');R(2,8,16,1,'#');R(9,2,1,7,'#');R(11,8,1,6,'#');R(3,9,8,4,'G');
-S(5,8,'D');S(10,8,'D');S(11,10,'L');S(6,13,'D');
-R(4,2,4,1,'K');R(12,2,3,1,'K');
+S(5,8,'D');S(10,8,'D');S(11,10,'L');S(6,13,'D');R(4,2,4,1,'K');R(12,2,3,1,'K');
 [[4,5],[5,5],[7,5],[8,5],[7,7],[8,7]].forEach(([x,y])=>S(x,y,'d'));
 R(10,3,7,1,'h');[[11,5],[12,5],[14,5],[15,5]].forEach(([x,y])=>S(x,y,'d'));
-[[13,12],[14,12],[15,12]].forEach(([x,y])=>S(x,y,'d'));
-S(3,10,'H');
-// Schulhof
+[[13,12],[14,12],[15,12]].forEach(([x,y])=>S(x,y,'d'));S(3,10,'H');
 R(20,2,12,8,'s');R(20,11,12,4,',');R(2,18,8,7,',');R(23,19,9,6,',');R(2,25,8,1,'p');
 R(6,14,1,3,'=');R(2,16,31,1,'=');R(26,10,1,6,'=');R(16,17,1,2,'=');R(21,17,1,10,'=');
 R(9,14,5,1,'b');S(2,14,'n');S(3,14,'n');S(30,15,'n');
 R(12,19,9,7,'#');R(13,20,7,5,'G');S(16,19,'D');[[14,22],[15,22],[17,22],[18,22]].forEach(([x,y])=>S(x,y,'m'));
-// Süden: Sporthalle, Neubau, Bushaltestelle
 R(21,28,1,1,'=');R(2,29,31,1,'=');
 R(2,31,12,9,'#');R(3,32,10,7,'g');S(8,31,'D');S(8,30,'=');
 [[4,33],[11,33],[4,37],[11,37]].forEach(([x,y])=>S(x,y,'x'));S(12,38,'H');
 R(18,31,14,10,'#');R(19,32,6,8,'G');R(26,32,5,8,'f');R(25,31,1,10,'#');
-S(21,31,'D');S(21,30,'=');S(28,31,'D');S(28,30,'=');
-[[20,31],[23,31]].forEach(([x,y])=>S(x,y,'K'));
+S(21,31,'D');S(21,30,'=');S(28,31,'D');S(28,30,'=');[[20,31],[23,31]].forEach(([x,y])=>S(x,y,'K'));
 [[20,34],[21,34],[23,34],[20,37],[21,37],[23,37]].forEach(([x,y])=>S(x,y,'c'));
 [[27,34],[29,34],[30,37],[26,39]].forEach(([x,y])=>S(x,y,'i'));
 R(14,31,4,10,',');R(2,41,11,2,',');R(20,41,12,2,',');
-R(16,30,1,13,'=');R(2,43,31,1,'=');R(1,44,32,2,'r');
+R(16,30,1,13,'=');R(2,43,31,1,'=');R(1,44,32,2,'r');R(9,44,6,1,'Y');R(9,45,6,1,'U');S(12,43,'X');
 S(5,42,'u');S(6,42,'u');
-[[19,3],[19,6],[19,9],[19,12],[11,17],[20,17],[29,17],[22,19],[22,22],[22,25],[3,26],[10,25],[11,22],[31,26],[27,26],[18,13],[32,12],[32,7],[32,2],
- [14,30],[17,30],[32,31],[32,35],[32,39],[13,41],[19,41],[2,46],[10,46],[20,46],[30,46],[1,30],[2,30]].forEach(([x,y])=>{if(M[y][x]==='.'||M[y][x]===',')S(x,y,'T')});
-const SIGNS={"7,14":"Schulhof. Achtung: Im hohen Gras leben wilde Grammon!","10,18":"Schulgarten. Hier verstecken sich leichte Grammon.","27,15":"Sportplatz. Im Gras dahinter wird es schwieriger!","15,18":"Mensa. Heute: Simple-Present-Spaghetti.",
-"15,30":"Wiese am Neubau. Hier leben starke Grammon!","8,42":"Bushaltestelle. Linie 9 – the bus comes every 20 minutes.","22,28":"Tor zum Neubau und zur Sporthalle."};
-for(const k in SIGNS){const [x,y]=k.split(',').map(Number);S(x,y,'P')}
-const SOLID=new Set(['#','K','T','F','d','b','n','P','m','h','c','i','x','r','u']);
-const gateOpen=()=>badges>=4,staffOpen=()=>badges>=8;
-
-let trainers=[],npcs=[];
-function makeChars(){
-trainers=[
-{x:6,y:4,id:'jonas',name:'Klassensprecher Jonas',foe:'verbix',lv:[1],hp:3,
- lines:["Hey! I always win quiz battles in our class.","Let's see if you know the simple present!"],after:["Wow, you're good! Mia in the library is even better."]},
-{x:13,y:5,id:'mia',name:'Bücherwurm Mia',foe:'endungo',lv:[2],hp:3,
- lines:["Psst! This is a library.","I read every day – and I know every -s, -es and -ies!"],after:["You really know your spelling rules. Respect!"]},
-{x:25,y:5,id:'lea',name:'Sportass Lea',foe:'fragolem',lv:[3],hp:4,
- lines:["I train here every afternoon.","Do you know your questions and negatives? Let's find out!"],after:["You don't make many mistakes, do you? Well done!"]},
-{x:16,y:23,id:'bruno',name:'Mensa-Koch Bruno',foe:'signalo',lv:[3,4],hp:4,
- lines:["I always cook at 12 o'clock. Never late!","But first: a battle. My Signalo loves signal words!"],after:["Fantastic! With 4 badges, Herr Kloppe opens the gate in the south for you."]},
-{x:8,y:35,id:'tim',name:'Coach Tim',foe:'kraftklotz',lv:[4,5],hp:5,
- lines:["Welcome to the gym! We train here every day.","Right now, I'm waiting for a real challenger. Is it you?"],after:["Great workout! Nils in the computer room is next."]},
-{x:22,y:36,id:'nils',name:'Technik-Nils',foe:'progresso',lv:[5],hp:5,
- lines:["Shh, the computer is updating right now.","I usually win – do you know the difference between now and every day?"],after:["Okay, okay. You are faster than my Wi-Fi!"]},
-{x:28,y:37,id:'ava',name:'Musikerin Ava',foe:'wortwirbel',lv:[6],hp:5,
- lines:["Listen! The band is practising next door.","Questions, word order, mistakes – my Wortwirbel mixes them all up!"],after:["You found every mistake. That was music to my ears!"]},
-{x:26,y:43,id:'rosi',name:'Busfahrerin Rosi',foe:'busbert',lv:[5,6],hp:6,
- lines:["My bus leaves every 20 minutes.","I have five minutes. Enough for a battle!"],after:["Wow! Now go back to the staff room. The head teacher is waiting."]},
-{x:15,y:10,id:'boss',name:'Schulleiterin Dr. Grammatika',foe:'rex',lv:[3,4,5,6],hp:8,boss:true,
- lines:["So, you want to be the simple present champion?","Every year, many students try. Only a few win.","Show me what you know – Präsentus Rex, go!"],after:["Incredible! You are our new champion!"]}
-].map(t=>({...t,beaten:false,dir:'down'}));
-npcs=[
-{x:8,y:10,id:'kloppe',name:'Hausmeister Herr Kloppe',lines:()=>badges<4?["Moin! Ich bin der Hausmeister.","Das Tor im Süden öffne ich erst, wenn du 4 Abzeichen hast. Jetzt hast du "+badges+".","Kleiner Tipp: Bei he, she, it das -s nicht vergessen!"]:badges<8?["Das Tor zum Neubau und zur Sporthalle ist offen. Geh durch den Gang neben der Mensa nach Süden.","Dort warten Coach Tim, Technik-Nils, Musikerin Ava und Busfahrerin Rosi."]:["Das Lehrerzimmer ist offen. Die Schulleiterin wartet. Viel Glück!"]},
+R(24,19,7,4,'#');S(27,19,'W');[[25,19],[29,19]].forEach(([x,y])=>S(x,y,'K'));
+placeTrees(m,[[19,3],[19,6],[19,9],[19,12],[11,17],[20,17],[29,17],[22,19],[22,22],[22,25],[3,26],[10,25],[11,22],[31,26],[27,26],[18,13],[32,12],[32,7],[32,2],
+ [14,30],[32,35],[32,39],[13,41],[19,41],[2,46],[10,46],[20,46],[30,46]]);
+m.signs={"7,14":"Schulhof. Achtung: Im hohen Gras leben wilde Grammon!","10,18":"Schulgarten. Hier verstecken sich leichte Grammon.","27,15":"Sportplatz. Im Gras dahinter wird es schwieriger!","15,18":"Mensa. Heute: Simple-Present-Spaghetti.",
+"15,30":"Wiese am Neubau. Hier leben starke Grammon! Vorsicht: Coach Tim joggt hier.","8,42":"Bushaltestelle. Rosis Bus fährt zum Sunny Lake Festival.","22,28":"Tor zum Neubau und zur Sporthalle.","28,18":"Grammon-Zentrum: Neue Grammon gegen Grammotaler!"};
+placeSigns(m);
+m.warps=[{x:27,y:19,to:'center',tx:7,ty:9,dir:'up',cond:()=>true,go:["Du betrittst das Grammon-Zentrum."]},{x:12,y:43,to:'fest',tx:8,ty:26,dir:'up',cond:()=>isB('schulleiterin'),no:["Der Bus fährt erst, wenn du die Schulleiterin in der Sporthalle besiegt hast."],go:["Du steigst in Rosis Bus. Nächster Halt: Sunny Lake Festival!"]}];
+m.heal=[[4,10],[11,38]];m.dmg=1;m.xp=1;m.music='title';
+m.arena=(x,y)=>y>=28?'south':'';
+m.zone=(x,y)=>y>=41?{pool:['progresso','wortwirbel'],lv:[5,6],hp:3}:y>=28?{pool:['kraftklotz','progresso','signalo'],lv:[4,5],hp:3}:x<=9?{pool:['verbix','endungo'],lv:[1,2],hp:2}:y<=14?{pool:['endungo','fragolem'],lv:[2,3],hp:2}:{pool:['fragolem','signalo'],lv:[3,4],hp:2};
+m.deco=g=>{const fx=20*T+3,fy=2*T+3,fw=12*T-6,fh=8*T-6;g.fillStyle='#f4fff0';g.fillRect(fx,fy,fw,2);g.fillRect(fx,fy+fh-2,fw,2);g.fillRect(fx,fy,2,fh);g.fillRect(fx+fw-2,fy,2,fh);g.fillRect(26*T-1,fy,2,fh);
+ for(let a=0;a<28;a++){const ang=a/28*Math.PI*2;g.fillRect(26*T+Math.round(Math.cos(ang)*14)-1,6*T+Math.round(Math.sin(ang)*14)-1,2,2)}g.fillStyle='#ffffff';g.fillRect(fx-2,5*T,3,2*T);g.fillRect(fx+fw-1,5*T,3,2*T)};
+m.tdef=[
+{x:6,y:4,id:'jonas',name:'Klassensprecher Jonas',foe:'verbix',lv:[1],hp:3,lines:["Hey! I always win quiz battles in our class.","Let's see if you know the simple present!"],after:["Wow, you're good! Mia in the library is even better."]},
+{x:13,y:5,id:'mia',name:'Bücherwurm Mia',foe:'endungo',lv:[2],hp:3,lines:["Psst! This is a library.","I read every day – and I know every -s, -es and -ies!"],after:["You really know your spelling rules. Respect!"]},
+{x:25,y:5,id:'lea',name:'Sportass Lea',foe:'fragolem',lv:[3],hp:4,lines:["I train here every afternoon.","Do you know your questions and negatives? Let's find out!"],after:["You don't make many mistakes, do you? Well done!"]},
+{x:16,y:23,id:'bruno',name:'Mensa-Koch Bruno',foe:'signalo',lv:[3,4],hp:4,lines:["I always cook at 12 o'clock. Never late!","But first: a battle. My Signalo loves signal words!"],after:["Fantastic! The staff room is open now. Konrektor Dr. Zeitmann is waiting."]},
+{x:15,y:10,id:'konrektor',name:'Konrektor Dr. Zeitmann',foe:'zeitwaechter',lv:[1,2,3,4],hp:6,boss:1,auto:22,autoDmg:10,specials:['heal','konter'],every:3,
+ lines:["Ah, the student who beats all my class champions.","I check homework every day. Let's see if you check your verbs!","Careful: my Zeitwächter attacks while you think!"],after:["Fine. The gate to the new building is open now."]},
+{x:22,y:36,id:'nils',name:'Technik-Nils',foe:'progresso',lv:[5],hp:5,lines:["Shh, the computer is updating right now.","I usually win – do you know the difference between now and every day?"],after:["Okay, okay. You are faster than my Wi-Fi!"]},
+{x:28,y:37,id:'ava',name:'Musikerin Ava',foe:'wortwirbel',lv:[6],hp:5,lines:["Listen! The band is practising next door.","Questions, word order, mistakes – my Wortwirbel mixes them all up!"],after:["You found every mistake. That was music to my ears!"]},
+{x:26,y:43,id:'rosi',name:'Busfahrerin Rosi',foe:'busbert',lv:[5,6],hp:5,timer:25,lines:["My bus leaves every 20 minutes.","I have five minutes. Enough for a battle – but hurry!"],after:["Beat the head teacher in the gym. Then my bus takes you to the festival!"]},
+{x:16,y:31,id:'tim',name:'Coach Tim',foe:'kraftklotz',lv:[4,5],hp:5,timer:25,patrol:[[16,31],[16,41]],lines:["Hey! I jog ten rounds every day.","You look fit. Battle me – and be quick!"],after:["Good job! The head teacher waits in the gym."]},
+{x:3,y:29,id:'brandt',name:'Pausenaufsicht Herr Brandt',foe:'fragolem',lv:[3,4,5],hp:5,timer:25,patrol:[[3,29],[14,29]],lines:["Stop! Nobody runs on the school yard!","Answer my questions, then you can go."],after:["Okay, okay. But walk slowly!"]},
+{x:8,y:35,id:'schulleiterin',name:'Schulleiterin Dr. Grammatika',foe:'rex',lv:[3,4,5,6],hp:8,boss:2,auto:18,autoDmg:12,specials:['konter','shield','haste'],every:3,req:['nils','ava','rosi','tim','brandt'],
+ wait:"Today is the school championship. Beat all the trainers in the south first!",
+ lines:["Welcome to the gym. Today is the school championship.","My Präsentus Rex attacks even while you think. Hurry up!"],after:["Congratulations! Rosi's bus takes you to the Sunny Lake Festival now."]}
+];
+m.ndef=[
+{x:8,y:10,id:'kloppe',name:'Hausmeister Herr Kloppe',lines:()=>!LOCKS.L.open()?["Moin! Ich bin der Hausmeister.","Besiege Jonas, Mia, Lea und Bruno. Dann öffnet sich das Lehrerzimmer, wo Konrektor Dr. Zeitmann wartet.","Kleiner Tipp: Bei he, she, it das -s nicht vergessen!"]:!isB('konrektor')?["Das Lehrerzimmer ist offen. Der Konrektor wartet. Bosse greifen von selbst an, also nicht zu lange überlegen!"]:!isB('schulleiterin')?["Das Tor zum Neubau ist offen. Geh durch den Gang neben der Mensa nach Süden.","In der Sporthalle wartet die Schulleiterin, aber erst, wenn du alle Trainer im Süden besiegt hast."]:["Rosis Bus an der Haltestelle fährt dich jetzt zum Sunny Lake Festival. Viel Spaß!"]},
 {x:4,y:11,id:'sani',name:'Schulsanitäterin Pia',lines:()=>["Stell dich auf das rote Kreuz neben mir. Dann wird dein Grammon wieder fit!"]},
-{x:10,y:30,id:'emma',name:'Schülerin Emma',lines:()=>["Hi! Hier im Süden sind die Fragen schwerer.","Hast du schon Skills gelernt? Tippe unten auf „Skills“. Der 50:50-Joker und die Zweite Chance helfen sehr!","In der Sporthalle gibt es übrigens auch ein rotes Kreuz zum Heilen."]}
+{x:10,y:30,id:'emma',name:'Schülerin Emma',lines:()=>["Vorsicht! Herr Brandt und Coach Tim laufen hier Streife. Wenn sie dich sehen, fordern sie dich sofort heraus.","Manche Gegner haben einen Countdown. Wenn die Zeit abläuft, zählt das wie ein Fehler!","Mit jeder richtigen Antwort lädt sich die Spezialattacke deines Grammon auf. Nutze sie gegen Bosse!"]}
 ];}
+
+/* Festival */
+{const m=newMap('fest','Sunny Lake Festival',36,30),R=m.R,S=m.S;
+R(0,0,36,1,'Z');R(0,29,36,1,'Z');R(0,0,1,30,'Z');R(35,0,1,30,'Z');
+R(1,27,34,2,'r');R(4,27,6,1,'Y');R(4,28,6,1,'U');R(1,26,34,1,'=');S(7,26,'X');
+R(1,23,34,1,'Z');S(16,23,'O');S(19,23,'O');
+R(17,3,2,23,'y');R(1,14,34,1,'y');
+R(14,1,8,2,'#');S(18,2,'V');
+R(3,2,10,3,'S');S(2,3,'A');S(13,3,'A');R(3,5,10,6,'y');
+[22,25,28,31].forEach(x=>{S(x,3,'k');S(x+1,3,'k')});R(22,5,11,1,'y');[[23,7],[26,7],[29,7],[32,7]].forEach(([x,y])=>S(x,y,'m'));
+R(2,16,8,6,'w');R(6,15,1,4,'J');
+R(10,16,4,6,',');R(2,11,10,2,',');R(21,16,12,6,',');R(21,9,12,3,',');
+[[22,17],[25,16],[28,17],[31,16],[23,20],[26,21],[30,20]].forEach(([x,y])=>S(x,y,'e'));
+[[16,6],[19,6],[16,10],[19,10],[16,18],[19,18],[16,21],[19,21]].forEach(([x,y])=>S(x,y,'o'));
+S(14,18,'H');
+placeTrees(m,[[1,1],[2,1],[33,1],[34,1],[1,24],[34,24],[34,12],[1,9],[33,22],[10,24],[26,24]]);
+m.signs={"20,24":"Sunny Lake Festival: Main Stage links, Food Court rechts, Campsite hinten rechts, Backstage ganz oben.","5,13":"Lake. No swimming after the fireworks!","20,15":"Campsite. Please put up your tent here."};
+placeSigns(m);
+m.warps=[{x:7,y:26,to:'school',tx:13,ty:43,dir:'up',cond:()=>true,go:["Rosis Bus bringt dich zurück zur Schule."]},
+ {x:18,y:2,to:'back',tx:12,ty:25,dir:'up',cond:()=>isB('marla'),no:["Backstage – VIP only!","Nur wer Festival-Chefin Marla besiegt, darf hinein."],go:["Du betrittst den Backstage-Bereich …"]}];
+m.heal=[[14,19]];m.dmg=1.25;m.xp=1.3;m.music='fest';
+m.arena=()=> 'fest';
+m.zone=(x,y)=>({pool:['zeltzack','glitzerling','lampion','snackslime'],lv:y>=16?[7,8]:[7,8,4],hp:3});
+m.tdef=[
+{x:19,y:22,id:'jana',name:'Ticket-Kontrolleurin Jana',foe:'glitzerling',lv:[7],hp:4,lines:["Tickets, please! Do you have a wristband?","No? Then answer my questions first!"],after:["Okay, you can go in. Enjoy the festival!"]},
+{x:8,y:7,id:'kai',name:'Bandmitglied Kai',foe:'bassbaer',lv:[7,8],hp:5,timer:22,lines:["Shh! We're doing a sound check right now.","Our band plays on the main stage every evening. Ready?"],after:["Wow! You rock!"]},
+{x:27,y:5,id:'ali',name:'Food-Truck-Ali',foe:'snackslime',lv:[7,8],hp:5,lines:["Welcome to my food truck! I sell the best burgers at the festival.","But first – a battle. Hurry, the queue is long!"],after:["You win a free burger. Just kidding!"]},
+{x:27,y:19,id:'lotte',name:'Camperin Lotte',foe:'zeltzack',lv:[8,5],hp:5,timer:22,lines:["I camp here every summer. My tent is next to the lake.","Do you know your words for special days and holidays?"],after:["Great! Don't forget your sleeping bag tonight!"]},
+{x:3,y:8,id:'gina',name:'Tänzerin Gina',foe:'glitzerling',lv:[7],hp:4,timer:22,patrol:[[3,8],[12,8]],lines:["Woohoo! I dance in the crowd all day!","Dance battle! Er, I mean quiz battle!"],after:["You've got the moves!"]},
+{x:2,y:14,id:'sven',name:'Security Sven',foe:'bassbaer',lv:[7,8],hp:5,timer:20,patrol:[[2,14],[15,14]],lines:["Security! Stop right there.","I check every wristband. Answer fast!"],after:["Everything's fine. Move on."]},
+{x:33,y:14,id:'sandra',name:'Security Sandra',foe:'lampion',lv:[8,4],hp:5,timer:20,patrol:[[33,14],[20,14]],lines:["I patrol the festival every night.","Nobody gets past me without a battle!"],after:["Fine, you may pass."]},
+{x:17,y:3,id:'marla',name:'Festival-Chefin Marla',foe:'festivora',lv:[4,7,8],hp:10,boss:3,auto:14,autoDmg:15,specials:['haste','shield','konter','fog','heal'],every:3,req:['jana','kai','ali','lotte'],
+ wait:"I organise this festival. Beat Jana, Kai, Ali and Lotte first – then we talk!",
+ lines:["I'm Marla. I organise this festival every year.","Backstage is for VIPs only. Beat me and my Festivora!"],after:["Impressive! The backstage area is open now."]}
+];
+m.ndef=[
+{x:15,y:18,id:'felix',name:'Sanitäter Felix',lines:()=>["Hier ist das Erste-Hilfe-Zelt. Stell dich auf das rote Kreuz, dann bist du wieder fit."]},
+{x:9,y:26,id:'rosi',name:'Busfahrerin Rosi',lines:()=>["Willkommen beim Sunny Lake Festival! Mein Bus bringt dich jederzeit zurück zur Schule.","Hier fragen dich alle nach Wörtern zu special days and holidays. Unter „Regeln“ findest du eine Wortliste!"]},
+{x:20,y:12,id:'noah',name:'Festival-Fan Noah',lines:()=>["Ich liebe special days! Merk dir: Heiligabend ist Christmas Eve, Silvester ist New Year's Eve.","Man sagt Happy birthday und Merry Christmas – aber nie Merry birthday!","Die Security läuft Streife. Wenn sie dich sieht, musst du kämpfen!"]}
+];}
+
+/* Backstage */
+{const m=newMap('back','Backstage & Hauptbühne',24,27,'#'),R=m.R,S=m.S;
+R(1,1,22,5,'B');R(1,7,22,8,'B');R(1,16,22,10,'B');
+S(12,6,'q');S(4,15,'B');S(19,15,'B');
+R(6,1,12,2,'S');S(5,2,'A');S(18,2,'A');
+[[3,8],[20,7],[8,12],[16,12],[2,13],[21,13],[7,17],[16,17],[3,22],[20,22],[9,23],[14,23]].forEach(([x,y])=>S(x,y,'C'));
+S(2,24,'H');S(12,26,'E');
+m.warps=[{x:12,y:26,to:'fest',tx:18,ty:3,dir:'down',cond:()=>true,go:["Du gehst zurück aufs Festivalgelände."]}];
+m.heal=[[2,25]];m.dmg=1.5;m.xp=1.6;m.music='fest';
+m.arena=()=> 'stage';
+m.zone=()=>null;
+m.tdef=[
+{x:6,y:20,id:'rick',name:'Roadie Rick',foe:'kabelsalat',lv:[8,6],hp:5,timer:18,lines:["Careful! I carry heavy flight cases all day.","The crew never stops. Neither do my questions!"],after:["Respect! The crew likes you."]},
+{x:17,y:20,id:'mona',name:'Tontechnikerin Mona',foe:'echo',lv:[5,6],hp:5,timer:18,specials:['fog'],every:3,lines:["I mix the sound for the headliner.","Listen! My Echo repeats every mistake!"],after:["Perfect sound. Perfect answers."]},
+{x:5,y:10,id:'fee',name:'Managerin Fee',foe:'kraftklotz',lv:[6,8,3],hp:6,timer:16,specials:['haste'],every:3,lines:["I'm the band's manager. I plan every tour.","Time is money – answer quickly!"],after:["You're hired! Just kidding."]},
+{x:2,y:18,id:'bodo',name:'Backstage-Security Bodo',foe:'kabelsalat',lv:[5,7],hp:5,timer:15,patrol:[[2,18],[21,18]],lines:["Backstage security! Where's your pass?","No pass? Then battle!"],after:["Okay, VIP. Go ahead."]},
+{x:19,y:8,id:'bea',name:'Backstage-Security Bea',foe:'echo',lv:[6,8],hp:5,timer:15,patrol:[[19,8],[19,13]],lines:["I watch this corridor every minute.","You don't get past me so easily!"],after:["Fine. DJ Tempus is waiting."]},
+{x:12,y:8,id:'tempus',name:'Headliner DJ Tempus',foe:'beatbass',lv:[5,6,8],hp:12,boss:4,auto:11,autoDmg:18,specials:['haste','konter','shield','fog'],every:3,req:['rick','mona','fee'],
+ wait:"Yo! I only battle real pros. Beat Rick, Mona and Fee first!",
+ lines:["Yo! I'm DJ Tempus, tonight's headliner!","My beats get faster and faster. Can you keep up?"],after:["Unbelievable! The door to the main stage is open."]},
+{x:12,y:3,id:'mrg',name:'Festival-Gründer Mister G.',foe:'grammatikon',lv:[2,3,4,5,6,7,8],hp:15,boss:5,final:true,auto:9,autoDmg:20,specials:['haste','konter','shield','fog','heal'],every:2,
+ lines:["So you made it to the main stage.","I founded this festival to find the true grammar champion.","Grammatikon – show them everything!"],after:["You are the true Simple Present Champion!"]}
+];
+m.ndef=[{x:3,y:24,id:'jo',name:'Crew-Sanitäter Jo',lines:()=>["Stell dich aufs rote Kreuz neben mir. Ganz oben wartet die Hauptbühne – viel Glück!"]}];}
+
+/* Grammon-Zentrum */
+{const m=newMap('center','Grammon-Zentrum',14,11,'#'),R=m.R,S=m.S;
+R(1,1,12,9,'G');R(3,4,8,1,'N');S(6,4,'G');
+[[2,2],[4,2],[9,2],[11,2],[2,7],[11,6]].forEach(([x,y])=>S(x,y,'I'));S(11,8,'H');S(7,10,'W');
+m.warps=[{x:7,y:10,to:'school',tx:27,ty:18,dir:'down',cond:()=>true,go:["Du gehst zurück auf den Schulhof."]}];
+m.heal=[[10,8]];m.dmg=1;m.xp=1;m.music='title';m.arena=()=>'';m.zone=()=>null;
+m.tdef=[];
+m.ndef=[{x:6,y:4,id:'lumen',name:'Professorin Lumen',action:'shop',lines:()=>["Willkommen im Grammon-Zentrum! Ich erforsche Grammon, die Sprache lieben.","Für Grammotaler vertraue ich dir neue Grammon an. Jedes hat eigene Fähigkeiten und einen eigenen Skillbaum."]},
+ {x:3,y:8,id:'pfleger',name:'Grammon-Pfleger Ben',lines:()=>["Du kannst dein aktives Grammon jederzeit unter „Team“ wechseln.","Nur das aktive Grammon sammelt Erfahrung. Trainiere also jedes Grammon einzeln!","Das rote Kreuz hier heilt dein ganzes Team."]}];}
+
+const LOCKS={L:{open:()=>['jonas','mia','lea','bruno'].every(isB),msg:()=>["Das Lehrerzimmer ist abgeschlossen.","Besiege erst Jonas, Mia, Lea und Bruno ("+['jonas','mia','lea','bruno'].filter(isB).length+"/4)."]},
+ Q:{open:()=>isB('konrektor'),msg:()=>["Das Tor zum Neubau ist abgeschlossen.","Herr Kloppe öffnet es, sobald du Konrektor Dr. Zeitmann im Lehrerzimmer besiegt hast."]},
+ q:{open:()=>isB('tempus'),msg:()=>["Die Tür zur Hauptbühne ist verschlossen.","Nur wer Headliner DJ Tempus besiegt, darf auf die Hauptbühne."]}};
+const SOLID=new Set(['N','I','W','#','K','T','F','d','b','n','P','m','h','c','i','x','r','u','S','A','C','k','e','w','o','Z','O','Y','U','X','V','E']);
+let ALL=[];
+const isB=id=>{const t=ALL.find(t=>t.id===id);return !!(t&&t.beaten)};
+function makeChars(){ALL=[];for(const id of MAPORDER){const m=MAPS[id];
+ m.trainers=m.tdef.map(t=>({...t,map:id,beaten:false,dir:t.patrol?'right':'down',pi:1,mv:false,next:0,fx:t.x,fy:t.y,alert:0}));
+ m.npcs=m.ndef.map(n=>({...n,dir:'down'}));ALL.push(...m.trainers)}}
 makeChars();
+const TOTALB=ALL.filter(t=>!t.boss).length;
+$('hBadgeMax').textContent=TOTALB;
 
 /* ---------- Kacheln zeichnen ---------- */
-const mapC=document.createElement('canvas');mapC.width=MW*T;mapC.height=MH*T;const mg=mapC.getContext('2d');
+let CUR=MAPS.school,M=CUR.M,MW=CUR.w,MH=CUR.h;
+const mapC=document.createElement('canvas');const mg=mapC.getContext('2d');
 let seed=1;const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
 const F=(x,y,w,h,c)=>{mg.fillStyle=c;mg.fillRect(x,y,w,h)};
 function grass(X,Y,base){F(X,Y,T,T,base||'#63b246');for(let i=0;i<9;i++){const c=rnd()<.5?'#57a33b':'#77c457';F(X+(rnd()*15|0),Y+(rnd()*15|0),rnd()<.5?2:1,1,c)}}
 function floor(X,Y){F(X,Y,T,T,'#d2a466');for(let r=0;r<4;r++){F(X,Y+r*4+3,T,1,'#b88a4f');F(X+((r*7+X/T*3)%14|0)+1,Y+r*4,1,3,'#b88a4f')}}
 function tiles(X,Y){for(let j=0;j<2;j++)for(let i=0;i<2;i++)F(X+i*8,Y+j*8,8,8,(i+j)%2?'#ece7dc':'#d6cfc1');F(X,Y,T,1,'#c6bfb1');F(X,Y,1,T,'#c6bfb1')}
 function wall(X,Y){F(X,Y,T,T,'#b85a3e');for(let r=0;r<4;r++){F(X,Y+r*4+3,T,1,'#8f3f2b');const o=r%2?0:4;for(let x=o;x<T;x+=8)F(X+x,Y+r*4,1,3,'#8f3f2b');F(X+((r%2?4:0)+1),Y+r*4,3,1,'#cc6c4f')}}
+function bwall(X,Y){F(X,Y,T,T,'#2a2838');for(let r=0;r<4;r++){F(X,Y+r*4+3,T,1,'#1c1a28');F(X+(r%2?2:9),Y+r*4,5,1,'#3a3850')}}
 function path(X,Y,y){F(X,Y,T,T,'#bdb6a8');for(let i=0;i<6;i++)F(X+(rnd()*14|0),Y+(rnd()*14|0),2,2,rnd()<.5?'#aaa395':'#cdc7ba');F(X,Y+7,T,1,'#ada697');F(X+((y%2)?3:11),Y,1,7,'#ada697');F(X+((y%2)?11:3),Y+8,1,8,'#ada697')}
+function sand(X,Y){F(X,Y,T,T,'#e3c98f');for(let i=0;i<7;i++)F(X+(rnd()*15|0),Y+(rnd()*15|0),1,1,rnd()<.5?'#cfb070':'#f0dca8')}
+function bfloor(X,Y){F(X,Y,T,T,'#3b3a48');F(X,Y,T,1,'#45445a');F(X,Y,1,T,'#45445a');if(rnd()<.25)F(X+3,Y+7,10,2,'#d9c23a')}
 function drawTile(x,y){
- const c=M[y][x],X=x*T,Y=y*T;seed=(x*73856093^y*19349663)>>>0||7;
+ const c=M[y][x],X=x*T,Y=y*T;seed=(x*73856093^y*19349663)>>>0||7;const back=CUR.id==='back';
  switch(c){
  case '.':grass(X,Y);break;
  case ',':grass(X,Y,'#4f9d38');for(let k=0;k<2;k++)for(let i=0;i<4;i++){const bx=X+1+i*4+(k?2:0),by=Y+2+k*7;F(bx,by+1,2,5,'#357f27');F(bx,by,2,2,'#8ad85c')}break;
  case 'p':grass(X,Y);for(let i=0;i<3;i++){const fx=X+2+(rnd()*11|0),fy=Y+2+(rnd()*11|0),col=['#ff6b9a','#ffd84d','#ffffff','#7fb5ff'][rnd()*4|0];F(fx,fy,3,3,col);F(fx+1,fy+1,1,1,'#e0a800')}break;
  case '=':path(X,Y,y);break;
- case '#':wall(X,Y);break;
+ case 'y':sand(X,Y);break;
+ case '#':if(back)bwall(X,Y);else wall(X,Y);break;
  case 'K':wall(X,Y);F(X,Y+3,T,10,'#6b4423');F(X,Y+4,T,8,'#2f5d3a');F(X+2+(x%3),Y+6,5,1,'#e8f0e8');F(X+3,Y+9,7+(x%2)*3,1,'#cfe0cf');break;
  case 'f':floor(X,Y);break;
  case 'G':tiles(X,Y);break;
+ case 'B':bfloor(X,Y);break;
  case 'g':F(X,Y,T,T,'#e09a52');for(let r=0;r<4;r++)F(X,Y+r*4+3,T,1,'#c97f3a');if(y===35)F(X,Y+7,T,2,'#ffffff');if(x===8)F(X+7,Y,2,T,'#ffffff');break;
  case 'D':floor(X,Y);F(X+2,Y+1,12,14,'#7b4a26');F(X+3,Y+2,10,12,'#a8703f');F(X+4,Y+3,8,10,'#b98049');F(X+11,Y+8,1,1,'#ffd23f');break;
- case 'L':if(staffOpen()){floor(X,Y);F(X+2,Y+1,12,14,'#4d5160');F(X+3,Y+2,10,12,'#a8b0c4')}else{wall(X,Y);F(X+2,Y+1,12,15,'#4d5160');F(X+3,Y+2,10,14,'#6d7385');F(X+6,Y+6,4,3,'#f2c94c');F(X+6,Y+9,4,4,'#d9a92b');F(X+7,Y+10,2,2,'#5a4300')}break;
- case 'Q':if(gateOpen()){path(X,Y,y);F(X,Y,2,T,'#8a6a3e');F(X+14,Y,2,T,'#8a6a3e')}else{grass(X,Y);F(X,Y+2,T,12,'#5b6070');for(let i=1;i<16;i+=3)F(X+i,Y+2,1,12,'#9aa0b0');F(X,Y+4,T,1,'#9aa0b0');F(X,Y+11,T,1,'#9aa0b0');F(X+6,Y+6,4,4,'#f2c94c');F(X+7,Y+7,2,2,'#5a4300')}break;
+ case 'L':if(LOCKS.L.open()){floor(X,Y);F(X+2,Y+1,12,14,'#4d5160');F(X+3,Y+2,10,12,'#a8b0c4')}else{wall(X,Y);F(X+2,Y+1,12,15,'#4d5160');F(X+3,Y+2,10,14,'#6d7385');F(X+6,Y+6,4,3,'#f2c94c');F(X+6,Y+9,4,4,'#d9a92b');F(X+7,Y+10,2,2,'#5a4300')}break;
+ case 'q':if(LOCKS.q.open()){bfloor(X,Y);F(X+1,Y,2,T,'#ffd23f');F(X+13,Y,2,T,'#ffd23f')}else{bwall(X,Y);F(X+2,Y+1,12,15,'#5a1f2a');F(X+3,Y+2,10,14,'#8a2f3f');F(X+6,Y+6,4,4,'#ffd23f');F(X+7,Y+7,2,2,'#5a4300')}break;
+ case 'Q':if(LOCKS.Q.open()){path(X,Y,y);F(X,Y,2,T,'#8a6a3e');F(X+14,Y,2,T,'#8a6a3e')}else{grass(X,Y);F(X,Y+2,T,12,'#5b6070');for(let i=1;i<16;i+=3)F(X+i,Y+2,1,12,'#9aa0b0');F(X,Y+4,T,1,'#9aa0b0');F(X,Y+11,T,1,'#9aa0b0');F(X+6,Y+6,4,4,'#f2c94c');F(X+7,Y+7,2,2,'#5a4300')}break;
+ case 'V':wall(X,Y);F(X+1,Y+1,14,15,'#1d1d24');F(X+2,Y+2,12,13,isB('marla')?'#39d353':'#c0392b');F(X+4,Y+6,8,3,'#ffffff');F(X+5,Y+7,6,1,'#1d1d24');break;
+ case 'E':bwall(X,Y);F(X+2,Y+1,12,15,'#5a6573');F(X+3,Y+2,10,13,'#8fe8a8');F(X+5,Y+6,6,3,'#1d6a3a');break;
  case 'h':F(X,Y,T,T,'#6b4423');for(let s=0;s<2;s++){F(X+1,Y+1+s*7,14,6,'#3e2614');for(let i=0;i<5;i++)F(X+2+i*3,Y+2+s*7,2,5,['#e53935','#2f80ed','#27ae60','#f2c94c','#9b51e0','#f08a24'][(i+x+s)%6])}break;
  case 'T':grass(X,Y);F(X+6,Y+10,4,6,'#6b4a2b');F(X+8,Y+10,2,6,'#4e3520');F(X+1,Y,14,11,'#3f8f2f');for(let i=0;i<10;i++)F(X+1+(rnd()*12|0),Y+(rnd()*9|0),2,2,rnd()<.5?'#2f7424':'#58ad40');F(X+1,Y+9,14,2,'#2f7424');break;
  case 'F':grass(X,Y);F(X,Y+5,T,2,'#a8844f');F(X,Y+10,T,2,'#a8844f');F(X+1,Y+3,3,11,'#8a6a3e');F(X+12,Y+3,3,11,'#8a6a3e');F(X+1,Y+3,3,1,'#c29a5e');F(X+12,Y+3,3,1,'#c29a5e');break;
+ case 'Z':grass(X,Y);F(X,Y+4,T,8,'#9aa3b5');for(let i=0;i<16;i+=4)F(X+i,Y+4,1,8,'#6b7385');F(X,Y+4,T,1,'#d6dbe6');F(X,Y+11,T,1,'#6b7385');break;
  case 's':F(X,Y,T,T,y%2?'#4fae4a':'#46a242');for(let i=0;i<4;i++)F(X+(rnd()*15|0),Y+(rnd()*15|0),1,1,'#5cbd55');break;
  case 'd':floor(X,Y);F(X+1,Y+2,14,8,'#a9744a');F(X+1,Y+2,14,1,'#c48d5e');F(X+1,Y+10,14,2,'#7e5433');F(X+5,Y+12,6,4,'#5b6b8a');F(X+3+(x%3)*3,Y+4,4,3,x%2?'#ffffff':'#7fb5ff');break;
- case 'm':tiles(X,Y);F(X,Y+3,T,9,'#c8794a');F(X,Y+3,T,1,'#e09a68');F(X,Y+12,T,2,'#8f5330');F(X+3,Y+5,4,4,'#eeeeee');F(X+4,Y+6,2,2,'#e8a33d');F(X+10,Y+5,3,4,'#eeeeee');break;
+ case 'm':if(CUR.id==='fest')sand(X,Y);else tiles(X,Y);F(X,Y+3,T,9,'#c8794a');F(X,Y+3,T,1,'#e09a68');F(X,Y+12,T,2,'#8f5330');F(X+3,Y+5,4,4,'#eeeeee');F(X+4,Y+6,2,2,'#e8a33d');F(X+10,Y+5,3,4,'#eeeeee');break;
  case 'c':tiles(X,Y);F(X+1,Y+6,14,6,'#9aa3b5');F(X+1,Y+12,14,2,'#6b7385');F(X+3,Y+1,10,7,'#2b2f3a');F(X+4,Y+2,8,5,x%2?'#4fb3ff':'#5be37d');F(X+7,Y+8,2,1,'#2b2f3a');F(X+4,Y+9,8,2,'#d6dbe6');break;
  case 'i':floor(X,Y);F(X+1,Y+3,14,10,'#1d1d24');F(X+2,Y+8,12,4,'#ffffff');for(let i=0;i<4;i++)F(X+3+i*3,Y+8,1,4,'#1d1d24');F(X+3,Y+4,10,2,'#3a3a46');break;
  case 'x':F(X,Y,T,T,'#e09a52');F(X+1,Y+2,14,12,'#8a5a30');F(X+1,Y+2,14,3,'#f2efe6');F(X+1,Y+7,14,1,'#5e3b1a');F(X+1,Y+10,14,1,'#5e3b1a');break;
  case 'b':F(X,Y,T,T,'#bdb6a8');for(const ox of [2,9]){F(X+ox,Y+3,5,1,'#6c7a89');F(X+ox,Y+3,1,10,'#6c7a89');F(X+ox+4,Y+3,1,10,'#6c7a89')}F(X,Y+12,T,1,'#5a6573');break;
  case 'n':grass(X,Y);F(X+2,Y+12,2,3,'#555');F(X+12,Y+12,2,3,'#555');F(X+1,Y+4,14,3,'#b07a45');F(X+1,Y+8,14,3,'#b07a45');F(X+1,Y+7,14,1,'#7e5433');F(X+1,Y+11,14,1,'#7e5433');break;
- case 'r':F(X,Y,T,T,'#4a4d55');for(let i=0;i<5;i++)F(X+(rnd()*15|0),Y+(rnd()*15|0),1,1,'#5a5e68');if(y===44)F(X+3,Y+15,8,2,'#f2f2f2');break;
+ case 'r':F(X,Y,T,T,'#4a4d55');for(let i=0;i<5;i++)F(X+(rnd()*15|0),Y+(rnd()*15|0),1,1,'#5a5e68');if(M[y+1]&&M[y+1][x]==='r'||M[y+1]&&M[y+1][x]==='U')F(X+3,Y+15,8,2,'#f2f2f2');break;
+ case 'Y':F(X,Y,T,T,'#4a4d55');F(X,Y+4,T,12,'#f2c500');F(X,Y+4,T,2,'#fff17a');F(X+2,Y+7,12,6,'#7fb5ff');F(X+7,Y+7,2,6,'#f2c500');break;
+ case 'U':F(X,Y,T,T,'#4a4d55');F(X,Y,T,10,'#f2c500');F(X,Y+8,T,2,'#a88a00');F(X+3,Y+9,5,5,'#1d1d24');F(X+4,Y+10,3,3,'#9aa0b0');break;
+ case 'X':path(X,Y,y);F(X+2,Y+1,12,14,'#f2c500');F(X+3,Y+2,10,12,'#a88a00');F(X+4,Y+3,8,8,'#1d1d24');F(X+5,Y+5,6,2,'#ffffff');F(X+7,Y+11,2,2,'#1d1d24');break;
  case 'u':grass(X,Y);F(X,Y+1,T,4,'#7f9cb5');F(X,Y+1,T,1,'#b8d0e3');F(X+1,Y+5,2,10,'#5a6573');F(X+13,Y+5,2,10,'#5a6573');F(X+3,Y+10,10,3,'#b07a45');break;
- case 'H':tiles(X,Y);F(X+1,Y+1,14,14,'#e0e0e0');F(X+2,Y+2,12,12,'#fafafa');F(X+6,Y+4,4,8,'#e53935');F(X+4,Y+6,8,4,'#e53935');break;
+ case 'H':if(back)bfloor(X,Y);else tiles(X,Y);F(X+1,Y+1,14,14,'#e0e0e0');F(X+2,Y+2,12,12,'#fafafa');F(X+6,Y+4,4,8,'#e53935');F(X+4,Y+6,8,4,'#e53935');break;
  case 'P':grass(X,Y);F(X+7,Y+9,2,7,'#7a5530');F(X+2,Y+2,12,8,'#8a6236');F(X+3,Y+3,10,6,'#c79a5a');F(X+4,Y+4,8,1,'#7a5530');F(X+4,Y+6,6,1,'#7a5530');break;
+ case 'S':F(X,Y,T,T,'#1d1d24');F(X,Y,T,2,'#3a3a46');F(X+(x*5%12),Y+5,3,3,['#ff6fd0','#4fb3ff','#ffd23f','#39d353'][x%4]);F(X,Y+14,T,2,'#55556a');break;
+ case 'A':if(back)bfloor(X,Y);else grass(X,Y);F(X+2,Y,12,16,'#111116');F(X+5,Y+3,6,6,'#3a3a46');F(X+6,Y+4,4,4,'#1d1d24');F(X+6,Y+11,4,3,'#3a3a46');break;
+ case 'C':bfloor(X,Y);F(X+1,Y+2,14,12,'#1d1d24');F(X+1,Y+2,14,1,'#9aa3b5');F(X+1,Y+13,14,1,'#9aa3b5');F(X+1,Y+2,1,12,'#9aa3b5');F(X+14,Y+2,1,12,'#9aa3b5');F(X+6,Y+7,4,2,'#d6dbe6');break;
+ case 'k':sand(X,Y);F(X,Y+2,T,11,['#e53935','#2f80ed','#27ae60','#9b51e0'][((x-22)/3|0)%4]);F(X,Y+2,T,2,'#ffffff');F(X+((x%2)?0:3),Y+5,13,4,'#fff6d6');F(X+2,Y+13,4,3,'#1d1d24');F(X+10,Y+13,4,3,'#1d1d24');break;
+ case 'e':grass(X,Y,'#4f9d38');const tc=['#f08a24','#2f80ed','#e0428f','#27ae60','#ffd23f'][(x+y)%5];F(X+1,Y+5,14,10,tc);F(X+3,Y+3,10,2,tc);F(X+6,Y+1,4,2,tc);F(X+6,Y+8,4,7,'#1d1d24');F(X+1,Y+14,14,1,'rgba(0,0,0,.3)');break;
+ case 'w':F(X,Y,T,T,'#2f86d1');F(X+((x+y)%3)*4,Y+4,5,1,'#7cc4f5');F(X+((x*3+y)%3)*4+2,Y+11,5,1,'#7cc4f5');break;
+ case 'J':F(X,Y,T,T,'#2f86d1');F(X+2,Y,12,T,'#b07a45');for(let i=0;i<4;i++)F(X+2,Y+i*4+3,12,1,'#7e5433');break;
+ case 'o':grass(X,Y);F(X+7,Y+4,2,12,'#3a3a46');F(X+4,Y,8,5,'#ff9a1f');F(X+5,Y+1,6,3,'#ffd27a');break;
+ case 'N':tiles(X,Y);F(X,Y+3,T,10,'#c0392b');F(X,Y+3,T,2,'#ff6b6b');F(X,Y+11,T,2,'#7a1f1a');break;
+ case 'I':tiles(X,Y);F(X+2,Y+9,12,6,'#6b7385');F(X+3,Y+1,10,9,'rgba(160,220,255,.55)');F(X+3,Y+1,10,1,'#ffffff');{const ids=['blitz','frost','stein','schattix','melodino','glitzer','pixel'];const id=ids[(x+y)%ids.length];const a=ART[id+'0'],p=PAL[id+'0'];for(let j=0;j<12;j+=2)for(let i=0;i<12;i+=2){const c=a[j][i];if(c!=='.'){mg.fillStyle=p[c];mg.fillRect(X+5+i/2,Y+3+j/2,1,1)}}}break;
+ case 'W':wall(X,Y);F(X+2,Y+1,12,15,'#2f86d1');F(X+3,Y+2,10,13,'#7cc4f5');F(X+5,Y+4,6,6,'#ffffff');F(X+7,Y+5,2,4,'#e53935');F(X+6,Y+6,4,2,'#e53935');break;
+ case 'O':grass(X,Y);F(X+1,Y+1,14,14,'#c0392b');F(X+1,Y+1,14,3,'#ffffff');F(X+3,Y+6,10,5,'#7fb5ff');F(X+3,Y+12,10,2,'#7a1f1a');break;
  default:grass(X,Y);
  }}
-function renderMap(){for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)drawTile(x,y);
- const fx=20*T+3,fy=2*T+3,fw=12*T-6,fh=8*T-6;mg.fillStyle='#f4fff0';
- mg.fillRect(fx,fy,fw,2);mg.fillRect(fx,fy+fh-2,fw,2);mg.fillRect(fx,fy,2,fh);mg.fillRect(fx+fw-2,fy,2,fh);mg.fillRect(26*T-1,fy,2,fh);
- for(let a=0;a<28;a++){const ang=a/28*Math.PI*2;mg.fillRect(26*T+Math.round(Math.cos(ang)*14)-1,6*T+Math.round(Math.sin(ang)*14)-1,2,2)}
- mg.fillStyle='#ffffff';mg.fillRect(fx-2,5*T,3,2*T);mg.fillRect(fx+fw-1,5*T,3,2*T);}
+function renderMap(){mapC.width=MW*T;mapC.height=MH*T;for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)drawTile(x,y);if(CUR.deco)CUR.deco(mg)}
+function setMap(id){CUR=MAPS[id];M=CUR.M;MW=CUR.w;MH=CUR.h;renderMap()}
 
 /* ---------- Zustand ---------- */
 const cv=$('cv'),g=cv.getContext('2d');
-let st='start',mon=null,stage=0,lvl=1,xp=0,sp=0,sk={},hp=100,score=0,streak=0,right=0,total=0,badges=0,cool=0,held=null,scale=3,champion=false;
+let team=[],active=0,coins=0;
+let st='start',mon=null,stage=0,lvl=1,xp=0,sp=0,sk={},hp=100,score=0,streak=0,right=0,total=0,cool=0,held=null,scale=3,champion=false;
 const P={x:6,y:15,dir:'up',moving:false,t0:0,fx:6,fy:15,tx:6,ty:15,step:0};
-const DUR=170,DIRS={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
-const SAVE='grammon-save-v2';
+const DUR=170,PDUR=330,DIRS={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
+const SAVE='grammon-save-v3',MAXLV=30;
 let best=0;try{best=+localStorage.getItem('grammon-best')||0}catch(e){}
-const maxHp=()=>100+15*(sk.vital||0);
+const maxHp=()=>100+15*K('vital')+(mon&&mon.id==='stein'?30:0);
+const chargeMax=()=>mon&&mon.id==='pixel'?4:3;
+const dodgeP=()=>.08*K('dodge')+(mon&&mon.id==='schattix'?.15:0);
+const xpMul=()=>1+.1*K('xpboost')+(mon&&mon.id==='melodino'?.1:0);
 const need=l=>40+l*20;
-const mName=()=>mon.names[stage],mAtk=()=>mon.atks[stage],mKey=()=>mon.id+stage;
-function resetSk(){sk={};SKILLS.forEach(s=>sk[s.id]=0)}
+const mName=()=>mon.names[stage],mAtk=()=>mon.atks[stage],mSp=()=>mon.sps[stage],mKey=()=>mon.id+stage;
+const badges=()=>ALL.filter(t=>t.beaten&&!t.boss).length,bossCount=()=>ALL.filter(t=>t.beaten&&t.boss).length;
+function resetSk(){sk={};Object.keys(SKP).forEach(k=>sk[k]=0)}
 resetSk();
+function newMonState(id){const o={id,stage:0,lvl:1,xp:0,sp:0,sk:{},hp:0};Object.keys(SKP).forEach(k=>o.sk[k]=0);o.hp=100+(id==='stein'?30:0);return o}
+function snap(){if(!mon||!team[active])return;Object.assign(team[active],{id:mon.id,stage,lvl,xp,sp,sk:{...sk},hp})}
+function useMon(i){snap();active=i;const o=team[i];mon=MONS[o.id];stage=o.stage;lvl=o.lvl;xp=o.xp;sp=o.sp;sk={...o.sk};hp=Math.min(maxHp(),o.hp);hud()}
+function healAll(){snap();team.forEach(o=>{const m0=mon,s0=sk;mon=MONS[o.id];sk=o.sk;o.hp=maxHp();mon=m0;sk=s0});hp=maxHp()}
 
-function hud(){$('hScore').textContent=score;$('hBadge').textContent=badges;$('hLv').textContent=lvl;
+function hud(){$('hScore').textContent=score;$('hBadge').textContent=badges();$('hCoins').textContent=coins;$('hLv').textContent=lvl;
  const p=Math.max(0,hp/maxHp()*100);$('hHp').style.width=p+'%';$('hHp').style.background=p>50?'#5be37d':p>25?'#ffd23f':'#ff5a5a';
- $('hXp').style.width=(lvl>=20?100:xp/need(lvl)*100)+'%';$('spDot').hidden=!sp;$('spDot').textContent=sp;
+ $('hXp').style.width=(lvl>=MAXLV?100:xp/need(lvl)*100)+'%';$('spDot').hidden=!sp;$('spDot').textContent=sp;
  if(mon)bigSprite($('hudMon'),mKey(),mKey(),false)}
-function save(){if(!mon)return;try{localStorage.setItem(SAVE,JSON.stringify({mon:mon.id,stage,lvl,xp,sp,sk,hp,score,right,total,champion,beaten:trainers.filter(t=>t.beaten).map(t=>t.id),x:P.x,y:P.y}))}catch(e){}}
-function loadSave(){try{return JSON.parse(localStorage.getItem(SAVE)||'null')}catch(e){return null}}
+
+/* ---------- Speichern: lokal + Code ---------- */
+function skPack(o){return parseInt(MONS[o.id].skills.map(k=>o.sk[k]||0).join(''),4)||0}
+function stateArr(){snap();const bits=ALL.map(t=>t.beaten?'1':'0').join('');
+ const head=[4,coins,active,score,right,total,champion?1:0,parseInt(bits.split('').reverse().join(''),2)||0,MAPORDER.indexOf(CUR.id),P.x,P.y,team.length];
+ team.forEach(o=>head.push(MONIDS.indexOf(o.id),o.stage,o.lvl,o.xp,o.sp,skPack(o),o.hp));return head}
+function chk(s){let h=7;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%1679616;return h.toString(36).toUpperCase().padStart(4,'0')}
+function makeCode(){const body=stateArr().map(n=>Math.max(0,Math.floor(n)).toString(36)).join('-').toUpperCase();return 'GRM'+chk(body)+'-'+body}
+function parseCode(code){const c=code.toUpperCase().replace(/\s+/g,'').replace(/[–—_]/g,'-');const m=/^GRM([0-9A-Z]{4})-(.+)$/.exec(c);if(!m)return null;if(chk(m[2])!==m[1])return null;
+ const a=m[2].split('-').map(x=>parseInt(x,36));if(a.some(n=>isNaN(n))||a[0]!==4||a.length<12)return null;const n=a[11];if(n<1||n>10||a.length!==12+7*n)return null;return a}
+function applyArr(a){resetGame();coins=a[1];score=a[3];right=a[4];total=a[5];champion=!!a[6];
+ const bits=a[7].toString(2).split('').reverse();ALL.forEach((t,i)=>t.beaten=bits[i]==='1');
+ team=[];for(let i=0;i<a[11];i++){const b=a.slice(12+7*i,19+7*i);const id=MONIDS[b[0]]||'fire';if(team.some(o=>o.id===id))continue;const o=newMonState(id);o.stage=Math.min(2,b[1]);o.lvl=Math.min(MAXLV,Math.max(1,b[2]));o.xp=b[3];o.sp=b[4];
+  const sks=b[5].toString(4).padStart(6,'0').slice(-6);MONS[id].skills.forEach((k,j)=>o.sk[k]=Math.min(3,+sks[j]||0));o.hp=Math.max(1,b[6]);team.push(o)}
+ active=Math.min(a[2],team.length-1);mon=null;const o=team[active];mon=MONS[o.id];stage=o.stage;lvl=o.lvl;xp=o.xp;sp=o.sp;sk={...o.sk};hp=Math.min(maxHp(),o.hp);
+ setMap(MAPORDER[a[8]]||'school');P.x=a[9];P.y=a[10];
+ if(!M[P.y]||M[P.y][P.x]===undefined||isSolid(P.x,P.y)||who(P.x,P.y)){const h=CUR.heal[0];P.x=h[0];P.y=h[1]}}
+function save(){if(!mon)return;try{localStorage.setItem(SAVE,makeCode())}catch(e){}}
+function loadLocal(){try{const c=localStorage.getItem(SAVE);return c?parseCode(c):null}catch(e){return null}}
 
 /* ---------- Dialog ---------- */
 let dq=[],dcb=null;
@@ -571,156 +880,258 @@ function next(){if(!dq.length){$('dlg').hidden=true;st='map';const c=dcb;dcb=nul
 $('dlg').addEventListener('click',()=>{if(st==='dialog')next()});
 
 /* ---------- Bewegung ---------- */
-const who=(x,y)=>trainers.find(t=>t.x===x&&t.y===y)||npcs.find(n=>n.x===x&&n.y===y);
+const who=(x,y)=>CUR.trainers.find(t=>t.x===x&&t.y===y)||CUR.npcs.find(n=>n.x===x&&n.y===y);
+function isSolid(x,y){const t=M[y]&&M[y][x];if(t===undefined)return true;if(SOLID.has(t))return true;if(LOCKS[t]&&!LOCKS[t].open())return true;return false}
+function warpAt(x,y){return CUR.warps.find(w=>w.x===x&&w.y===y)}
+function doWarp(w){held=null;clearPad();
+ if(!w.cond())return say(w.no);
+ say(w.go,()=>{const sc=$('screen');sc.classList.remove('flash');void sc.offsetWidth;sc.classList.add('flash');
+  setMap(w.to);P.x=w.tx;P.y=w.ty;P.dir=w.dir;P.moving=false;CUR.trainers.forEach(resetPatrol);music(CUR.music);save();
+  say(["— "+CUR.name+" —"])})}
 function tryMove(d){
  P.dir=d;const nx=P.x+DIRS[d][0],ny=P.y+DIRS[d][1];
  const c=who(nx,ny);if(c){held=null;clearPad();return talk(c)}
- const t=M[ny][nx];
- if(t==='P'){held=null;clearPad();return say([SIGNS[nx+','+ny]])}
- if(t==='L'&&!staffOpen()){held=null;clearPad();return say(["Das Lehrerzimmer ist abgeschlossen.","Besiege erst alle 8 Trainer ("+badges+"/8 geschafft)."])}
- if(t==='Q'&&!gateOpen()){held=null;clearPad();return say(["Das Tor zum Neubau ist abgeschlossen.","Herr Kloppe öffnet es, wenn du 4 Abzeichen hast ("+badges+"/4)."])}
+ const t=M[ny][nx];const w=warpAt(nx,ny);if(w)return doWarp(w);
+ if(t==='P'){held=null;clearPad();return say([CUR.signs[nx+','+ny]])}
+ if(LOCKS[t]&&!LOCKS[t].open()){held=null;clearPad();return say(LOCKS[t].msg())}
  if(SOLID.has(t))return;
  P.moving=true;P.t0=performance.now();P.fx=P.x;P.fy=P.y;P.tx=nx;P.ty=ny;}
 function arrive(){P.x=P.tx;P.y=P.ty;P.moving=false;P.step++;
  const t=M[P.y][P.x];if(cool>0)cool--;
- if(t==='H'){held=null;clearPad();SFX.heal();hp=maxHp();streak=0;hud();say([[P.y<27?"Schulsanitäterin Pia":"Rotes Kreuz","Fertig! "+mName()+" ist wieder topfit."]])}
+ if(checkSight())return;
+ if(t==='H'){held=null;clearPad();SFX.heal();healAll();streak=0;hud();say([["Rotes Kreuz","Fertig! Dein ganzes Team ist wieder topfit."]])}
  else if(t===','&&cool===0&&Math.random()<.13)wild();
  if(P.step%5===0)save();}
 function talk(c){
  const face={up:'down',down:'up',left:'right',right:'left'};c.dir=face[P.dir];
- if(!c.foe)return say(c.lines().map(l=>[c.name,l]));
+ if(!c.foe)return say(c.lines().map(l=>[c.name,l]),c.action==='shop'?openShop:null);
  if(c.beaten)return say(c.after.map(l=>[c.name,l]));
- say(c.lines.map(l=>[c.name,l]),()=>battle({...FOES[c.foe],hp:c.hp,lv:c.lv,trainer:c}));}
-function wild(){
- let pool,lv;
- if(P.y>=41){pool=['progresso','wortwirbel'];lv=[5,6]}
- else if(P.y>=28){pool=['kraftklotz','progresso','signalo'];lv=[4,5]}
- else if(P.x<=9){pool=['verbix','endungo'];lv=[1,2]}
- else if(P.y<=14){pool=['endungo','fragolem'];lv=[2,3]}
- else{pool=['fragolem','signalo'];lv=[3,4]}
- held=null;clearPad();st='busy';const f=pool[Math.random()*pool.length|0];
- battle({...FOES[f],hp:P.y>=28?3:2,lv,trainer:null});}
+ if(c.req&&!c.req.every(isB)){const names=c.req.map(id=>ALL.find(t=>t.id===id).name);return say([[c.name,c.wait],"Noch zu besiegen: "+c.req.filter(id=>!isB(id)).map(id=>ALL.find(t=>t.id===id).name).join(', ')+" ("+c.req.filter(isB).length+"/"+c.req.length+")"])}
+ say(c.lines.map(l=>[c.name,l]),()=>battle(mkFoe(c)));}
+function mkFoe(c){return {...FOES[c.foe],hp:c.hp,lv:c.lv,trainer:c,timer:c.timer||0,auto:c.auto||0,autoDmg:c.autoDmg||0,specials:c.specials||null,every:c.every||3}}
+function wild(){const z=CUR.zone(P.x,P.y);if(!z)return;
+ held=null;clearPad();st='busy';const f=z.pool[Math.random()*z.pool.length|0];
+ battle({...FOES[f],hp:z.hp,lv:z.lv,trainer:null,timer:0,auto:0,specials:null});}
+
+/* ---------- Patrouillen ---------- */
+function resetPatrol(t){if(!t.patrol)return;t.x=t.patrol[0][0];t.y=t.patrol[0][1];t.fx=t.x;t.fy=t.y;t.pi=1;t.mv=false;t.next=0;t.alert=0}
+function sees(t){if(t.beaten||!t.patrol||t.mv)return false;const [dx,dy]=DIRS[t.dir];
+ for(let i=1;i<=4;i++){const x=t.x+dx*i,y=t.y+dy*i;if(P.x===x&&P.y===y)return true;if(isSolid(x,y)||who(x,y))return false}return false}
+function checkSight(){if(st!=='map'||P.moving)return false;for(const t of CUR.trainers){if(sees(t)){engage(t);return true}}return false}
+function engage(t){st='busy';held=null;clearPad();t.alert=performance.now();SFX.alert();
+ const dx=P.x-t.x,dy=P.y-t.y;t.dir=Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up');
+ setTimeout(()=>{t.alert=0;st='map';say(t.lines.map(l=>[t.name,l]),()=>battle(mkFoe(t)))},800)}
+function updPatrols(now){
+ for(const t of CUR.trainers){if(!t.patrol)continue;
+  if(t.mv){if(now-t.t0>=PDUR){t.mv=false;t.fx=t.x;t.fy=t.y;const tg=t.patrol[t.pi];t.next=now+(t.x===tg[0]&&t.y===tg[1]?900:60);if(st==='map'&&!P.moving&&sees(t))engage(t)}continue}
+  if(st!=='map'||now<t.next||t.alert)continue;
+  let tg=t.patrol[t.pi];if(t.x===tg[0]&&t.y===tg[1]){t.pi^=1;tg=t.patrol[t.pi]}
+  const dx=Math.sign(tg[0]-t.x),dy=dx?0:Math.sign(tg[1]-t.y);const nx=t.x+dx,ny=t.y+dy;
+  t.dir=dx>0?'right':dx<0?'left':dy>0?'down':'up';
+  const blocked=(nx===P.x&&ny===P.y)||(P.moving&&nx===P.tx&&ny===P.ty)||isSolid(nx,ny)||CUR.trainers.some(o=>o!==t&&o.x===nx&&o.y===ny)||CUR.npcs.some(o=>o.x===nx&&o.y===ny);
+  if(blocked){t.next=now+300;if(st==='map'&&!P.moving&&sees(t))engage(t);continue}
+  t.fx=t.x;t.fy=t.y;t.x=nx;t.y=ny;t.mv=true;t.t0=now}}
 
 /* ---------- Erfahrung & Skills ---------- */
-function addXP(n){const msgs=[];if(lvl>=20)return msgs;xp+=n;
- while(lvl<20&&xp>=need(lvl)){xp-=need(lvl);lvl++;sp++;msgs.push('Level up! '+mName()+' ist jetzt Level '+lvl+' · +1 Skillpunkt')}
- if(lvl>=20)xp=0;if(msgs.length)SFX.levelup();return msgs}
+function addXP(n){const msgs=[];if(lvl>=MAXLV)return msgs;xp+=Math.round(n);
+ while(lvl<MAXLV&&xp>=need(lvl)){xp-=need(lvl);lvl++;sp++;msgs.push('Level up! '+mName()+' ist jetzt Level '+lvl+' · +1 Skillpunkt')}
+ if(lvl>=MAXLV)xp=0;if(msgs.length)SFX.levelup();return msgs}
 function evoTarget(){return lvl>=10?2:lvl>=5?1:0}
 function renderSkills(){
  bigSprite($('skSpr'),mKey(),mKey(),false);
  $('skName').textContent=mName()+' · Lv '+lvl;
  const nx=stage===0?'Entwicklung zu '+mon.names[1]+' ab Level 5':stage===1?'Entwicklung zu '+mon.names[2]+' ab Level 10':'Höchste Entwicklungsstufe erreicht';
- $('skInfo').textContent='Typ '+mon.type+' · Attacke: '+mAtk()+' · '+maxHp()+' max. LP';
- $('skXp').style.width=(lvl>=20?100:xp/need(lvl)*100)+'%';
- $('skNext').textContent=(lvl>=20?'Maximales Level':'XP '+xp+' / '+need(lvl))+' · '+nx;
+ $('skInfo').textContent='Typ '+mon.type+' · Fähigkeit: '+mon.perk+' · Attacke: '+mAtk()+' · Spezial: '+mSp()+' ('+mon.spDesc+') · '+hp+'/'+maxHp()+' LP · '+coins+' Taler · Bosse: '+bossCount()+'/5';
+ $('skXp').style.width=(lvl>=MAXLV?100:xp/need(lvl)*100)+'%';
+ $('skNext').textContent=(lvl>=MAXLV?'Maximales Level':'XP '+xp+' / '+need(lvl))+' · '+nx;
  $('skPts').textContent=sp?('Du hast '+sp+' Skillpunkt'+(sp>1?'e':'')+'!'):'Keine Skillpunkte. Sammle Erfahrung in Kämpfen.';
  $('skList').innerHTML='';
- SKILLS.forEach(s=>{const r=sk[s.id];const d=document.createElement('div');d.className='sk';
+ const tr=$('teamRow');tr.innerHTML='';snap();team.forEach((o,i)=>{const b=document.createElement('button');if(i===active)b.className='on';const c=document.createElement('canvas');bigSprite(c,o.id+o.stage,o.id+o.stage,false);const nm=document.createElement('span');nm.textContent=MONS[o.id].names[o.stage];const lvT=document.createElement('span');lvT.textContent='Lv '+o.lvl;b.append(c,nm,lvT);
+  b.onclick=()=>{if(i===active)return;useMon(i);SFX.select();save();renderSkills()};tr.append(b)});
+ mon.skills.map(id=>({id,...SKP[id]})).forEach(s=>{const r=sk[s.id]||0;const d=document.createElement('div');d.className='sk';
   d.innerHTML='<div><b></b><span class="pips">'+[0,1,2].map(i=>'<i class="'+(i<r?'on':'')+'"></i>').join('')+'</span></div><small></small><button></button>';
   d.querySelector('b').textContent=s.name;d.querySelector('small').textContent=s.desc(r);
   const b=d.querySelector('button');b.textContent=r>=3?'Max.':'Lernen';b.disabled=r>=3||!sp;
-  b.onclick=()=>{if(!sp||sk[s.id]>=3)return;sp--;sk[s.id]++;if(s.id==='vital')hp+=15;SFX.skill();hud();save();renderSkills()};
+  b.onclick=()=>{if(!sp||(sk[s.id]||0)>=3)return;sp--;sk[s.id]=(sk[s.id]||0)+1;if(s.id==='vital')hp+=15;SFX.skill();snap();hud();save();renderSkills()};
   $('skList').append(d)});}
 let prevSt='map';
-function openOv(id){if(st!=='map')return;prevSt=st;st='menu';held=null;clearPad();if(id==='skills')renderSkills();$(id).hidden=false}
+function openOv(id){if(st!=='map')return false;prevSt=st;st='menu';held=null;clearPad();$(id).hidden=false;return true}
 function closeOv(id){$(id).hidden=true;st=prevSt}
-$('skillBtn').onclick=()=>{SFX.blip();openOv('skills')};
+$('skillBtn').onclick=()=>{SFX.blip();if(st==='map'){renderSkills();openOv('skills')}};
 $('skClose').onclick=()=>closeOv('skills');
 $('rulesBtn').onclick=()=>{SFX.blip();openOv('rules')};
 $('rulesClose').onclick=()=>closeOv('rules');
+$('saveBtn').onclick=()=>{SFX.blip();if(st!=='map'||!mon)return;save();$('saveCode').textContent=makeCode();$('copyMsg').textContent='';openOv('saveOv')};
+$('saveClose').onclick=()=>closeOv('saveOv');
+$('copyBtn').onclick=()=>{const c=$('saveCode').textContent;try{navigator.clipboard.writeText(c).then(()=>{$('copyMsg').textContent='Kopiert! Füge den Code z. B. in eine Notiz ein.'},()=>{$('copyMsg').textContent='Kopieren nicht möglich. Bitte den Code abschreiben oder markieren.'})}catch(e){$('copyMsg').textContent='Kopieren nicht möglich. Bitte den Code abschreiben oder markieren.'}};
+function openShop(){prevSt='map';st='menu';held=null;clearPad();renderShop();$('shopOv').hidden=false}
+function renderShop(){snap();$('shopCoins').textContent='Deine Grammotaler: '+coins;const L=$('shopList');L.innerHTML='';
+ MONIDS.filter(id=>MONS[id].price).forEach(id=>{const m=MONS[id];const own=team.some(o=>o.id===id);const d=document.createElement('div');d.className='sitem';
+  const c=document.createElement('canvas');bigSprite(c,id+'0',id+'0',false);d.append(c);
+  const h=document.createElement('div');h.innerHTML='<b></b><span class="ty"></span>';h.querySelector('b').textContent=m.names[0];const ty=h.querySelector('.ty');ty.textContent=m.type;ty.style.background=m.col;d.append(h);
+  const sm=document.createElement('small');sm.textContent='Fähigkeit: '+m.perk+' · Spezial „'+m.sps[0]+'“: '+m.spDesc+' · Skillbaum: '+m.skills.map(k=>SKP[k].name).join(', ')+' · Entwickelt sich zu '+m.names[1]+' und '+m.names[2]+'.';d.append(sm);
+  const b=document.createElement('button');b.textContent=own?'Im Team':m.price+' Taler';b.disabled=own||coins<m.price;
+  b.onclick=()=>{if(own||coins<m.price)return;coins-=m.price;team.push(newMonState(id));SFX.evolve();hud();save();renderShop();
+   $('shopCoins').textContent='Super! '+m.names[0]+' gehört jetzt zu deinem Team. Wechsle unter „Team“, um es einzusetzen. Taler: '+coins};d.append(b);L.append(d)})}
+$('shopClose').onclick=()=>{$('shopOv').hidden=true;st='map'};
+let loadFrom='map';
+function openLoad(){$('loadCode').value='';$('loadErr').textContent='';$('loadOv').hidden=false;setTimeout(()=>{try{$('loadCode').focus()}catch(e){}},50)}
+$('loadBtnPad').onclick=()=>{SFX.blip();if(st!=='map')return;loadFrom='map';prevSt='map';st='menu';held=null;clearPad();openLoad()};
+$('codeStart').onclick=()=>{SFX.select();loadFrom='start';openLoad()};
+$('loadClose').onclick=()=>{$('loadOv').hidden=true;if(loadFrom==='map')st='map'};
+$('loadBtn').onclick=()=>{const a=parseCode($('loadCode').value);if(!a){$('loadErr').textContent='Dieser Code ist ungültig. Prüfe, ob du ihn vollständig und ohne Tippfehler eingegeben hast.';SFX.wrong();return}
+ applyArr(a);$('loadOv').hidden=true;$('start').hidden=true;$('end').hidden=true;st='map';SFX.select();music(CUR.music);hud();save();say(["Spielstand geladen! "+mName()+" (Level "+lvl+") ist bereit. Ort: "+CUR.name+"."])};
 
 /* ---------- Kampf ---------- */
-let B=null;
+let B=null,bT=null;
 function battle(foe){
- st='busy';held=null;SFX.encounter();music(foe.trainer&&foe.trainer.boss?'boss':'battle');const sc=$('screen');sc.classList.remove('flash');void sc.offsetWidth;sc.classList.add('flash');
+ st='busy';held=null;SFX.encounter();const t=foe.trainer;music(t&&t.boss?(t.boss>=3?'boss2':'boss'):'battle');const sc=$('screen');sc.classList.remove('flash');void sc.offsetWidth;sc.classList.add('flash');
  setTimeout(()=>{
-  B={...foe,cur:foe.hp,max:foe.hp,joker:sk.joker,hint:sk.hint,retry:sk.retry};st='battle';$('app').classList.add('inbattle');$('battle').hidden=false;
-  $('arena').className='arena'+(foe.trainer&&foe.trainer.boss?' boss':P.y>=28?' south':'');
-  bigSprite($('fSpr'),foe.art,foe.pal,false);drawMe();
-  $('fName').textContent=foe.name;$('fInfo').textContent=foe.trainer?'von '+foe.trainer.name:'wildes Grammon';
+  B={...foe,cur:foe.hp,max:foe.hp,joker:K('joker'),hint:K('hint'),retry:K('retry'),charge:Math.min(chargeMax(),K('charge')),armed:false,turn:0,g:0,shield:0,q:null};st='battle';$('app').classList.add('inbattle');$('battle').hidden=false;
+  $('arena').className='arena '+(t&&t.final?'final':t&&t.boss?'boss':CUR.arena(P.x,P.y));
+  const fs=$('fSpr');bigSprite(fs,foe.art,foe.pal,false);fs.className=t&&t.boss?'big':'';drawMe();
+  $('fName').textContent=foe.name;$('fInfo').textContent=t?'von '+t.name:'wildes Grammon';
   bars();
-  $('flee').hidden=!!foe.trainer;$('qTopic').textContent=foe.trainer?(foe.trainer.boss?'Endkampf':'Trainerkampf'):'Wildes Grammon';
-  $('qText').textContent=foe.trainer?foe.trainer.name+' schickt '+foe.name+' in den Kampf!':'Ein wildes '+foe.name+' springt aus dem Gras!';
+  $('flee').hidden=!!t;$('qTopic').textContent=t?(t.final?'Finale!':t.boss?'Bosskampf '+t.boss+'/5':'Trainerkampf'):'Wildes Grammon';
+  let intro=t?t.name+' schickt '+foe.name+' in den Kampf!':'Ein wildes '+foe.name+' springt aus dem Gras!';
+  const notes=[];if(foe.auto)notes.push(foe.name+' greift alle '+foe.auto+' Sekunden von selbst an');if(foe.timer)notes.push('Countdown: '+foe.timer+' Sekunden pro Frage');if(foe.specials)notes.push('Spezialattacken möglich');
+  $('qText').textContent=intro;$('timer').hidden=true;
   $('opts').innerHTML='';$('opts').className='opts';$('skbar').innerHTML='';
-  $('fb').innerHTML='<button class="go" id="goBtn">Los geht’s!</button>';$('goBtn').onclick=ask;
+  $('fb').innerHTML=(notes.length?'<div class="fb tip"><strong>Achtung!</strong>'+notes.join(' · ')+'.</div>':'')+'<button class="go" id="goBtn">Los geht’s!</button>';$('goBtn').onclick=ask;
+  clearInterval(bT);bT=setInterval(btick,100);
  },foe.trainer?250:900);}
-function drawMe(){const c=$('mSpr');bigSprite(c,mKey(),mKey(),true);c.className='s'+stage;$('mName').textContent=mName();$('mInfo').textContent='Lv '+lvl+' · Typ '+mon.type}
-function bars(){$('fHp').style.width=(B.cur/B.max*100)+'%';const p=Math.max(0,hp/maxHp()*100);$('mHp').style.width=p+'%';$('mHp').style.background=p>50?'#5be37d':p>25?'#ffd23f':'#ff5a5a';
- $('mXp').style.width=(lvl>=20?100:xp/need(lvl)*100)+'%';$('mInfo').textContent='Lv '+lvl+' · '+hp+'/'+maxHp()+' LP';hud()}
-function skillBar(){const bar=$('skbar');bar.innerHTML='';if(!B||B.lock)return;
- const mk=(label,n,fn)=>{const b=document.createElement('button');b.textContent=label+' ('+n+')';b.disabled=!n;b.onclick=fn;bar.append(b)};
- if(sk.joker)mk('50:50',B.joker,useJoker);
- if(sk.hint)mk('Regel-Blick',B.hint,useHint);
- if(sk.retry){const s=document.createElement('span');s.textContent='Zweite Chance: '+B.retry;bar.append(s)}}
-function useJoker(){if(!B||B.lock||!B.joker||B.jokered)return;B.joker--;B.jokered=true;SFX.select();
+function drawMe(){const c=$('mSpr');bigSprite(c,mKey(),mKey(),true);c.className='s'+stage;$('mName').textContent=mName()}
+function bars(){if(!B)return;$('fHp').style.width=(B.cur/B.max*100)+'%';const p=Math.max(0,hp/maxHp()*100);$('mHp').style.width=p+'%';$('mHp').style.background=p>50?'#5be37d':p>25?'#ffd23f':'#ff5a5a';
+ $('mXp').style.width=(lvl>=MAXLV?100:xp/need(lvl)*100)+'%';$('mInfo').textContent='Lv '+lvl+' · '+hp+'/'+maxHp()+' LP';
+ const tags=[];if(B.shield)tags.push('Schild');if(B.konter)tags.push('Konter');if(B.haste)tags.push('Zeitraffer');if(B.fog)tags.push('Nebel');
+ $('fStat').innerHTML=tags.map(x=>'<i>'+x+'</i>').join('');hud()}
+const focusMul=()=>1+.15*K('focus');
+function timerUI(){const box=$('timer');if(!B||!B.q||B.lock||(!B.timer&&!B.auto)){box.hidden=true;return}box.hidden=false;
+ if(B.timer){const p=Math.max(0,B.left/B.limit);$('tFill').style.width=p*100+'%';$('tLbl').textContent='Countdown '+Math.ceil(B.left)+' s';box.className='timer'+(B.left<4?' low':'')}
+ else{const p=Math.min(1,B.g/B.autoT);$('tFill').style.width=p*100+'%';$('tLbl').textContent='Angriff lädt';box.className='timer auto'+(p>.8?' low':'')}}
+function btick(){if(!B||st!=='battle'||B.lock||!B.q||B.frozen)return;const sp2=B.haste?2:1;
+ if(B.timer){B.left-=.1*sp2;if(B.left<=0){B.left=0;timerUI();return answer(null,{ok:false},true)}}
+ if(B.auto){B.g+=.1*sp2;if(B.g>=B.autoT){B.g=0;bossAuto()}}
+ timerUI()}
+function toast(msg){const b=$('toastBox');b.innerHTML='';const d=document.createElement('div');d.className='toast';d.textContent=msg;b.append(d)}
+function bossAuto(){let dmg=Math.max(5,Math.round(B.autoDmg*CUR.dmg)-2*K('armor')-(mon.id==='pixel'?5:0));
+ if(B.barrier){B.barrier=0;bars();toast('Steinmauer blockt den Angriff!');return}
+ if(Math.random()<dodgeP()){toast(mName()+' weicht aus!');return}
+ if(Math.random()<.12*K('thorns')&&B.cur>1){B.cur--;setTimeout(()=>anim($('fSpr'),'hit'),200);toast('Stachelhaut kontert! Treffer!')}
+ hp=Math.max(0,hp-dmg);
+ anim($('fSpr'),'lungeL');setTimeout(()=>{anim($('mSpr'),'hit');SFX.hurt()},200);if(!$('toastBox').firstChild||!/kontert/.test($('toastBox').textContent))toast(B.name+' greift an! −'+dmg+' LP');setTimeout(bars,250);
+ if(hp<=0){B.lock=true;$('timer').hidden=true;$('skbar').innerHTML='';[...$('opts').children].forEach(b=>b.disabled=true);setTimeout(lose,900)}}
+function skillBar(){const bar=$('skbar');bar.innerHTML='';if(!B||B.lock||!B.q)return;
+ const mk=(label,n,fn,cls)=>{const b=document.createElement('button');b.textContent=label;if(cls)b.className=cls;b.disabled=!n;b.onclick=fn;bar.append(b);return b};
+ const spb=mk((B.armed?'Bereit: ':'Spezial: ')+mSp(),B.charge>=chargeMax()&&!B.armed,armSpecial,'sp'+(B.armed?' armed':''));
+ if(!B.armed){const m=document.createElement('span');m.className='meter';m.innerHTML=[...Array(chargeMax()).keys()].map(i=>'<b class="'+(i<B.charge?'on':'')+'"></b>').join('');spb.append(m)}
+ if(K('joker'))mk('50:50 ('+B.joker+')',B.joker&&!B.jokered,useJoker);
+ if(K('hint'))mk('Regel-Blick ('+B.hint+')',B.hint&&!B.hinted,useHint);
+ if(K('retry')){const s=document.createElement('span');s.textContent='2. Chance: '+B.retry;bar.append(s)}}
+function armSpecial(){if(!B||B.lock||B.charge<chargeMax()||B.armed)return;B.armed=true;SFX.select();
+ $('fb').innerHTML='<div class="fb sp"><strong>'+mSp()+' ist bereit!</strong>Beantworte diese Frage richtig: '+mon.spDesc+'.</div>';skillBar()}
+function useJoker(free){if(!B||B.lock||B.jokered||(!free&&!B.joker))return;if(!free)B.joker--;B.jokered=true;SFX.select();
  const wrong=[...$('opts').children].filter(b=>!b.dataset.ok&&!b.disabled);shuffle(wrong).slice(0,2).forEach(b=>{b.disabled=true;b.classList.add('gone')});skillBar()}
 function useHint(){if(!B||B.lock||!B.hint||B.hinted)return;B.hint--;B.hinted=true;SFX.select();
  $('fb').innerHTML='<div class="fb tip"><strong>Regel-Blick</strong>'+HINTS[B.qlv]+'</div>';skillBar()}
 const gapify=(s,fill)=>{let i=0;const parts=fill?fill.split(' … '):null;return s.replace(/___/g,()=>parts?'<span class="gap okw">'+parts[Math.min(i++,parts.length-1)]+'</span>':'<span class="gap">&nbsp;</span>')};
 function ask(){
  SFX.blip();const {lv,q}=pickQ(B.lv);B.q=q;B.qlv=lv;B.lock=false;B.counted=false;B.retried=false;B.jokered=false;B.hinted=false;
+ if(B.timer){B.limit=B.timer*focusMul()*(mon.id==='blitz'?1.2:1);B.left=B.limit}
+ if(B.auto){B.autoT=B.auto*focusMul()*(1+.12*K('freeze'))*(mon.id==='frost'?1.25:1)}
  $('qTopic').textContent=TOPIC[lv];
  $('qText').innerHTML=gapify(q[0]);
  const opts=shuffle(q[1].map((t,i)=>({t,ok:i===q[2]})));
- const long=opts.some(o=>o.t.length>18);$('opts').className='opts'+(long?' one':'');
+ const long=opts.some(o=>o.t.length>18);$('opts').className='opts'+(long?' one':'')+(B.fog?' fog':'');
+ if(B.fog){const qq=q;setTimeout(()=>{if(B&&B.q===qq)$('opts').classList.remove('fog')},3000)}
  $('opts').innerHTML='';opts.forEach(o=>{const b=document.createElement('button');b.textContent=o.t;b.onclick=()=>answer(b,o);b.dataset.ok=o.ok?1:'';$('opts').append(b)});
- $('fb').innerHTML='';skillBar();}
+ $('fb').innerHTML='';skillBar();bars();timerUI();
+ if(B.autoJoker){B.autoJoker=false;setTimeout(()=>{if(B&&!B.lock)useJoker(true)},B.fog?3050:50)}}
 function anim(el,cls){el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls)}
-function answer(btn,o){
- if(B.lock)return;
+function answer(btn,o,timeout){
+ if(!B||B.lock)return;
  if(!B.counted){total++;B.counted=true}
- if(!o.ok&&B.retry>0&&!B.retried){B.retry--;B.retried=true;btn.disabled=true;btn.classList.add('wrong');SFX.wrong();
+ if(!o.ok&&!timeout&&B.retry>0&&!B.retried){B.retry--;B.retried=true;btn.disabled=true;btn.classList.add('wrong');SFX.wrong();
   $('fb').innerHTML='<div class="fb tip"><strong>Zweite Chance!</strong>Das war nicht richtig. Wähle noch einmal, ohne Schaden.</div>';skillBar();return}
- B.lock=true;$('skbar').innerHTML='';
+ B.lock=true;$('skbar').innerHTML='';$('timer').hidden=true;$('opts').classList.remove('fog');
  const all=[...$('opts').children];all.forEach(b=>{b.disabled=true;if(b.dataset.ok){b.classList.add('right');b.classList.remove('gone')}});
  const ans=B.q[1][B.q[2]];if(B.q[0].includes('___'))$('qText').innerHTML=gapify(B.q[0],ans);
  let html,lv=[];
  if(o.ok){
   if(B.retried)streak=0;else{right++;streak++}
-  const pts=B.retried?5:10+Math.min(streak-1,4)*5+(mon.id==='fire'?5:0)+4*sk.hunter;score+=pts;
-  const crit=Math.random()<.15*sk.crit,dmg=crit?2:1;B.cur=Math.max(0,B.cur-dmg);
-  lv=addXP(B.retried?4:10+2*Math.min(streak,5));
-  SFX.correct();anim($('mSpr'),'lungeR');setTimeout(()=>{anim($('fSpr'),'hit');SFX.hit()},300);
-  html='<div class="fb ok"><strong>'+(crit?'Volltreffer! ':'Richtig! ')+mName()+' setzt '+mAtk()+' ein. +'+pts+' Punkte'+(streak>1?' (Serie '+streak+')':'')+'</strong>'+B.q[3]+'</div>';}
- else{btn.classList.add('wrong');streak=0;const dmg=Math.max(6,(mon.id==='water'?18:25)-4*sk.armor);hp=Math.max(0,hp-dmg);
+  const pts=B.retried?5:10+Math.min(streak-1,4)*5+(mon.id==='fire'?5:0)+4*K('hunter');score+=pts;
+  const gain=B.retried?1:2+K('greed')+(mon.id==='glitzer'?1:0);coins+=gain;
+  let dmg=1,extra='',xpx=1;const crit=Math.random()<.15*K('crit');if(crit)dmg=2;const cm=crit?2:1;
+  if(B.armed){B.armed=false;B.charge=0;SFX.special();const eff=B.konter||B.haste||B.fog||B.shield;let ex='';
+   switch(mon.id){
+    case 'fire':case 'pixel':dmg=3*cm;break;
+    case 'water':{dmg=2*cm;const h=Math.round(maxHp()*.25);hp=Math.min(maxHp(),hp+h);ex=' Du heilst '+h+' LP.';break}
+    case 'grass':dmg=2*cm;B.konter=false;B.haste=false;B.g=0;ex=' Alle Boss-Effekte sind gestoppt.';break;
+    case 'blitz':dmg=2*cm;B.g=0;B.haste=false;B.charge=1;ex=' Der Boss-Angriff ist zurückgesetzt.';break;
+    case 'frost':dmg=2*cm;B.freezeNext=true;ex=' Countdown und Boss-Angriff frieren bei der nächsten Frage ein.';break;
+    case 'stein':dmg=2*cm;B.barrier=1;ex=' Eine Steinmauer schützt dich vor dem nächsten Schaden.';break;
+    case 'schattix':dmg=(eff?3:2)*cm;B.konter=false;ex=eff?' Der aktive Effekt verstärkt den Schatten!':'';break;
+    case 'melodino':{dmg=2*cm;const h=Math.round(maxHp()*.15);hp=Math.min(maxHp(),hp+h);xpx=2;ex=' Du heilst '+h+' LP und bekommst doppelte Erfahrung.';break}
+    case 'glitzer':dmg=2*cm;coins+=10;B.autoJoker=true;ex=' +10 Taler! Bei der nächsten Frage verschwinden zwei falsche Antworten.';break}
+   B.shield=0;extra=mSp()+' trifft mit voller Wucht!'+ex}
+  else if(B.shield){if(Math.random()<.25*K('pierce')){B.shield=0;extra='Durchschlag! Der Schild bricht.'}else{dmg=0;B.shield=0;extra='Der Schutzschild blockt den Treffer!'}}
+  if(!B.retried&&!extra.startsWith(mSp()))B.charge=Math.min(chargeMax(),B.charge+1);
+  if(K('regen')){const r=4*K('regen');hp=Math.min(maxHp(),hp+r)}
+  B.cur=Math.max(0,B.cur-dmg);
+  lv=addXP((B.retried?4:10+2*Math.min(streak,5))*CUR.xp*xpMul()*xpx);
+  SFX.correct();anim($('mSpr'),'lungeR');if(dmg)setTimeout(()=>{anim($('fSpr'),'hit');SFX.hit()},300);
+  html='<div class="fb ok"><strong>'+(crit&&dmg?'Volltreffer! ':'Richtig! ')+mName()+' setzt '+mAtk()+' ein. +'+pts+' Punkte'+(streak>1?' (Serie '+streak+')':'')+'</strong>'+(extra?'<b>'+extra+'</b><br>':'')+'+'+gain+' Taler · '+B.q[3]+'</div>';}
+ else{if(btn)btn.classList.add('wrong');streak=0;B.charge=0;B.armed=false;
+  let dmg=Math.max(6,Math.round((mon.id==='water'?18:25)*CUR.dmg)-4*K('armor')-(mon.id==='pixel'?5:0));const k=B.konter;if(k)dmg*=2;let blk='';
+  if(B.barrier){B.barrier=0;dmg=0;blk='Die Steinmauer blockt den Schaden! '}else if(Math.random()<dodgeP()){dmg=0;blk=mName()+' weicht aus! '}
+  hp=Math.max(0,hp-dmg);
   SFX.wrong();anim($('fSpr'),'lungeL');setTimeout(()=>{anim($('mSpr'),'hit');SFX.hurt()},420);
-  html='<div class="fb no"><strong>Leider falsch. Richtig ist: '+ans+' (−'+dmg+' LP)</strong>'+B.q[3]+'</div>';}
+  html='<div class="fb no"><strong>'+(timeout?'Zeit abgelaufen! ':'Leider falsch. ')+(k&&dmg?'Konter! ':'')+blk+'Richtig ist: '+ans+' (−'+dmg+' LP)</strong>'+B.q[3]+'</div>';}
+ B.konter=false;B.haste=false;B.fog=false;B.frozen=false;if(B.freezeNext){B.freezeNext=false;B.frozen=true}
  setTimeout(bars,250);
  $('fb').innerHTML=html+lv.map(m=>'<div class="lvup">'+m+'</div>').join('')+'<button class="go" id="goBtn">Weiter</button>';$('goBtn').onclick=cont;$('goBtn').focus({preventScroll:true});
  $('fb').scrollIntoView({block:'nearest'});}
-function cont(){if(B.cur<=0)win();else if(hp<=0)lose();else ask()}
+function cont(){if(!B)return;if(B.cur<=0)return win();if(hp<=0)return lose();B.turn++;
+ if(B.specials&&B.turn%B.every===0)return foeSpecial();ask()}
+function foeSpecial(){const k=B.specials[Math.random()*B.specials.length|0];const s=SPECIALS[k];B.q=null;
+ if(k==='heal'){if(B.cur<B.max)B.cur++;else return foeSpecialAlt()}
+ if(k==='shield')B.shield=1;if(k==='konter')B.konter=true;if(k==='haste')B.haste=true;if(k==='fog')B.fog=true;
+ SFX.bossSp();anim($('fSpr'),'lungeL');$('qTopic').textContent='Spezialattacke!';$('timer').hidden=true;$('skbar').innerHTML='';
+ $('qText').textContent=B.name+' setzt '+s.name+' ein!';$('opts').innerHTML='';bars();
+ $('fb').innerHTML='<div class="fb no"><strong>'+s.name+'</strong>'+s.msg+'</div><button class="go" id="goBtn">Weiter</button>';$('goBtn').onclick=ask}
+function foeSpecialAlt(){const alt=B.specials.filter(k=>k!=='heal');if(!alt.length)return ask();B.specials=alt.concat(['heal']);const save2=B.specials;B.specials=alt;foeSpecial();B.specials=save2}
 function win(){
- const t=B.trainer,boss=t&&t.boss;if(!boss)SFX.win();
- const bonus=t?(boss?150:60):20;score+=bonus;
- const lvm=addXP(t?(boss?120:45):15);
+ const t=B.trainer,boss=t&&t.boss;clearInterval(bT);if(!(t&&t.final))SFX.win();
+ const bonus=Math.round((t?(boss?100+50*boss:60):20)*CUR.xp);score+=bonus;
+ const lvm=addXP((t?(boss?100+30*boss:45):15)*CUR.xp*xpMul());const cw=Math.round((t?(boss?50*boss:15):5)*CUR.xp);coins+=cw;
  if(mon.id==='grass')hp=Math.min(maxHp(),hp+20);
- let msg=B.name+' ist besiegt! +'+bonus+' Bonuspunkte.';
- if(t&&!t.beaten){t.beaten=true;if(!boss){badges++;msg+=' Du erhältst ein Abzeichen ('+badges+'/8).';
-  if(badges===4){renderMap();msg+=' Das Tor zum Neubau im Süden ist jetzt offen!'}
-  if(badges===8){renderMap();msg+=' Das Lehrerzimmer ist jetzt offen!'}}}
+ let msg=B.name+' ist besiegt! +'+bonus+' Bonuspunkte und +'+cw+' Grammotaler.';
+ if(t&&!t.beaten){t.beaten=true;if(!boss)msg+=' Du erhältst ein Abzeichen ('+badges()+'/'+TOTALB+').';else msg+=' Boss '+boss+' von 5 besiegt!';renderMap()}
  if(mon.id==='grass')msg+=' '+mName()+' heilt sich.';
- $('qTopic').textContent='Sieg!';$('flee').hidden=true; $('qText').textContent=msg;$('opts').innerHTML='';$('skbar').innerHTML='';bars();
- const finishBtn=()=>{$('fb').innerHTML+='<button class="go" id="goBtn">'+(boss?'Zur Siegerehrung':'Zurück zur Karte')+'</button>';
-  $('goBtn').onclick=()=>{save();endBattle(()=>{if(t){if(boss)finish();else say(t.after.map(l=>[t.name,l]))}})}};
+ $('qTopic').textContent='Sieg!';$('flee').hidden=true;$('timer').hidden=true;
+ $('qText').textContent=msg;$('opts').innerHTML='';$('skbar').innerHTML='';bars();
+ const finishBtn=()=>{$('fb').innerHTML+='<button class="go" id="goBtn">'+(t&&t.final?'Zur Siegerehrung':'Zurück zur Karte')+'</button>';
+  $('goBtn').onclick=()=>{save();endBattle(()=>{if(t){if(t.final)finish();else say(t.after.map(l=>[t.name,l]))}})}};
  $('fb').innerHTML=lvm.map(m=>'<div class="lvup">'+m+'</div>').join('');
  if(evoTarget()>stage){
   $('fb').innerHTML+='<button class="go" id="goBtn">Weiter</button>';
   $('goBtn').onclick=()=>{const old=mName();stage=evoTarget();$('qTopic').textContent='Entwicklung!';SFX.evolve();anim($('mSpr'),'evo');
-   setTimeout(()=>{drawMe();bars();$('qText').textContent='Was? '+old+' entwickelt sich zu '+mName()+'! Neue Attacke: '+mAtk()+'.';$('fb').innerHTML='';finishBtn();save()},900);
+   setTimeout(()=>{drawMe();bars();$('qText').textContent='Was? '+old+' entwickelt sich zu '+mName()+'! Neue Attacke: '+mAtk()+'. Neue Spezialattacke: '+mSp()+'.';$('fb').innerHTML='';finishBtn();save()},900);
    $('qText').textContent=old+' leuchtet hell …';$('fb').innerHTML=''};
  }else finishBtn();
  save();}
-function lose(){
- SFX.lose();$('qText').textContent=mName()+' ist erschöpft! Du bringst es schnell zum nächsten roten Kreuz.';$('opts').innerHTML='';$('skbar').innerHTML='';
+function lose(){clearInterval(bT);if(!B)return;B.lock=true;
+ SFX.lose();$('qTopic').textContent='Niederlage';$('timer').hidden=true;$('qText').textContent=mName()+' ist erschöpft! Du bringst es schnell zum nächsten roten Kreuz.';$('opts').innerHTML='';$('skbar').innerHTML='';
  $('fb').innerHTML='<button class="go" id="goBtn">Zum roten Kreuz</button>';
- $('goBtn').onclick=()=>{hp=maxHp();streak=0;if(P.y>=28){P.x=11;P.y=38}else{P.x=4;P.y=10}P.dir='left';save();endBattle(()=>say([["Rotes Kreuz",mName()+" ist wieder fit. Tipp: Lerne Skills und schau dir die Regeln an."]]))};}
-function endBattle(cb){if(st!=='end')music('title');$('battle').hidden=true;$('app').classList.remove('inbattle');B=null;cool=4;st='map';hud();requestAnimationFrame(()=>{resize();cb&&cb()})}
+ $('goBtn').onclick=()=>{healAll();streak=0;const hs=CUR.heal.slice().sort((a,b)=>Math.abs(a[1]-P.y)-Math.abs(b[1]-P.y))[0];P.x=hs[0];P.y=hs[1];P.dir='down';CUR.trainers.forEach(resetPatrol);save();
+  endBattle(()=>say([["Rotes Kreuz",mName()+" ist wieder fit. Tipp: Lerne Skills, trainiere im hohen Gras und schau dir die Regeln an."]]))};}
+function endBattle(cb){clearInterval(bT);snap();if(st!=='end')music(CUR.music);$('battle').hidden=true;$('app').classList.remove('inbattle');B=null;cool=4;st='map';hud();requestAnimationFrame(()=>{resize();cb&&cb()})}
 $('flee').onclick=()=>{if(B&&!B.trainer&&!B.lock)endBattle(()=>say(["Du bist entkommen."]))};
 
 function finish(){st='end';champion=true;SFX.fanfare();setTimeout(()=>{if(st==='end')music('title')},2600);try{if(score>best){best=score;localStorage.setItem('grammon-best',best)}}catch(e){}save();
  $('eScore').textContent=score;$('eAcc').textContent=(total?Math.round(right/total*100):0)+' %';$('eRight').textContent=right+' / '+total;$('eLv').textContent=lvl;$('eBest').textContent=Math.max(best,score);$('end').hidden=false}
-$('keep').onclick=()=>{$('end').hidden=true;st='map';say(["Du kannst weiter Grammon im Gras trainieren und deinen Punktestand verbessern."])};
-function resetGame(){score=0;streak=0;right=0;total=0;badges=0;hp=100;cool=0;stage=0;lvl=1;xp=0;sp=0;champion=false;resetSk();makeChars();P.x=6;P.y=15;P.dir='up';P.moving=false;renderMap()}
+$('keep').onclick=()=>{$('end').hidden=true;st='map';say(["Du kannst weiter trainieren und deinen Punktestand verbessern. Denk an „Speichern“!"])};
+function resetGame(){team=[];active=0;coins=0;mon=null;score=0;streak=0;right=0;total=0;hp=100;cool=0;stage=0;lvl=1;xp=0;sp=0;champion=false;resetSk();makeChars();setMap('school');P.x=6;P.y=15;P.dir='up';P.moving=false}
 $('again').onclick=()=>{try{localStorage.removeItem(SAVE)}catch(e){}resetGame();$('end').hidden=true;showStart();hud()};
 
 /* ---------- 8-Bit-Sound ---------- */
@@ -745,19 +1156,25 @@ function noise(t,d,v,hp,dest){const a=SND.ac;if(!a)return;const s=a.createBuffer
 function drum(k,t,dest){if(k==='k')tone(150,t,.13,'sine',.5,dest,40);else if(k==='s'){noise(t,.12,.22,1200,dest);tone(190,t,.07,'triangle',.18,dest,120)}else if(k==='h')noise(t,.035,.08,7000,dest)}
 const tok=s=>s.trim().split(/\s+/);
 const arp=(ch,len=8)=>ch.map(c=>{const n=c.split(' ');let o=[];for(let i=0;i<len;i++)o.push(n[[0,1,2,1][i%4]]);return o.join(' ')}).join(' ');
+const bassl=roots=>roots.map(r=>{const up=r.replace(/\d$/,m=>+m+1);return [r,'.',up,'.',r,'.',up,'.'].join(' ')}).join(' ');
 const SONGS={
 title:{bpm:132,ch:[
  {w:'p25',v:.075,n:tok("C5 . E5 . G5 . C6 . B5 . G5 . E5 . G5 . A5 . F5 . A5 . C6 . B5 . A5 . G5 . . . E5 . G5 . C6 . E6 . D6 . C6 . B5 . A5 . G5 . F5 . E5 . D5 . C5 . . . G4 . . .")},
  {w:'p12',v:.03,n:tok(arp(['C4 E4 G4','C4 E4 G4','F4 A4 C5','G4 B4 D5','A4 C5 E5','F4 A4 C5','G4 B4 D5','C4 E4 G4']))},
  {w:'triangle',v:.22,n:tok("C3 . . C3 G2 . . . C3 . . C3 G2 . . . F2 . . F2 C3 . . . G2 . . G2 D3 . . . A2 . . A2 E3 . . . F2 . . F2 C3 . . . G2 . . G2 D3 . . . C3 . G2 . C3 . . .")},
  {w:'drum',n:tok("k . h . s . h . k . h k s . h .")}]},
+fest:{bpm:140,ch:[
+ {w:'p25',v:.07,n:tok("G5 . B5 . D6 . B5 . C6 . A5 . F#5 . A5 . G5 . B5 . D6 . G6 . F#6 . D6 . E6 . . . C6 . E6 . A6 . E6 . D6 . B5 . G5 . B5 . A5 . F#5 . D5 . F#5 . G5 . . . D5 . . .")},
+ {w:'p12',v:.03,n:tok(arp(['G4 B4 D5','G4 B4 D5','C5 E5 G5','D5 F#5 A5','E4 G4 B4','C5 E5 G5','D5 F#5 A5','G4 B4 D5']))},
+ {w:'triangle',v:.22,n:tok(bassl(['G2','G2','C3','D3','E2','C3','D3','G2']))},
+ {w:'drum',n:tok("k . h . s . h k k . h . s . h h")}]},
 battle:{bpm:168,ch:[
  {w:'p25',v:.075,n:tok("A4 . A4 C5 . A4 E5 . D5 . C5 . B4 . C5 D5 E5 . E5 G5 . E5 A5 . G5 . F5 . E5 . D5 . F5 . F5 A5 . F5 C6 . B5 . A5 . G5 . F5 E5 E5 . . . G#5 . B5 . E6 . D6 . B5 . G#5 .")},
  {w:'p12',v:.03,n:tok(arp(['A3 C4 E4','A3 C4 E4','C4 E4 G4','C4 E4 G4','F3 A3 C4','F3 A3 C4','E3 G#3 B3','E3 G#3 B3']))},
  {w:'triangle',v:.24,n:tok("A2 . A3 . A2 . A3 . A2 . A3 . A2 . A3 . C3 . C4 . C3 . C4 . C3 . C4 . C3 . C4 . F2 . F3 . F2 . F3 . F2 . F3 . F2 . F3 . E2 . E3 . E2 . E3 . E2 . E3 . E2 . E3 .")},
  {w:'drum',n:tok("k . h k s . h . k k h . s . h s")}]}
 };
-SONGS.boss={...SONGS.battle,bpm:188};
+SONGS.boss={...SONGS.battle,bpm:184};SONGS.boss2={...SONGS.battle,bpm:200};
 function tick(){const a=SND.ac;if(!a||!SND.cur)return;const sg=SONGS[SND.cur],sd=60/sg.bpm/4;
  while(SND.next<a.currentTime+.15){const t=SND.next;
   for(const c of sg.ch){const n=c.n[SND.step%c.n.length];if(n==='.')continue;if(c.w==='drum')drum(n,t,SND.mus);else tone(nf(n),t,sd*(c.w==='triangle'?1.6:.92),c.w,c.v,SND.mus)}
@@ -768,11 +1185,14 @@ function seq(notes,sd,w,v,bass){const a=ac();if(!a)return 0;let t=a.currentTime+
 const SFX={
  blip(){const a=ac();if(a)tone(1320,a.currentTime,.04,'p25',.05)},
  select(){const a=ac();if(!a)return;const t=a.currentTime;tone(880,t,.05,'p25',.08);tone(1320,t+.05,.07,'p25',.08)},
+ alert(){const a=ac();if(!a)return;const t=a.currentTime;tone(1568,t,.08,'p25',.1);tone(2093,t+.09,.14,'p25',.1)},
  encounter(){const a=ac();if(!a)return;const t=a.currentTime;for(let i=0;i<12;i++)tone(nf(['C5','E5','G5','C6'][i%4])*(1+(i>>2)*.5),t+i*.04,.05,'p25',.09);noise(t+.5,.25,.15,2000)},
  correct(){seq([['C6',1],['E6',1],['G6',1],['C7',2]],.06,'p25',.1)},
  wrong(){const a=ac();if(!a)return;const t=a.currentTime;tone(220,t,.18,'sawtooth',.09,null,150);tone(150,t+.2,.28,'sawtooth',.09,null,70)},
  hit(){const a=ac();if(!a)return;const t=a.currentTime;noise(t,.18,.3,500);tone(600,t,.15,'p25',.1,null,90)},
  hurt(){const a=ac();if(!a)return;const t=a.currentTime;noise(t,.25,.3,200);tone(300,t,.22,'square',.08,null,60)},
+ special(){const a=ac();if(!a)return;const t=a.currentTime;for(let i=0;i<10;i++)tone(300+i*120,t+i*.03,.06,'square',.07);noise(t+.3,.4,.3,300)},
+ bossSp(){const a=ac();if(!a)return;const t=a.currentTime;tone(90,t,.5,'sawtooth',.12,null,40);for(let i=0;i<6;i++)tone(nf(['E5','D#5'][i%2]),t+.1+i*.07,.06,'p25',.08)},
  heal(){seq([['C5',1],['E5',1],['G5',1],['C6',1],['E6',1],['G6',1],['C7',3]],.055,'p12',.1)},
  levelup(){setTimeout(()=>seq([['G5',1],['A5',1],['B5',1],['D6',2],['G6',4]],.07,'p25',.1,true),550)},
  skill(){seq([['E6',1],['G6',1],['C7',2]],.05,'p12',.11)},
@@ -791,18 +1211,14 @@ document.addEventListener('visibilitychange',()=>{if(!SND.ac)return;if(document.
 ['fire','water','grass'].forEach(id=>{const m=MONS[id];const b=document.createElement('button');b.className='card';
  const c=document.createElement('canvas');bigSprite(c,id+'0',id+'0',false);
  b.append(c);b.insertAdjacentHTML('beforeend','<b>'+m.names[0]+'</b><span class="ty" style="background:'+m.col+'">'+m.type+'</span><small>'+m.perk+'</small>');
- b.onclick=()=>{SFX.select();music('title');resetGame();mon=m;$('start').hidden=true;hud();save();
-  say([['Hausmeister Herr Kloppe','Willkommen auf dem Schulgelände! Du hast dich für '+m.names[0]+' entschieden.'],['Hausmeister Herr Kloppe','Acht Trainer warten auf dich. Die ersten vier findest du in den Klassenräumen, auf dem Sportplatz und in der Mensa.'],['Hausmeister Herr Kloppe','Mit 4 Abzeichen öffne ich dir das Tor zum Neubau. Mit 8 Abzeichen wartet im Lehrerzimmer der Endkampf.'],['Hausmeister Herr Kloppe','Mit jedem Level bekommst du einen Skillpunkt. Tippe unten auf „Skills“, um neue Fähigkeiten zu lernen!']])};
+ b.onclick=()=>{SFX.select();music('title');resetGame();team=[newMonState(id)];active=0;mon=null;useMon(0);$('start').hidden=true;hud();save();
+  say([['Hausmeister Herr Kloppe','Willkommen auf dem Schulgelände! Du hast dich für '+m.names[0]+' entschieden.'],['Hausmeister Herr Kloppe','Vor dir liegen vier Gebiete und fünf Bosse: Schulhof, Neubau & Sporthalle, das Sunny Lake Festival und der Backstage-Bereich.'],['Hausmeister Herr Kloppe','Besiege zuerst Jonas, Mia, Lea und Bruno. Dann wartet im Lehrerzimmer der erste Boss.'],['Hausmeister Herr Kloppe','Lerne Skills mit „Skills“ und denk an „Speichern“: Dort bekommst du einen Code für deinen Spielstand!']])};
  $('cards').append(b)});
-function showStart(){st='start';$('start').hidden=false;const s=loadSave();const cb=$('contBtn');
- if(s&&MONS[s.mon]){cb.hidden=false;cb.innerHTML='Weiterspielen<small></small>';cb.querySelector('small').textContent=MONS[s.mon].names[s.stage||0]+' · Level '+s.lvl+' · '+s.beaten.filter(i=>i!=='boss').length+'/8 Abzeichen · '+s.score+' Punkte';$('newHead').textContent='Oder neues Spiel: Wähle dein Grammon'}
+function showStart(){st='start';$('start').hidden=false;const s=loadLocal();const cb=$('contBtn');
+ if(s){cb.hidden=false;cb.innerHTML='Weiterspielen<small></small>';const nb=s[7].toString(2).split('').reverse();const nB=ALL.filter((t,i)=>nb[i]==='1'&&!t.boss).length,nBo=ALL.filter((t,i)=>nb[i]==='1'&&t.boss).length;const ab=s.slice(12+7*Math.min(s[2],s[11]-1));
+  cb.querySelector('small').textContent=MONS[MONIDS[ab[0]]].names[Math.min(2,ab[1])]+' · Level '+ab[2]+' · Team: '+s[11]+' · '+nB+'/'+TOTALB+' Abzeichen · '+nBo+'/5 Bosse · '+s[3]+' Punkte';$('newHead').textContent='Oder neues Spiel: Wähle dein Grammon'}
  else{cb.hidden=true;$('newHead').textContent='Wähle dein Grammon'}}
-$('contBtn').onclick=()=>{const s=loadSave();if(!s||!MONS[s.mon])return;SFX.select();music('title');resetGame();
- mon=MONS[s.mon];stage=s.stage||0;lvl=s.lvl||1;xp=s.xp||0;sp=s.sp||0;SKILLS.forEach(k=>sk[k.id]=(s.sk&&s.sk[k.id])||0);
- score=s.score||0;right=s.right||0;total=s.total||0;champion=!!s.champion;
- trainers.forEach(t=>{t.beaten=s.beaten.includes(t.id)});badges=trainers.filter(t=>t.beaten&&!t.boss).length;
- hp=Math.min(maxHp(),s.hp||maxHp());P.x=s.x;P.y=s.y;if(SOLID.has(M[P.y][P.x])||who(P.x,P.y)){P.x=6;P.y=15}
- renderMap();$('start').hidden=true;st='map';hud();say(["Willkommen zurück! "+mName()+" freut sich, dich zu sehen."])};
+$('contBtn').onclick=()=>{const s=loadLocal();if(!s)return;SFX.select();applyArr(s);music(CUR.music);$('start').hidden=true;st='map';hud();say(["Willkommen zurück! "+mName()+" freut sich, dich zu sehen. Ort: "+CUR.name+"."])};
 
 /* ---------- Eingabe ---------- */
 const padBtns=[...document.querySelectorAll('.dpad button')];
@@ -814,9 +1230,10 @@ padBtns.forEach(b=>{
 function pressA(){if(st==='dialog')next();else if(st==='battle'){const gb=$('goBtn');if(gb)gb.click()}}
 $('aBtn').addEventListener('click',pressA);
 const KEYS={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right',W:'up',S:'down',A:'left',D:'right'};
-addEventListener('keydown',e=>{if(KEYS[e.key]&&st!=='battle'){e.preventDefault();if(st==='map')held=KEYS[e.key]}
- else if((e.key==='Enter'||e.key===' ')&&(st==='dialog'||(st==='battle'&&document.activeElement.tagName!=='BUTTON'))){e.preventDefault();pressA()}
- else if(st==='battle'&&B&&!B.lock&&/^[1-4]$/.test(e.key)){const b=$('opts').children[+e.key-1];if(b&&!b.disabled)b.click()}});
+addEventListener('keydown',e=>{const tag=document.activeElement&&document.activeElement.tagName;if(tag==='TEXTAREA'||tag==='INPUT')return;
+ if(KEYS[e.key]&&st!=='battle'){e.preventDefault();if(st==='map')held=KEYS[e.key]}
+ else if((e.key==='Enter'||e.key===' ')&&(st==='dialog'||(st==='battle'&&tag!=='BUTTON'))){e.preventDefault();pressA()}
+ else if(st==='battle'&&B&&!B.lock&&/^[1-4]$/.test(e.key)){const b=$('opts').children[+e.key-1];if(b&&!b.disabled&&!$('opts').classList.contains('fog'))b.click()}});
 addEventListener('keyup',e=>{if(KEYS[e.key]===held)held=null});
 
 /* ---------- Zeichnen ---------- */
@@ -829,6 +1246,7 @@ function person(pal,x,y,dir,frame){
  drawArt(g,a,pal,x+3,y+(frame?0:1),dir==='left');}
 function loop(t){
  if(st==='map'&&!P.moving&&held)tryMove(held);
+ updPatrols(t);
  let px=P.x,py=P.y,frame=0;
  if(P.moving){const k=Math.min(1,(t-P.t0)/DUR);px=P.fx+(P.tx-P.fx)*k;py=P.fy+(P.ty-P.fy)*k;frame=k<.5?(P.step%2?1:2):0;if(k>=1)arrive()}
  const vw=cv.width/scale,vh=cv.height/scale;
@@ -837,13 +1255,17 @@ function loop(t){
  g.setTransform(1,0,0,1,0,0);g.fillStyle='#1a1c2a';g.fillRect(0,0,cv.width,cv.height);g.imageSmoothingEnabled=false;
  g.setTransform(scale,0,0,scale,Math.round(-cx*scale),Math.round(-cy*scale));
  g.drawImage(mapC,0,0);
- const chars=[...trainers,...npcs].map(c=>({c,y:c.y})).concat([{p:1,y:py}]).sort((a,b)=>a.y-b.y);
- for(const o of chars){
+ const list=[];
+ for(const c of CUR.trainers){let x=c.x,y=c.y,fr=0;if(c.mv){const k=Math.min(1,(t-c.t0)/PDUR);x=c.fx+(c.x-c.fx)*k;y=c.fy+(c.y-c.fy)*k;fr=k<.5?((c.x+c.y)%2?1:2):0}list.push({c,x,y,fr})}
+ for(const n of CUR.npcs)list.push({c:n,x:n.x,y:n.y,fr:0});
+ list.push({p:1,x:px,y:py,fr:frame});list.sort((a,b)=>a.y-b.y);
+ for(const o of list){
   if(o.p){person(PEOPLE.player,Math.round(px*T),Math.round(py*T)-2,P.dir,frame);continue}
-  const c=o.c;person(PEOPLE[c.id],c.x*T,c.y*T-2,c.dir,0);
-  if(c.foe&&!c.beaten&&(!c.boss||staffOpen())){const by=c.y*T-12+Math.round(Math.sin(t/220)*1.5);g.fillStyle='#ffffff';g.fillRect(c.x*T+5,by,6,8);g.fillStyle='#1b1b22';g.fillRect(c.x*T+7,by+1,2,4);g.fillRect(c.x*T+7,by+6,2,1)}
+  const c=o.c,X=Math.round(o.x*T),Y=Math.round(o.y*T);person(PEOPLE[c.id]||PEOPLE.emma,X,Y-2,c.dir,o.fr);
+  if(c.foe&&!c.beaten&&!(c.req&&!c.req.every(isB))){const by=Y-12+Math.round(Math.sin(t/220)*1.5);g.fillStyle=c.boss?'#ffd23f':'#ffffff';g.fillRect(X+5,by,6,8);g.fillStyle='#1b1b22';g.fillRect(X+7,by+1,2,4);g.fillRect(X+7,by+6,2,1)}
+  if(c.alert){g.fillStyle='#e53935';g.fillRect(X+3,Y-20,10,12);g.fillStyle='#ffffff';g.fillRect(X+7,Y-18,2,6);g.fillRect(X+7,Y-11,2,2)}
  }
  requestAnimationFrame(loop);}
-renderMap();resize();hud();showStart();requestAnimationFrame(loop);
+setMap('school');resize();hud();showStart();requestAnimationFrame(loop);
 }
 </script></body></html>
