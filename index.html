@@ -10,21 +10,21 @@
    PICTURE: Schulgelände in Vogelperspektive aus Pixelblöcken, Figuren im Blockstil
    COLOUR and TYPE: Konsolenrot, Bildschirm-Anthrazit, Gelb als Akzent; Pixelify Sans + Nunito
    LAYOUT: HUD oben, Bildschirm füllt die Mitte, Steuerung unten; im Kampf wird der Bildschirm groß */
-:root{color-scheme:light;--red:#cf3a42;--dark:#24263a;--ink:#1d1f2e;--acc:#ffd23f;--ok:#25a04c;--bad:#d63c3c}
+:root{color-scheme:light;--red:#cf3a42;--dark:#24263a;--ink:#1d1f2e;--acc:#ffd23f;--ok:#25a04c;--bad:#d63c3c;--xp:#4fb3ff}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
 body{background:radial-gradient(circle at 50% 0,#e2525a,#6e1820 75%);font:16px/1.45 Nunito,system-ui,sans-serif;color:var(--ink);overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 button{font:inherit;cursor:pointer;touch-action:manipulation}
 button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 #app{height:100dvh;max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:8px;padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom));background:linear-gradient(#d8434b,#b02b34);box-shadow:0 20px 60px rgba(0,0,0,.45)}
-.hud{display:flex;align-items:center;gap:8px;color:#fff;font-family:'Pixelify Sans',monospace;font-size:15px;min-height:44px}
-.hud canvas{width:32px;height:32px;image-rendering:pixelated;background:rgba(0,0,0,.18);border-radius:6px}
+.hud{display:flex;align-items:center;gap:10px;color:#fff;font-family:'Pixelify Sans',monospace;font-size:15px;min-height:44px}
+.hud canvas{width:40px;height:40px;image-rendering:pixelated;background:rgba(0,0,0,.18);border-radius:8px}
 .hud .grow{flex:1;display:flex;flex-direction:column;gap:3px}
 .hud .row{display:flex;justify-content:space-between;gap:10px;white-space:nowrap}
 .hpbar{height:8px;background:rgba(0,0,0,.35);border-radius:4px;overflow:hidden}
 .hpbar i{display:block;height:100%;width:100%;background:#5be37d;transition:width .4s}
-#sndBtn{width:44px;padding:0!important;font-size:20px!important}#sndBtn.off{opacity:.45;text-decoration:line-through}
-.hud button{min-height:40px;padding:0 12px;border:0;border-radius:10px;background:var(--dark);color:#fff;font-family:'Pixelify Sans';font-size:15px}
+.xpbar{height:5px;background:rgba(0,0,0,.35);border-radius:3px;overflow:hidden}
+.xpbar i{display:block;height:100%;width:0;background:var(--xp);transition:width .4s}
 .screen{flex:1;position:relative;border:7px solid var(--dark);border-radius:14px;overflow:hidden;background:#1a1c2a;min-height:0;box-shadow:0 0 0 3px #8f2129}
 #cv{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;display:block}
 .flash{animation:fl .5s steps(2) 2}
@@ -34,38 +34,53 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .dlg::after{content:"\25BC";position:absolute;right:12px;bottom:4px;font-size:12px;color:var(--red);animation:bl 1s steps(2) infinite}
 @keyframes bl{50%{opacity:0}}
 [hidden]{display:none!important}
-.pad{display:flex;justify-content:space-between;align-items:center;padding:4px 14px 6px;touch-action:none}
-.dpad{display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(3,52px)}
+.pad{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:2px 8px 4px;touch-action:none}
+.dpad{display:grid;grid-template-columns:repeat(3,50px);grid-template-rows:repeat(3,50px);flex:none}
 .dpad button{border:0;background:var(--dark);color:#9aa0c3;font-size:20px;box-shadow:0 4px 0 #11121c}
 .dpad button:active,.dpad button.on{transform:translateY(3px);box-shadow:0 1px 0 #11121c;color:#fff}
 .dpad .u{grid-area:1/2;border-radius:10px 10px 0 0}.dpad .l{grid-area:2/1;border-radius:10px 0 0 10px}
 .dpad .r{grid-area:2/3;border-radius:0 10px 10px 0}.dpad .d{grid-area:3/2;border-radius:0 0 10px 10px}
 .dpad .c{grid-area:2/2;background:var(--dark);pointer-events:none;box-shadow:0 4px 0 #11121c}
-.side{display:flex;flex-direction:column;align-items:center;gap:6px;color:#ffe3e5;font-size:13px;text-align:center}
-.abtn{width:70px;height:70px;border-radius:50%;border:0;background:var(--acc);color:var(--dark);font-family:'Pixelify Sans';font-size:26px;box-shadow:0 5px 0 #b8901a}
+.mid{display:flex;flex-direction:column;gap:7px;width:92px}
+.mid button{position:relative;min-height:40px;border:0;border-radius:20px;background:#8f222b;color:#fff;font-family:'Pixelify Sans';font-size:15px;box-shadow:0 3px 0 #5e141b}
+.mid button:active{transform:translateY(2px);box-shadow:0 1px 0 #5e141b}
+.mid button.off{opacity:.55;text-decoration:line-through}
+.dot{position:absolute;top:-6px;right:-4px;min-width:22px;height:22px;border-radius:11px;background:var(--acc);color:var(--dark);font-size:13px;line-height:22px;padding:0 5px;animation:pop 1s ease-in-out infinite}
+@keyframes pop{50%{transform:scale(1.15)}}
+.side{display:flex;flex-direction:column;align-items:center;gap:4px;color:#ffe3e5;font-size:12px;text-align:center;flex:none}
+.abtn{width:68px;height:68px;border-radius:50%;border:0;background:var(--acc);color:var(--dark);font-family:'Pixelify Sans';font-size:26px;box-shadow:0 5px 0 #b8901a}
 .abtn:active{transform:translateY(4px);box-shadow:0 1px 0 #b8901a}
 #app.inbattle .pad{display:none}
 /* Kampf */
 .battle{position:absolute;inset:0;display:flex;flex-direction:column;background:#f4f1e6;overflow:auto;z-index:4}
 .arena{position:relative;flex:1;min-height:210px;background:linear-gradient(#9fd8f7 0 52%,#7ccf5a 52% 100%)}
+.arena.south{background:linear-gradient(#ffd6a0 0 52%,#c9b48a 52% 100%)}
+.arena.boss{background:linear-gradient(#4b2a4f 0 52%,#8a5a3b 52% 100%)}
 .arena::before{content:"";position:absolute;inset:52% 0 0;background:repeating-linear-gradient(90deg,transparent 0 16px,rgba(0,0,0,.05) 16px 32px)}
 .foe,.me{position:absolute;display:flex;align-items:flex-end;gap:10px}
 .foe{top:10px;right:10px;flex-direction:row-reverse;align-items:flex-start}
 .me{bottom:10px;left:10px}
 .spr{position:relative}
 .spr canvas{display:block;image-rendering:pixelated;width:96px;height:96px;position:relative;z-index:1}
+.spr canvas.s1{width:108px;height:108px}.spr canvas.s2{width:120px;height:120px}
 .spr::after{content:"";position:absolute;left:4px;right:4px;bottom:-6px;height:16px;border-radius:50%;background:rgba(40,80,30,.35)}
 .plate{background:#fffdf5;border:3px solid var(--dark);border-radius:10px;padding:6px 10px;min-width:140px;font-family:'Pixelify Sans';font-size:15px;box-shadow:3px 3px 0 rgba(0,0,0,.2)}
 .plate small{display:block;font-family:Nunito;font-size:13px;color:#555}
 .plate .hpbar{background:#ddd;margin-top:4px}
+.plate .xpbar{background:#ddd;margin-top:3px}
 .foe .plate{margin-top:6px}
 .hit{animation:hit .45s}
 @keyframes hit{20%,60%{transform:translateX(-6px);filter:brightness(2)}40%,80%{transform:translateX(6px)}}
 .lungeR{animation:lr .35s}@keyframes lr{50%{transform:translate(24px,-12px)}}
 .lungeL{animation:ll .35s}@keyframes ll{50%{transform:translate(-24px,12px)}}
+.evo{animation:evo 1.6s}@keyframes evo{0%,20%,40%,60%,80%{filter:brightness(4) saturate(0)}10%,30%,50%,70%{filter:none}}
 .qbox{background:#fffdf5;border-top:5px solid var(--dark);padding:12px 14px 14px}
 .qhead{display:flex;justify-content:space-between;align-items:center;font-family:'Pixelify Sans';color:var(--red);font-size:14px;margin-bottom:4px;gap:8px}
-.qhead button{border:2px solid var(--dark);background:#fff;border-radius:8px;min-height:36px;padding:0 10px;font-family:'Pixelify Sans';font-size:14px}
+.qhead button,.skbar button{border:2px solid var(--dark);background:#fff;border-radius:8px;min-height:36px;padding:0 10px;font-family:'Pixelify Sans';font-size:14px}
+.skbar{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+.skbar button{background:#eaf5ff;border-color:#2a6fb0;color:#1d4d7d}
+.skbar button:disabled{opacity:.4;cursor:default}
+.skbar span{font-size:13px;color:#555;align-self:center}
 .qtext{font-size:18px;font-weight:800;margin:2px 0 10px;line-height:1.35}
 .gap{display:inline-block;min-width:3.2em;border-bottom:3px solid var(--red);text-align:center;color:var(--red)}
 .qtext .okw{color:var(--ok);border-color:var(--ok)}
@@ -75,11 +90,14 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .opts button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--dark)}
 .opts button.right{background:#d8f5df;border-color:var(--ok);box-shadow:0 3px 0 var(--ok)}
 .opts button.wrong{background:#fde0e0;border-color:var(--bad);box-shadow:0 3px 0 var(--bad)}
+.opts button.gone{opacity:.25}
 .opts button:disabled{cursor:default}
 .fb{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:15px}
-.fb.ok{background:#e3f7e8;border:2px solid var(--ok)}.fb.no{background:#fde7e7;border:2px solid var(--bad)}
+.fb.ok{background:#e3f7e8;border:2px solid var(--ok)}.fb.no{background:#fde7e7;border:2px solid var(--bad)}.fb.tip{background:#fff6d6;border:2px solid #e0b100}
 .fb strong{display:block;font-size:16px}
+.lvup{margin-top:8px;padding:8px 12px;border-radius:10px;background:#e4f2ff;border:2px solid var(--xp);font-family:'Pixelify Sans';font-size:16px;color:#1d4d7d}
 .go{display:block;width:100%;margin-top:10px;min-height:50px;border:0;border-radius:10px;background:var(--red);color:#fff;font-family:'Pixelify Sans';font-size:18px;box-shadow:0 4px 0 #8f2129}
+.go.alt{background:#3a3d5c;box-shadow:0 4px 0 #15162a}
 /* Overlays */
 .ov{position:absolute;inset:0;z-index:8;background:radial-gradient(circle at 50% 20%,#34375a,#181a29);color:#fff;overflow:auto;padding:18px 14px;text-align:center}
 .ov h1{font-family:'Pixelify Sans';font-size:clamp(30px,8vw,44px);line-height:1.05;margin:4px 0 2px;color:var(--acc);text-shadow:3px 3px 0 #b02b34}
@@ -92,7 +110,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .card b{font-family:'Pixelify Sans';font-size:17px}
 .card .ty{font-size:12px;font-weight:800;color:#fff;border-radius:20px;padding:1px 8px}
 .card small{font-size:13px;line-height:1.3;color:#444;margin-top:4px}
-.howto{margin-top:16px;background:rgba(255,255,255,.07);border-radius:12px;padding:10px 12px;text-align:left;font-size:14px;color:#d7daf0}
+.howto{margin-top:16px;background:rgba(255,255,255,.07);border-radius:12px;padding:10px 12px 10px 28px;text-align:left;font-size:14px;color:#d7daf0}
 .howto li{margin:3px 0}
 .rules{text-align:left;max-width:30em;margin:0 auto}
 .rules div{background:rgba(255,255,255,.08);border-radius:10px;padding:8px 12px;margin:8px 0;font-size:15px}
@@ -100,28 +118,46 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:22em;margin:14px auto}
 .stats div{background:rgba(255,255,255,.08);border-radius:10px;padding:10px}
 .stats strong{display:block;font-family:'Pixelify Sans';font-size:28px;color:var(--acc)}
-@media (max-width:380px){.dpad{grid-template-columns:repeat(3,46px);grid-template-rows:repeat(3,46px)}.card small{font-size:12px}.spr canvas{width:80px;height:80px}}
+.mcard{display:flex;gap:12px;align-items:center;background:#fff;color:var(--ink);border-radius:14px;padding:10px 12px;text-align:left;max-width:30em;margin:0 auto;box-shadow:0 5px 0 #0c0d16}
+.mcard canvas{width:84px;height:84px;image-rendering:pixelated;flex:none}
+.mcard b{font-family:'Pixelify Sans';font-size:20px;display:block}
+.mcard small{display:block;font-size:13px;color:#555}
+.mcard .xpbar{background:#ddd;height:8px;margin:5px 0}
+.pts{font-family:'Pixelify Sans';font-size:18px;color:var(--acc);margin:14px 0 6px}
+.sklist{display:grid;gap:8px;max-width:30em;margin:0 auto;text-align:left}
+.sk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;background:rgba(255,255,255,.08);border-radius:12px;padding:10px 12px}
+.sk b{font-family:'Pixelify Sans';font-size:17px;color:#fff}
+.sk small{grid-column:1;font-size:14px;color:#d7daf0;line-height:1.35}
+.sk .pips{display:inline-flex;gap:4px;margin-left:8px;vertical-align:middle}
+.sk .pips i{width:12px;height:12px;border-radius:3px;background:rgba(255,255,255,.2)}
+.sk .pips i.on{background:var(--acc)}
+.sk button{grid-row:1/3;grid-column:2;min-height:44px;padding:0 14px;border:0;border-radius:10px;background:var(--acc);color:var(--dark);font-family:'Pixelify Sans';font-size:15px;box-shadow:0 3px 0 #b8901a}
+.sk button:disabled{background:#555a77;color:#aab;box-shadow:none;cursor:default}
+.cont{display:block;width:100%;max-width:30em;margin:10px auto 0;padding:12px;border:0;border-radius:12px;background:var(--acc);color:var(--dark);font-family:'Pixelify Sans';font-size:18px;box-shadow:0 5px 0 #b8901a}
+.cont small{display:block;font-family:Nunito;font-size:13px}
+@media (max-width:380px){.dpad{grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,44px)}.mid{width:80px}.abtn{width:60px;height:60px}.card small{font-size:12px}.spr canvas{width:80px;height:80px}.spr canvas.s1{width:90px;height:90px}.spr canvas.s2{width:100px;height:100px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <div id="app">
   <div class="hud">
     <canvas id="hudMon" width="12" height="12"></canvas>
     <div class="grow">
-      <div class="row"><span>Punkte <b id="hScore">0</b></span><span>Abzeichen <b id="hBadge">0</b>/4</span></div>
-      <div class="hpbar"><i id="hHp"></i></div>
+      <div class="row"><span>Lv <b id="hLv">1</b></span><span><b id="hScore">0</b> Punkte</span><span>Abz. <b id="hBadge">0</b>/8</span></div>
+      <div class="hpbar" title="Lebenspunkte"><i id="hHp"></i></div>
+      <div class="xpbar" title="Erfahrung"><i id="hXp"></i></div>
     </div>
-    <button id="sndBtn" aria-label="Ton an oder aus" aria-pressed="true">&#9835;</button><button id="rulesBtn" aria-label="Regeln zum Simple Present">Regeln</button>
   </div>
   <div class="screen" id="screen">
     <canvas id="cv"></canvas>
     <div class="dlg" id="dlg" hidden></div>
     <div class="battle" id="battle" hidden>
-      <div class="arena">
+      <div class="arena" id="arena">
         <div class="foe"><div class="spr"><canvas id="fSpr"></canvas></div><div class="plate"><span id="fName"></span><small id="fInfo"></small><div class="hpbar"><i id="fHp"></i></div></div></div>
-        <div class="me"><div class="spr"><canvas id="mSpr"></canvas></div><div class="plate"><span id="mName"></span><small id="mInfo"></small><div class="hpbar"><i id="mHp"></i></div></div></div>
+        <div class="me"><div class="spr"><canvas id="mSpr"></canvas></div><div class="plate"><span id="mName"></span><small id="mInfo"></small><div class="hpbar"><i id="mHp"></i></div><div class="xpbar"><i id="mXp"></i></div></div></div>
       </div>
       <div class="qbox">
         <div class="qhead"><span id="qTopic">Simple Present</span><button id="flee" hidden>Fliehen</button></div>
+        <div class="skbar" id="skbar"></div>
         <div class="qtext" id="qText"></div>
         <div class="opts" id="opts"></div>
         <div id="fb"></div>
@@ -130,15 +166,23 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
     <div class="ov" id="start">
       <h1>Grammon</h1>
       <p style="font-family:'Pixelify Sans';font-size:18px;color:#fff">Simple Present Edition</p><p style="font-size:13px">Mit Ton spielen: Handy nicht auf lautlos stellen.</p>
-      <h2>Wähle dein Grammon</h2>
+      <button class="cont" id="contBtn" hidden></button>
+      <h2 id="newHead">Wähle dein Grammon</h2>
       <div class="cards" id="cards"></div>
       <ul class="howto">
         <li>Lauf mit dem Steuerkreuz (oder Pfeiltasten / WASD) über das Schulgelände.</li>
         <li>Im hohen Gras lauern wilde Grammon. Lauf gegen Trainer mit „!“, um sie herauszufordern.</li>
-        <li>Jede richtige Antwort ist ein Treffer. Falsche Antworten kosten Lebenspunkte.</li>
-        <li>Besiege alle 4 Trainer, dann öffnet sich das Lehrerzimmer für den Endkampf.</li>
-        <li>Im Sekretariat (rotes Kreuz) heilst du dein Grammon.</li>
+        <li>Jede richtige Antwort ist ein Treffer und bringt Erfahrung. Falsche Antworten kosten Lebenspunkte.</li>
+        <li>Mit jedem Level bekommst du einen Skillpunkt. Ab Level 5 und 10 entwickelt sich dein Grammon.</li>
+        <li>8 Trainer, 8 Abzeichen: Ab 4 Abzeichen öffnet sich das Tor zum Neubau, mit 8 das Lehrerzimmer.</li>
+        <li>Heilen kannst du dich auf den roten Kreuzen. Dein Spielstand wird automatisch gespeichert.</li>
       </ul>
+    </div>
+    <div class="ov" id="skills" hidden>
+      <div class="mcard"><canvas id="skSpr"></canvas><div style="flex:1"><b id="skName"></b><small id="skInfo"></small><div class="xpbar"><i id="skXp"></i></div><small id="skNext"></small></div></div>
+      <div class="pts" id="skPts"></div>
+      <div class="sklist" id="skList"></div>
+      <button class="go" id="skClose" style="max-width:20em;margin:14px auto 0">Zurück</button>
     </div>
     <div class="ov" id="rules" hidden>
       <h1 style="font-size:32px">Regeln</h1>
@@ -147,10 +191,12 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
         <div><b>he / she / it → -s</b><br>She play<b>s</b>. The dog sleep<b>s</b>.</div>
         <div><b>-es</b> nach s, sh, ch, x, o: watch<b>es</b>, wash<b>es</b>, fix<b>es</b>, go<b>es</b>, do<b>es</b></div>
         <div><b>Konsonant + y → -ies</b>: cry → cr<b>ies</b>, study → stud<b>ies</b>. Aber Vokal + y: play<b>s</b>, enjoy<b>s</b>.</div>
-        <div><b>have → has</b>: He <b>has</b> a dog.</div>
+        <div><b>have → has</b>: He <b>has</b> a dog. · <b>be</b>: I am, you/we/they are, he/she/it is</div>
         <div><b>Verneinung</b>: I/you/we/they <b>don't</b> + Grundform · he/she/it <b>doesn't</b> + Grundform (ohne -s!)</div>
-        <div><b>Fragen</b>: <b>Do</b> you …? · <b>Does</b> she …? + Grundform. Kurzantwort: Yes, I do. / No, he doesn't.</div>
-        <div><b>Signalwörter</b>: always, usually, often, sometimes, never, every day, on Mondays. Sie stehen <b>vor</b> dem Vollverb.</div>
+        <div><b>Fragen</b>: (Fragewort +) <b>do/does</b> + Subjekt + Grundform: <i>Where <b>does</b> she live?</i> Kurzantwort: Yes, I do. / No, he doesn't.</div>
+        <div><b>Fragen nach dem Subjekt</b> (Who …?) ohne do/does: <i>Who <b>makes</b> the best cakes?</i></div>
+        <div><b>Signalwörter</b>: always, usually, often, sometimes, never, every day, on Mondays. Sie stehen <b>vor</b> dem Vollverb, aber <b>nach</b> be: <i>He is never late.</i></div>
+        <div><b>Simple Present oder Progressive?</b> Gewohnheit (every day, usually) → Simple Present. Gerade jetzt (now, Look!, Listen!, at the moment) → <b>am/is/are + -ing</b>.</div>
       </div>
       <button class="go" id="rulesClose" style="max-width:20em;margin:14px auto 0">Zurück</button>
     </div>
@@ -161,9 +207,11 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
         <div><strong id="eScore">0</strong>Punkte</div>
         <div><strong id="eAcc">0 %</strong>richtig</div>
         <div><strong id="eRight">0</strong>richtige Antworten</div>
-        <div><strong id="eBest">0</strong>Rekord</div>
+        <div><strong id="eLv">1</strong>Level</div>
       </div>
-      <button class="go" id="again" style="max-width:20em;margin:10px auto 0">Nochmal spielen</button>
+      <p>Rekord auf diesem Gerät: <b id="eBest" style="color:#fff">0</b> Punkte</p>
+      <button class="go alt" id="keep" style="max-width:20em;margin:10px auto 0">Weiter erkunden und trainieren</button>
+      <button class="go" id="again" style="max-width:20em;margin:10px auto 0">Neues Spiel</button>
     </div>
   </div>
   <div class="pad" id="pad">
@@ -174,13 +222,18 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
       <button class="r" data-d="right" aria-label="rechts">&#9654;</button>
       <button class="d" data-d="down" aria-label="runter">&#9660;</button>
     </div>
-    <div class="side"><button class="abtn" id="aBtn" aria-label="A: weiter">A</button>weiter / sprechen</div>
+    <div class="mid">
+      <button id="skillBtn">Skills<span class="dot" id="spDot" hidden>0</span></button>
+      <button id="rulesBtn">Regeln</button>
+      <button id="sndBtn" aria-label="Ton an oder aus" aria-pressed="true">Ton &#9835;</button>
+    </div>
+    <div class="side"><button class="abtn" id="aBtn" aria-label="A: weiter">A</button>weiter</div>
   </div>
 </div>
 <script>
 {
 const $=id=>document.getElementById(id);
-const T=16,MW=34,MH=28;
+const T=16,MW=34,MH=48;
 
 /* ---------- Fragen: [Satz, Optionen, Index richtig, Erklärung] ---------- */
 const Q={
@@ -191,12 +244,18 @@ const Q={
 ["The dog ___ in the garden.",["sleeps","sleep","sleeping","sleepes"],0,"the dog = it → Verb + s: sleeps."],
 ["We ___ English on Mondays.",["learn","learns","learning","are learn"],0,"we → Grundform. „on Mondays“ zeigt eine Gewohnheit."],
 ["Our teacher ___ a red car.",["drives","drive","driving","drivs"],0,"our teacher = he/she → drives."],
-["It ___ a lot in November.",["rains","rain","raining","rainies"],0,"it → rains. Vokal + n, also einfach -s."],
+["It ___ a lot in November.",["rains","rain","raining","rainies"],0,"it → rains."],
 ["My parents ___ coffee in the morning.",["drink","drinks","drinking","drinkes"],0,"my parents = they → Grundform: drink."],
 ["Sarah ___ her bike to school.",["rides","ride","riding","ridees"],0,"Sarah = she → rides."],
 ["The bus ___ at 7:30.",["leaves","leave","leaving","leavs"],0,"Fahrpläne stehen im Simple Present. the bus = it → leaves."],
 ["They ___ computer games after school.",["play","plays","playing","plaies"],0,"they → Grundform: play."],
-["You ___ really fast!",["run","runs","running","runes"],0,"you → Grundform: run."]
+["You ___ really fast!",["run","runs","running","runes"],0,"you → Grundform: run."],
+["Anna ___ in the school choir.",["sings","sing","singing","singes"],0,"Anna = she → sings."],
+["The children ___ in the park.",["play","plays","playing","plaies"],0,"the children = they → Grundform."],
+["My cat ___ milk.",["likes","like","liking","likess"],0,"my cat = it → likes."],
+["My best friend ___ 14 years old.",["is","are","am","be"],0,"be: he/she/it → is."],
+["I ___ in class 9b.",["am","is","are","be"],0,"be: I → am."],
+["Our school ___ at 7:45.",["starts","start","starting","startes"],0,"our school = it → starts."]
 ],
 2:[
 ["He ___ TV every evening. (watch)",["watches","watchs","watchies","watch"],0,"Nach ch kommt -es: watches."],
@@ -210,7 +269,13 @@ const Q={
 ["The bird ___ south in winter. (fly)",["flies","flys","flyes","fly"],0,"Konsonant (l) + y → -ies: flies."],
 ["The goalkeeper ___ the ball. (catch)",["catches","catchs","catchies","catch"],0,"Nach ch kommt -es: catches."],
 ["The boy ___ the game. (enjoy)",["enjoys","enjoies","enjoyes","enjoy"],0,"Vokal (o) + y → nur -s: enjoys."],
-["The shop ___ at 8 pm. (close)",["closes","closies","closs","close"],0,"Endet das Verb auf -e, hängst du nur -s an: closes."]
+["The shop ___ at 8 pm. (close)",["closes","closies","closs","close"],0,"Endet das Verb auf -e, hängst du nur -s an: closes."],
+["She ___ her teeth twice a day. (brush)",["brushes","brushs","brushies","brush"],0,"Nach sh kommt -es: brushes."],
+["Leo often ___ the bus. (miss)",["misses","miss","missies","misss"],0,"Nach s kommt -es: misses."],
+["My mum ___ too much. (worry)",["worries","worrys","worryes","worry"],0,"Konsonant (r) + y → -ies: worries."],
+["The waiter ___ the plates. (carry)",["carries","carrys","carryes","carry"],0,"Konsonant (r) + y → -ies: carries."],
+["He ___ chess with his grandpa. (play)",["plays","plaies","playes","play"],0,"Vokal (a) + y → nur -s: plays."],
+["The dog ___ the cat. (chase)",["chases","chasees","chasies","chase"],0,"Endet auf -e → nur -s: chases."]
 ],
 3:[
 ["He ___ like spinach.",["doesn't","don't","isn't","not"],0,"he → doesn't + Grundform."],
@@ -224,7 +289,13 @@ const Q={
 ["What time ___ the film start?",["does","do","is","are"],0,"the film = it → does."],
 ["It ___ snow here in summer.",["doesn't","don't","isn't","no"],0,"it → doesn't + Grundform."],
 ["Do you like pizza? – Yes, I ___.",["do","does","like","am"],0,"Kurzantwort: Yes, I do."],
-["Does your brother have a phone? – No, he ___.",["doesn't","don't","hasn't","isn't"],0,"Kurzantwort mit he: No, he doesn't."]
+["Does your brother have a phone? – No, he ___.",["doesn't","don't","hasn't","isn't"],0,"Kurzantwort mit he: No, he doesn't."],
+["___ your sister go to this school?",["Does","Do","Is","Has"],0,"your sister = she → Does."],
+["We ___ have lessons on Saturdays.",["don't","doesn't","aren't","not"],0,"we → don't + Grundform."],
+["Tom ___ want to come to the party.",["doesn't","don't","isn't","not"],0,"Tom = he → doesn't."],
+["___ they play in a band?",["Do","Does","Are","Is"],0,"they → Do + Grundform."],
+["Does it ___ a lot in Scotland?",["rain","rains","raining","rained"],0,"Nach does → Grundform: rain."],
+["Do your parents speak English? – Yes, they ___.",["do","does","speak","are"],0,"Kurzantwort mit they: Yes, they do."]
 ],
 4:[
 ["Which word signals the simple present?",["usually","yesterday","right now","last week"],0,"usually beschreibt eine Gewohnheit. yesterday/last week → Vergangenheit, right now → Verlaufsform."],
@@ -238,45 +309,122 @@ const Q={
 ["The sun ___ in the east.",["rises","rise","is rise","rising"],0,"Fakt → Simple Present, the sun = it → rises."],
 ["Why ___ Mia always ___ the bus?",["does … miss","do … miss","does … misses","is … missing"],0,"Mia = she → does + Grundform."],
 ["We visit our grandma ___ Sunday.",["every","last","yesterday","ago"],0,"every Sunday = jeden Sonntag → Gewohnheit."],
-["Choose the correct sentence.",["They often play cards.","They play often cards.","They often plays cards.","Often they plays cards."],0,"they → Grundform, often vor dem Vollverb."]
+["Choose the correct sentence.",["They often play cards.","They play often cards.","They often plays cards.","Often they plays cards."],0,"they → Grundform, often vor dem Vollverb."],
+["Choose the correct sentence.",["I sometimes go to the cinema.","I go sometimes to the cinema.","Sometimes I goes to the cinema.","I sometimes goes to the cinema."],0,"I → go, sometimes vor dem Vollverb."],
+["Which word does NOT signal the simple present?",["now","often","every week","always"],0,"now gehört zur Verlaufsform (Present Progressive)."],
+["Max ___ late. He always takes the early bus.",["is never","never is","is always","always is"],0,"Bei be steht das Signalwort nach dem Verb: is never."],
+["My mum drinks tea ___.",["every morning","yesterday","last night","tomorrow"],0,"every morning → Gewohnheit → Simple Present."],
+["Choose the correct sentence.",["Lena doesn't often watch TV.","Lena often doesn't watches TV.","Lena doesn't often watches TV.","Lena don't often watch TV."],0,"doesn't + Grundform, often vor dem Vollverb."],
+["They ___ go to the beach in winter.",["hardly ever","yesterday","right now","last year"],0,"hardly ever = fast nie, ein Signalwort für Gewohnheiten."]
+],
+5:[
+["Look! The baby ___.",["is sleeping","sleeps","sleep","sleeping"],0,"Look! → es passiert gerade → am/is/are + -ing."],
+["My dad ___ to work every day.",["drives","is driving","drive","driving"],0,"every day → Gewohnheit → Simple Present."],
+["Listen! Someone ___ the piano.",["is playing","plays","play","playing"],0,"Listen! → gerade jetzt → Present Progressive."],
+["We usually ___ pizza on Fridays.",["eat","are eating","eats","eating"],0,"usually → Gewohnheit → Simple Present."],
+["Be quiet! The students ___ a test right now.",["are writing","write","writes","is writing"],0,"right now → are + -ing (the students = they)."],
+["Water ___ at 0 degrees.",["freezes","is freezing","freeze","freezing"],0,"Naturgesetz → Simple Present."],
+["What ___ you ___ at the moment?",["are … doing","do … do","does … do","are … do"],0,"at the moment → are + doing."],
+["How often ___ you ___ your grandparents?",["do … visit","are … visiting","does … visit","do … visiting"],0,"How often fragt nach einer Gewohnheit → do + Grundform."],
+["Tom can't come to the phone. He ___ a shower.",["is having","has","have","having"],0,"Er duscht gerade → is having."],
+["I ___ my homework now. Can you call later?",["am doing","do","does","doing"],0,"now → am doing."],
+["She ___ to music every evening.",["listens","is listening","listen","listening"],0,"every evening → Simple Present."],
+["It ___ at the moment, so take an umbrella.",["is raining","rains","rain","raining"],0,"at the moment → is raining."],
+["Which sentence describes a habit?",["I walk to school every morning.","I am walking to school now.","Look, I am walking!","I'm walking at the moment."],0,"every morning = Gewohnheit → Simple Present."],
+["Which signal word belongs to the present progressive?",["right now","every day","usually","never"],0,"right now = genau jetzt → Present Progressive."],
+["My brother ___ in Hamburg this month, but he usually lives in Kiel.",["is staying","stays","stay","staying"],0,"this month = vorübergehend → Present Progressive. usually lives = Gewohnheit."],
+["The train ___ at 8:15 every morning.",["leaves","is leaving","leave","leaving"],0,"Fahrplan + every morning → Simple Present."]
+],
+6:[
+["Put the words in order: often / she / reads",["She often reads.","She reads often.","Often reads she.","Reads she often."],0,"Subjekt + Signalwort + Verb."],
+["Put the words in order: never / late / is / he",["He is never late.","He never is late.","Never he is late.","He is late never."],0,"Bei be steht das Signalwort nach dem Verb."],
+["___ do you live? – In Kiel.",["Where","When","Who","What"],0,"Where = wo."],
+["___ does the lesson start? – At 8 o'clock.",["When","Where","Who","Why"],0,"When = wann."],
+["___ do you like English? – Because it's fun.",["Why","Where","When","How"],0,"Why = warum, Antwort mit because."],
+["___ often do you play football? – Twice a week.",["How","What","When","Who"],0,"How often = wie oft."],
+["Find the mistake: „My sister watch TV every evening.“",["watch → watches","sister → sisters","every → all","evening → evenings"],0,"my sister = she → watches."],
+["Find the mistake: „Does he plays tennis?“",["plays → play","Does → Do","he → him","tennis → tenniss"],0,"Nach does steht die Grundform."],
+["Find the mistake: „They doesn't like cats.“",["doesn't → don't","like → likes","cats → cat","They → Them"],0,"they → don't."],
+["Find the mistake: „I goes to school by bus.“",["goes → go","by → with","bus → buses","I → Me"],0,"I → Grundform go."],
+["Find the mistake: „She studys every day.“",["studys → studies","She → Her","every → each","day → days"],0,"Konsonant + y → -ies."],
+["Which question is correct?",["Where does your father work?","Where your father works?","Where does your father works?","Where do your father work?"],0,"Fragewort + does + Subjekt + Grundform."],
+["Which question is correct?",["What time do you get up?","What time you get up?","What time does you get up?","What time do you gets up?"],0,"Fragewort + do + you + Grundform."],
+["„Lisa plays volleyball.“ – ___ does Lisa play?",["What","Who","Where","When"],0,"Gefragt wird nach volleyball (einer Sache) → What."],
+["Who ___ the best cakes in your family? – My grandma.",["makes","does make","make","do make"],0,"Frage nach dem Subjekt (Who …?) ohne do/does, aber mit -s."],
+["Who ___ to school by bike?",["rides","does ride","ride","do ride"],0,"Frage nach dem Subjekt → kein does, Verb mit -s."]
 ]};
-const TOPIC={1:"Verbform einsetzen",2:"Rechtschreibung: -s, -es, -ies",3:"Verneinung & Fragen",4:"Signalwörter & ganze Sätze"};
+const TOPIC={1:"Verbform einsetzen",2:"Rechtschreibung: -s, -es, -ies",3:"Verneinung & Fragen",4:"Signalwörter & ganze Sätze",5:"Simple Present oder Progressive?",6:"Satzbau, Fragewörter, Fehler finden"};
+const HINTS={1:"I, you, we, they → Grundform. he, she, it → Verb + s. be: I am, he/she/it is, we/you/they are.",
+2:"-es nach s, sh, ch, x, o · Konsonant + y → -ies · Vokal + y → -s · have → has.",
+3:"do / don't bei I, you, we, they · does / doesn't bei he, she, it. Danach immer die Grundform!",
+4:"Signalwörter (always, often, never …) stehen vor dem Vollverb, aber nach be. now gehört nicht dazu.",
+5:"Gewohnheit (every day, usually) → Simple Present. Gerade jetzt (now, Look!, Listen!, at the moment) → am/is/are + -ing.",
+6:"Fragewort + do/does + Subjekt + Grundform. Fragt man nach dem Subjekt (Who …?), fällt do/does weg."};
 const decks={};
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 function pickQ(lv){const l=lv[Math.random()*lv.length|0];if(!decks[l]||!decks[l].length)decks[l]=shuffle(Q[l].slice());return {lv:l,q:decks[l].pop()}}
 
 /* ---------- Sprites (Blockstil) ---------- */
 const ART={
-fire:[".oo......oo.",".oro....oro.",".obboooobbo.",".obbbbbbbao.",".obwkbbwkao.",".obkkbbkkco.",".oayyyyyyco.",".oayyrryyco.",".oaayyyyaco.",".occcccccco.","..oco..oco..","..ooo..ooo.."],
-water:["...oooooo...","..otttttso..",".otssssssso.",".oooooooooo.",".obbbbbbbao.",".obwkbbwkao.",".obkkbbkkco.",".oaaaaaaaco.",".oaabbbbaco.",".occcccccco.","..oco..oco..","..ooo..ooo.."],
-grass:["..p......p..",".pyp....pyp.","..h......h..",".oooooooooo.",".obbbbbbbao.",".oaahaahaho.",".oewkeewkfo.",".oekkeekkfo.",".oeeeeeeefo.",".oeefffeefo.",".offffffffo.","..oo....oo.."],
+fire0:[".oo......oo.",".oro....oro.",".obboooobbo.",".obbbbbbbao.",".obwkbbwkao.",".obkkbbkkco.",".oayyyyyyco.",".oayyrryyco.",".oaayyyyaco.",".occcccccco.","..oco..oco..","..ooo..ooo.."],
+fire1:[".rr......rr.",".oro....oro.",".obboooobbo.",".obbbbbbbao.",".obwkbbwkao.",".orkkbbkkro.",".oayyyyyyco.",".oayyrryyco.",".oaayyyyaco.","rocccccccco.","rroco..oco..","..ooo..ooo.."],
+fire2:["r.r.y..y.r.r",".rro....orr.",".obboooobbo.",".obbbbbbbao.",".obwkbbwkao.",".orkkbbkkro.",".oaryyyyrco.",".oayyrryyco.",".oaayyyyaco.","rocccccccco.","rroco..oco..","..ooo..ooo.."],
+water0:["...oooooo...","..otttttso..",".otssssssso.",".oooooooooo.",".obbbbbbbao.",".obwkbbwkao.",".obkkbbkkco.",".oaaaaaaaco.",".oaabbbbaco.",".occcccccco.","..oco..oco..","..ooo..ooo.."],
+water1:["..t.t..t.t..","..otttttso..",".otssssssso.",".oooooooooo.",".obbbbbbbao.",".obwkbbwkao.",".obkkbbkkco.","boaaaaaaacob",".oaabbbbaco.",".occcccccco.","..oco..oco..","..ooo..ooo.."],
+water2:[".y.t.yy.t.y.","..otttttso..",".otssssssso.",".oooooooooo.",".obbbbbbbao.",".obwkbbwkao.",".obkkbbkkco.","bboaaaaaaobb",".oawwwwwwco.",".occcccccco.","..oco..oco..","..ooo..ooo.."],
+grass0:["..p......p..",".pyp....pyp.","..h......h..",".oooooooooo.",".obbbbbbbao.",".oaahaahaho.",".oewkeewkfo.",".oekkeekkfo.",".oeeeeeeefo.",".oeefffeefo.",".offffffffo.","..oo....oo.."],
+grass1:[".p.p....p.p.","hpyp....pyph",".hh......hh.",".oooooooooo.",".obbbbbbbao.",".oaahaahaho.",".oewkeewkfo.",".oekkeekkfo.",".oeeeeeeefo.",".oeefffeefo.",".offffffffo.","..oo....oo.."],
+grass2:["p.yp.pp.py.p","hpyph..hpyph","hhhh....hhhh",".oooooooooo.",".obbbbbbbao.",".oaahaahaho.",".oewkeewkfo.",".oekkeekkfo.",".oeeeeeeefo.",".oeefffeefo.",".offffffffo.","hoo......ooh"],
 slime:["............","............","..oooooooo..",".obbbbbbbao.",".obaaaaaaco.",".oawkaawkco.",".oakkaakkco.",".oaaaaaaaco.",".oaacccaaco.",".occcccccco.","..oooooooo..","............"],
-golem:["...oooooo...","..obbbbbbo..","..obwkbwko..","..obkkbkko..","..oaaaaaao..","..oacccaao..",".oooaaaaooo.","obaoaaaaoabo","obaoaaaaoabo",".oooaaaaooo.","...oao.oao..","...ooo.ooo.."]
+golem:["...oooooo...","..obbbbbbo..","..obwkbwko..","..obkkbkko..","..oaaaaaao..","..oacccaao..",".oooaaaaooo.","obaoaaaaoabo","obaoaaaaoabo",".oooaaaaooo.","...oao.oao..","...ooo.ooo.."],
+bat:["............","o....oo....o","oo..obbo..oo","obooobbooobo","obbbaaaabbbo","obbwkaakwbbo","oboaaaaaaobo",".o.aaccaa.o.","...aaaaaa...","....o..o....","....o..o....","............"]
 };
 const W0={w:'#ffffff',k:'#1b1b22'};
 const PAL={
-fire:{...W0,o:'#3b1d0e',a:'#f08a24',b:'#ffb347',c:'#c25e12',y:'#ffe08a',r:'#e8432d'},
-water:{...W0,o:'#0d2b45',a:'#3a8fd6',b:'#7cc4f5',c:'#2160a0',s:'#2f9c8a',t:'#56c7b0'},
-grass:{...W0,o:'#1e3312',a:'#6fbf3f',b:'#9be35f',h:'#4a8f2a',e:'#8b5a2b',f:'#5e3b1a',p:'#ff7eb6',y:'#ffe066'},
+fire0:{...W0,o:'#3b1d0e',a:'#f08a24',b:'#ffb347',c:'#c25e12',y:'#ffe08a',r:'#e8432d'},
+fire1:{...W0,o:'#3b1408',a:'#f06a1a',b:'#ffa040',c:'#b4460c',y:'#ffd970',r:'#ff3b1f'},
+fire2:{...W0,o:'#2e0a04',a:'#e04a10',b:'#ff8a30',c:'#9a2e06',y:'#ffd23f',r:'#ff2a10'},
+water0:{...W0,o:'#0d2b45',a:'#3a8fd6',b:'#7cc4f5',c:'#2160a0',s:'#2f9c8a',t:'#56c7b0'},
+water1:{...W0,o:'#0a2240',a:'#2f7fd0',b:'#73baf5',c:'#1b5291',s:'#21887a',t:'#5fe0c6'},
+water2:{...W0,o:'#081a36',a:'#2565c0',b:'#6fb6ff',c:'#163f7a',s:'#14736a',t:'#7ff0d8',y:'#ffd23f'},
+grass0:{...W0,o:'#1e3312',a:'#6fbf3f',b:'#9be35f',h:'#4a8f2a',e:'#8b5a2b',f:'#5e3b1a',p:'#ff7eb6',y:'#ffe066'},
+grass1:{...W0,o:'#172a0d',a:'#5fb432',b:'#8fe050',h:'#3d8020',e:'#7d4f24',f:'#523214',p:'#ff5fa8',y:'#ffe066'},
+grass2:{...W0,o:'#10200a',a:'#4ea82a',b:'#86dd45',h:'#2f7018',e:'#6e441e',f:'#45290f',p:'#ff3f96',y:'#ffd23f'},
 verbix:{...W0,o:'#2a1240',a:'#9b5de5',b:'#c39bff',c:'#6a32b5'},
 endungo:{...W0,o:'#3d1f00',a:'#f5a524',b:'#ffd27a',c:'#c47a0a'},
 fragolem:{...W0,o:'#1c1f26',a:'#8a93a6',b:'#c3cad8',c:'#5d6577'},
 signalo:{...W0,o:'#1a1a1a',a:'#f7d046',b:'#fff08a',c:'#3a3a3a'},
+kraftklotz:{...W0,o:'#2b1606',a:'#b5703a',b:'#e3a46b',c:'#7a4318'},
+progresso:{...W0,o:'#062b2b',a:'#20b2aa',b:'#7fe8df',c:'#0f6f6a'},
+wortwirbel:{...W0,o:'#33081f',a:'#e0428f',b:'#ff9ccb',c:'#9b1e5c'},
+busbert:{...W0,o:'#2a2300',a:'#f2c500',b:'#fff17a',c:'#a88a00'},
 rex:{...W0,o:'#2a0a12',a:'#b3243f',b:'#ffcf4d',c:'#6e1426'}
 };
 const MONS={
-fire:{id:'fire',name:'Flammquad',type:'Feuer',col:'#e8662a',atk:'Glutwürfel',perk:'+5 Bonuspunkte für jede richtige Antwort'},
-water:{id:'water',name:'Blubblock',type:'Wasser',col:'#2f86d1',atk:'Blockblase',perk:'Robuster Panzer: weniger Schaden bei Fehlern'},
-grass:{id:'grass',name:'Moosmo',type:'Pflanze',col:'#3f9a2c',atk:'Rankenhieb',perk:'Heilt sich nach jedem Sieg um 20 LP'}
+fire:{id:'fire',names:['Flammquad','Glutblock','Infernoquad'],atks:['Glutwürfel','Feuerkante','Lavawalze'],type:'Feuer',col:'#e8662a',perk:'+5 Bonuspunkte für jede richtige Antwort'},
+water:{id:'water',names:['Blubblock','Blubturm','Tsunablock'],atks:['Blockblase','Wasserquader','Flutwelle'],type:'Wasser',col:'#2f86d1',perk:'Robuster Panzer: weniger Schaden bei Fehlern'},
+grass:{id:'grass',names:['Moosmo','Moosgolem','Waldmonolith'],atks:['Rankenhieb','Wurzelblock','Urwaldsturm'],type:'Pflanze',col:'#3f9a2c',perk:'Heilt sich nach jedem Sieg um 20 LP'}
 };
-const FOES={verbix:{name:'Verbix',art:'slime',pal:'verbix'},endungo:{name:'Endungo',art:'slime',pal:'endungo'},fragolem:{name:'Fragolem',art:'golem',pal:'fragolem'},signalo:{name:'Signalo',art:'golem',pal:'signalo'},rex:{name:'Präsentus Rex',art:'golem',pal:'rex'}};
+const FOES={verbix:{name:'Verbix',art:'slime',pal:'verbix'},endungo:{name:'Endungo',art:'slime',pal:'endungo'},fragolem:{name:'Fragolem',art:'golem',pal:'fragolem'},signalo:{name:'Signalo',art:'golem',pal:'signalo'},
+kraftklotz:{name:'Kraftklotz',art:'golem',pal:'kraftklotz'},progresso:{name:'Progresso',art:'bat',pal:'progresso'},wortwirbel:{name:'Wortwirbel',art:'bat',pal:'wortwirbel'},busbert:{name:'Busbert',art:'slime',pal:'busbert'},rex:{name:'Präsentus Rex',art:'golem',pal:'rex'}};
+const SKILLS=[
+{id:'joker',name:'50:50-Joker',desc:r=>'Streicht zwei falsche Antworten weg. '+(r?r+'× pro Kampf.':'Bis zu 3× pro Kampf.')},
+{id:'hint',name:'Regel-Blick',desc:r=>'Zeigt dir die passende Regel als Tipp. '+(r?r+'× pro Kampf.':'Bis zu 3× pro Kampf.')},
+{id:'retry',name:'Zweite Chance',desc:r=>'Nach einem Fehler darfst du ohne Schaden noch einmal wählen. '+(r?r+'× pro Kampf.':'Bis zu 3× pro Kampf.')},
+{id:'crit',name:'Volltreffer',desc:r=>'Chance auf doppelten Schaden beim Gegner: '+(r?15*r+' %.':'15 % pro Stufe.')},
+{id:'armor',name:'Block-Panzer',desc:r=>'Weniger Schaden bei Fehlern: '+(r?'−'+4*r+' LP.':'−4 LP pro Stufe.')},
+{id:'vital',name:'Ausdauer',desc:r=>'Mehr Lebenspunkte: '+(r?'+'+15*r+' max. LP.':'+15 max. LP pro Stufe.')},
+{id:'hunter',name:'Punktejäger',desc:r=>'Mehr Punkte pro richtiger Antwort: '+(r?'+'+4*r+'.':'+4 pro Stufe.')}
+];
 
 const PF=[".hhhhhhhh.",".hhhhhhhh.",".hssssssh.",".swksskws.",".ssssssss.",".ssmmmmss.","..ssssss..","tttttttttt","tttttttttt","stttttttts","stttttttts",".pppppppp.",".ppp..ppp.",".bbb..bbb."];
 const PB=[".hhhhhhhh.",".hhhhhhhh.",".hhhhhhhh.",".hhhhhhhh.",".hhhhhhhh.",".hhhhhhhh.","..ssssss..","tttttttttt","tttttttttt","stttttttts","stttttttts",".pppppppp.",".ppp..ppp.",".bbb..bbb."];
 const PS=[".hhhhhhhh.",".hhhhhhhh.",".hhhhhsss.",".hhhsswks.",".hhssssss.",".hsssssmm.","..ssssss..","..tttttt..","..tttttt..","..tttstt..","..tttstt..","..pppppp..","..pp..pp..","..bb..bb.."];
 const step=(a,f)=>f===0?a:a.slice(0,13).concat([f===1?(a===PS?"..bb......":".bbb......"):(a===PS?"......bb..":"......bbb.")]);
 const PP=(h,s,t,p,b)=>({h,s,t,p,b,w:'#ffffff',k:'#1b1b22',m:'#a9664a'});
-const PEOPLE={player:PP('#3b2a1a','#e8b48a','#f08a24','#2f4a7a','#2a2a2a'),jonas:PP('#e0b84a','#f0c49c','#2f80ed','#333a4a','#222'),mia:PP('#7a2e1f','#c98d64','#9b51e0','#2b2b44','#222'),lea:PP('#1f1f1f','#8d5a3b','#27ae60','#f2f2f2','#e53935'),bruno:PP('#9a9a9a','#f1c7a5','#ffffff','#555555','#222'),boss:PP('#c9c9c9','#e9bd98','#7b1f3a','#22223b','#111'),kloppe:PP('#5b3a1e','#e2a77f','#4a6fa5','#3d5c8a','#222'),sani:PP('#d9a441','#f0c49c','#e53935','#ffffff','#222')};
+const PEOPLE={player:PP('#3b2a1a','#e8b48a','#f08a24','#2f4a7a','#2a2a2a'),jonas:PP('#e0b84a','#f0c49c','#2f80ed','#333a4a','#222'),mia:PP('#7a2e1f','#c98d64','#9b51e0','#2b2b44','#222'),lea:PP('#1f1f1f','#8d5a3b','#27ae60','#f2f2f2','#e53935'),bruno:PP('#9a9a9a','#f1c7a5','#ffffff','#555555','#222'),
+tim:PP('#c0662a','#f0c49c','#e53935','#1f1f1f','#ffffff'),nils:PP('#2b2b2b','#f0c9a4','#4a4a4a','#2f4a7a','#222'),ava:PP('#f2a7c9','#b67b55','#1abc9c','#2b2b44','#e0428f'),rosi:PP('#6b4a2b','#e9bd98','#f2c500','#2f3e57','#222'),
+boss:PP('#c9c9c9','#e9bd98','#7b1f3a','#22223b','#111'),kloppe:PP('#5b3a1e','#e2a77f','#4a6fa5','#3d5c8a','#222'),sani:PP('#d9a441','#f0c49c','#e53935','#ffffff','#222'),emma:PP('#111111','#9a6644','#ff8c42','#3d3d5c','#222')};
 
 function drawArt(g,art,pal,x,y,flip){const w=art[0].length;for(let j=0;j<art.length;j++){const r=art[j];for(let i=0;i<r.length;i++){const c=r[i];if(c==='.')continue;g.fillStyle=pal[c]||'#f0f';g.fillRect(x+(flip?w-1-i:i),y+j,1,1)}}}
 function bigSprite(cv,art,pal,flip){cv.width=12;cv.height=12;const g=cv.getContext('2d');g.clearRect(0,0,12,12);drawArt(g,ART[art],PAL[pal],0,0,flip)}
@@ -285,7 +433,8 @@ function bigSprite(cv,art,pal,flip){cv.width=12;cv.height=12;const g=cv.getConte
 const M=Array.from({length:MH},()=>Array(MW).fill('.'));
 const R=(x,y,w,h,c)=>{for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++)M[j][i]=c};
 const S=(x,y,c)=>{M[y][x]=c};
-R(0,0,MW,1,'F');R(0,MH-1,MW,1,'F');R(0,0,1,MH,'F');R(MW-1,0,1,MH,'F');
+R(0,0,MW,1,'F');R(0,MH-1,MW,1,'F');R(0,0,1,MH,'F');R(MW-1,0,1,MH,'F');R(0,27,MW,1,'F');S(21,27,'Q');
+// Hauptgebäude
 R(2,2,16,12,'#');R(3,3,14,10,'f');R(2,8,16,1,'#');R(9,2,1,7,'#');R(11,8,1,6,'#');R(3,9,8,4,'G');
 S(5,8,'D');S(10,8,'D');S(11,10,'L');S(6,13,'D');
 R(4,2,4,1,'K');R(12,2,3,1,'K');
@@ -293,14 +442,30 @@ R(4,2,4,1,'K');R(12,2,3,1,'K');
 R(10,3,7,1,'h');[[11,5],[12,5],[14,5],[15,5]].forEach(([x,y])=>S(x,y,'d'));
 [[13,12],[14,12],[15,12]].forEach(([x,y])=>S(x,y,'d'));
 S(3,10,'H');
+// Schulhof
 R(20,2,12,8,'s');R(20,11,12,4,',');R(2,18,8,7,',');R(23,19,9,6,',');R(2,25,8,1,'p');
-R(6,14,1,3,'=');R(2,16,31,1,'=');R(26,10,1,6,'=');R(16,17,1,2,'=');
+R(6,14,1,3,'=');R(2,16,31,1,'=');R(26,10,1,6,'=');R(16,17,1,2,'=');R(21,17,1,10,'=');
 R(9,14,5,1,'b');S(2,14,'n');S(3,14,'n');S(30,15,'n');
 R(12,19,9,7,'#');R(13,20,7,5,'G');S(16,19,'D');[[14,22],[15,22],[17,22],[18,22]].forEach(([x,y])=>S(x,y,'m'));
-[[19,3],[19,6],[19,9],[19,12],[11,17],[21,17],[29,17],[22,19],[22,22],[22,25],[3,26],[10,25],[11,22],[31,26],[27,26],[1+17,1+12],[32,12],[32,7],[32,2]].forEach(([x,y])=>{if(M[y][x]==='.'||M[y][x]===',')S(x,y,'T')});
-const SIGNS={"7,14":"Schulhof. Achtung: Im hohen Gras leben wilde Grammon!","10,18":"Schulgarten. Hier verstecken sich leichte Grammon.","27,15":"Sportplatz. Im Gras dahinter wird es schwieriger!","15,18":"Mensa. Heute: Simple-Present-Spaghetti."};
+// Süden: Sporthalle, Neubau, Bushaltestelle
+R(21,28,1,1,'=');R(2,29,31,1,'=');
+R(2,31,12,9,'#');R(3,32,10,7,'g');S(8,31,'D');S(8,30,'=');
+[[4,33],[11,33],[4,37],[11,37]].forEach(([x,y])=>S(x,y,'x'));S(12,38,'H');
+R(18,31,14,10,'#');R(19,32,6,8,'G');R(26,32,5,8,'f');R(25,31,1,10,'#');
+S(21,31,'D');S(21,30,'=');S(28,31,'D');S(28,30,'=');
+[[20,31],[23,31]].forEach(([x,y])=>S(x,y,'K'));
+[[20,34],[21,34],[23,34],[20,37],[21,37],[23,37]].forEach(([x,y])=>S(x,y,'c'));
+[[27,34],[29,34],[30,37],[26,39]].forEach(([x,y])=>S(x,y,'i'));
+R(14,31,4,10,',');R(2,41,11,2,',');R(20,41,12,2,',');
+R(16,30,1,13,'=');R(2,43,31,1,'=');R(1,44,32,2,'r');
+S(5,42,'u');S(6,42,'u');
+[[19,3],[19,6],[19,9],[19,12],[11,17],[20,17],[29,17],[22,19],[22,22],[22,25],[3,26],[10,25],[11,22],[31,26],[27,26],[18,13],[32,12],[32,7],[32,2],
+ [14,30],[17,30],[32,31],[32,35],[32,39],[13,41],[19,41],[2,46],[10,46],[20,46],[30,46],[1,30],[2,30]].forEach(([x,y])=>{if(M[y][x]==='.'||M[y][x]===',')S(x,y,'T')});
+const SIGNS={"7,14":"Schulhof. Achtung: Im hohen Gras leben wilde Grammon!","10,18":"Schulgarten. Hier verstecken sich leichte Grammon.","27,15":"Sportplatz. Im Gras dahinter wird es schwieriger!","15,18":"Mensa. Heute: Simple-Present-Spaghetti.",
+"15,30":"Wiese am Neubau. Hier leben starke Grammon!","8,42":"Bushaltestelle. Linie 9 – the bus comes every 20 minutes.","22,28":"Tor zum Neubau und zur Sporthalle."};
 for(const k in SIGNS){const [x,y]=k.split(',').map(Number);S(x,y,'P')}
-const SOLID=new Set(['#','K','T','F','d','b','n','P','m','h','L']);
+const SOLID=new Set(['#','K','T','F','d','b','n','P','m','h','c','i','x','r','u']);
+const gateOpen=()=>badges>=4,staffOpen=()=>badges>=8;
 
 let trainers=[],npcs=[];
 function makeChars(){
@@ -309,16 +474,25 @@ trainers=[
  lines:["Hey! I always win quiz battles in our class.","Let's see if you know the simple present!"],after:["Wow, you're good! Mia in the library is even better."]},
 {x:13,y:5,id:'mia',name:'Bücherwurm Mia',foe:'endungo',lv:[2],hp:3,
  lines:["Psst! This is a library.","I read every day – and I know every -s, -es and -ies!"],after:["You really know your spelling rules. Respect!"]},
-{x:25,y:5,id:'lea',name:'Sportass Lea',foe:'fragolem',lv:[3],hp:3,
+{x:25,y:5,id:'lea',name:'Sportass Lea',foe:'fragolem',lv:[3],hp:4,
  lines:["I train here every afternoon.","Do you know your questions and negatives? Let's find out!"],after:["You don't make many mistakes, do you? Well done!"]},
 {x:16,y:23,id:'bruno',name:'Mensa-Koch Bruno',foe:'signalo',lv:[3,4],hp:4,
- lines:["I always cook at 12 o'clock. Never late!","But first: a battle. My Signalo loves signal words!"],after:["Fantastic! Now the staff room is open for you."]},
-{x:15,y:10,id:'boss',name:'Schulleiterin Dr. Grammatika',foe:'rex',lv:[2,3,4],hp:5,boss:true,
+ lines:["I always cook at 12 o'clock. Never late!","But first: a battle. My Signalo loves signal words!"],after:["Fantastic! With 4 badges, Herr Kloppe opens the gate in the south for you."]},
+{x:8,y:35,id:'tim',name:'Coach Tim',foe:'kraftklotz',lv:[4,5],hp:5,
+ lines:["Welcome to the gym! We train here every day.","Right now, I'm waiting for a real challenger. Is it you?"],after:["Great workout! Nils in the computer room is next."]},
+{x:22,y:36,id:'nils',name:'Technik-Nils',foe:'progresso',lv:[5],hp:5,
+ lines:["Shh, the computer is updating right now.","I usually win – do you know the difference between now and every day?"],after:["Okay, okay. You are faster than my Wi-Fi!"]},
+{x:28,y:37,id:'ava',name:'Musikerin Ava',foe:'wortwirbel',lv:[6],hp:5,
+ lines:["Listen! The band is practising next door.","Questions, word order, mistakes – my Wortwirbel mixes them all up!"],after:["You found every mistake. That was music to my ears!"]},
+{x:26,y:43,id:'rosi',name:'Busfahrerin Rosi',foe:'busbert',lv:[5,6],hp:6,
+ lines:["My bus leaves every 20 minutes.","I have five minutes. Enough for a battle!"],after:["Wow! Now go back to the staff room. The head teacher is waiting."]},
+{x:15,y:10,id:'boss',name:'Schulleiterin Dr. Grammatika',foe:'rex',lv:[3,4,5,6],hp:8,boss:true,
  lines:["So, you want to be the simple present champion?","Every year, many students try. Only a few win.","Show me what you know – Präsentus Rex, go!"],after:["Incredible! You are our new champion!"]}
 ].map(t=>({...t,beaten:false,dir:'down'}));
 npcs=[
-{x:8,y:10,id:'kloppe',name:'Hausmeister Herr Kloppe',lines:["Moin! Ich bin der Hausmeister.","Das Lehrerzimmer ist abgeschlossen. Besieg erst die 4 Trainer: Jonas, Mia, Lea und Bruno.","Kleiner Tipp: Bei he, she, it das -s nicht vergessen!"]},
-{x:4,y:11,id:'sani',name:'Schulsanitäterin Pia',lines:["Stell dich auf das rote Kreuz neben mir. Dann wird dein Grammon wieder fit!"]}
+{x:8,y:10,id:'kloppe',name:'Hausmeister Herr Kloppe',lines:()=>badges<4?["Moin! Ich bin der Hausmeister.","Das Tor im Süden öffne ich erst, wenn du 4 Abzeichen hast. Jetzt hast du "+badges+".","Kleiner Tipp: Bei he, she, it das -s nicht vergessen!"]:badges<8?["Das Tor zum Neubau und zur Sporthalle ist offen. Geh durch den Gang neben der Mensa nach Süden.","Dort warten Coach Tim, Technik-Nils, Musikerin Ava und Busfahrerin Rosi."]:["Das Lehrerzimmer ist offen. Die Schulleiterin wartet. Viel Glück!"]},
+{x:4,y:11,id:'sani',name:'Schulsanitäterin Pia',lines:()=>["Stell dich auf das rote Kreuz neben mir. Dann wird dein Grammon wieder fit!"]},
+{x:10,y:30,id:'emma',name:'Schülerin Emma',lines:()=>["Hi! Hier im Süden sind die Fragen schwerer.","Hast du schon Skills gelernt? Tippe unten auf „Skills“. Der 50:50-Joker und die Zweite Chance helfen sehr!","In der Sporthalle gibt es übrigens auch ein rotes Kreuz zum Heilen."]}
 ];}
 makeChars();
 
@@ -328,49 +502,66 @@ let seed=1;const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967
 const F=(x,y,w,h,c)=>{mg.fillStyle=c;mg.fillRect(x,y,w,h)};
 function grass(X,Y,base){F(X,Y,T,T,base||'#63b246');for(let i=0;i<9;i++){const c=rnd()<.5?'#57a33b':'#77c457';F(X+(rnd()*15|0),Y+(rnd()*15|0),rnd()<.5?2:1,1,c)}}
 function floor(X,Y){F(X,Y,T,T,'#d2a466');for(let r=0;r<4;r++){F(X,Y+r*4+3,T,1,'#b88a4f');F(X+((r*7+X/T*3)%14|0)+1,Y+r*4,1,3,'#b88a4f')}}
-function tiles(X,Y){const a=((X+Y)/8)%2?'#ece7dc':'#d9d3c6';for(let j=0;j<2;j++)for(let i=0;i<2;i++){F(X+i*8,Y+j*8,8,8,(i+j)%2?'#ece7dc':'#d6cfc1');}F(X,Y,T,1,'#c6bfb1');F(X,Y,1,T,'#c6bfb1')}
+function tiles(X,Y){for(let j=0;j<2;j++)for(let i=0;i<2;i++)F(X+i*8,Y+j*8,8,8,(i+j)%2?'#ece7dc':'#d6cfc1');F(X,Y,T,1,'#c6bfb1');F(X,Y,1,T,'#c6bfb1')}
 function wall(X,Y){F(X,Y,T,T,'#b85a3e');for(let r=0;r<4;r++){F(X,Y+r*4+3,T,1,'#8f3f2b');const o=r%2?0:4;for(let x=o;x<T;x+=8)F(X+x,Y+r*4,1,3,'#8f3f2b');F(X+((r%2?4:0)+1),Y+r*4,3,1,'#cc6c4f')}}
+function path(X,Y,y){F(X,Y,T,T,'#bdb6a8');for(let i=0;i<6;i++)F(X+(rnd()*14|0),Y+(rnd()*14|0),2,2,rnd()<.5?'#aaa395':'#cdc7ba');F(X,Y+7,T,1,'#ada697');F(X+((y%2)?3:11),Y,1,7,'#ada697');F(X+((y%2)?11:3),Y+8,1,8,'#ada697')}
 function drawTile(x,y){
  const c=M[y][x],X=x*T,Y=y*T;seed=(x*73856093^y*19349663)>>>0||7;
  switch(c){
  case '.':grass(X,Y);break;
  case ',':grass(X,Y,'#4f9d38');for(let k=0;k<2;k++)for(let i=0;i<4;i++){const bx=X+1+i*4+(k?2:0),by=Y+2+k*7;F(bx,by+1,2,5,'#357f27');F(bx,by,2,2,'#8ad85c')}break;
  case 'p':grass(X,Y);for(let i=0;i<3;i++){const fx=X+2+(rnd()*11|0),fy=Y+2+(rnd()*11|0),col=['#ff6b9a','#ffd84d','#ffffff','#7fb5ff'][rnd()*4|0];F(fx,fy,3,3,col);F(fx+1,fy+1,1,1,'#e0a800')}break;
- case '=':F(X,Y,T,T,'#bdb6a8');for(let i=0;i<6;i++)F(X+(rnd()*14|0),Y+(rnd()*14|0),2,2,rnd()<.5?'#aaa395':'#cdc7ba');F(X,Y+7,T,1,'#ada697');F(X+((y%2)?3:11),Y,1,7,'#ada697');F(X+((y%2)?11:3),Y+8,1,8,'#ada697');break;
+ case '=':path(X,Y,y);break;
  case '#':wall(X,Y);break;
  case 'K':wall(X,Y);F(X,Y+3,T,10,'#6b4423');F(X,Y+4,T,8,'#2f5d3a');F(X+2+(x%3),Y+6,5,1,'#e8f0e8');F(X+3,Y+9,7+(x%2)*3,1,'#cfe0cf');break;
  case 'f':floor(X,Y);break;
  case 'G':tiles(X,Y);break;
+ case 'g':F(X,Y,T,T,'#e09a52');for(let r=0;r<4;r++)F(X,Y+r*4+3,T,1,'#c97f3a');if(y===35)F(X,Y+7,T,2,'#ffffff');if(x===8)F(X+7,Y,2,T,'#ffffff');break;
  case 'D':floor(X,Y);F(X+2,Y+1,12,14,'#7b4a26');F(X+3,Y+2,10,12,'#a8703f');F(X+4,Y+3,8,10,'#b98049');F(X+11,Y+8,1,1,'#ffd23f');break;
- case 'L':wall(X,Y);F(X+2,Y+1,12,15,'#4d5160');F(X+3,Y+2,10,14,'#6d7385');F(X+6,Y+6,4,3,'#f2c94c');F(X+6,Y+9,4,4,'#d9a92b');F(X+7,Y+10,2,2,'#5a4300');break;
- case 'h':floor(X,Y);F(X,Y,T,T,'#6b4423');for(let s=0;s<2;s++){F(X+1,Y+1+s*7,14,6,'#3e2614');for(let i=0;i<5;i++)F(X+2+i*3,Y+2+s*7,2,5,['#e53935','#2f80ed','#27ae60','#f2c94c','#9b51e0','#f08a24'][(i+x+s)%6])}break;
+ case 'L':if(staffOpen()){floor(X,Y);F(X+2,Y+1,12,14,'#4d5160');F(X+3,Y+2,10,12,'#a8b0c4')}else{wall(X,Y);F(X+2,Y+1,12,15,'#4d5160');F(X+3,Y+2,10,14,'#6d7385');F(X+6,Y+6,4,3,'#f2c94c');F(X+6,Y+9,4,4,'#d9a92b');F(X+7,Y+10,2,2,'#5a4300')}break;
+ case 'Q':if(gateOpen()){path(X,Y,y);F(X,Y,2,T,'#8a6a3e');F(X+14,Y,2,T,'#8a6a3e')}else{grass(X,Y);F(X,Y+2,T,12,'#5b6070');for(let i=1;i<16;i+=3)F(X+i,Y+2,1,12,'#9aa0b0');F(X,Y+4,T,1,'#9aa0b0');F(X,Y+11,T,1,'#9aa0b0');F(X+6,Y+6,4,4,'#f2c94c');F(X+7,Y+7,2,2,'#5a4300')}break;
+ case 'h':F(X,Y,T,T,'#6b4423');for(let s=0;s<2;s++){F(X+1,Y+1+s*7,14,6,'#3e2614');for(let i=0;i<5;i++)F(X+2+i*3,Y+2+s*7,2,5,['#e53935','#2f80ed','#27ae60','#f2c94c','#9b51e0','#f08a24'][(i+x+s)%6])}break;
  case 'T':grass(X,Y);F(X+6,Y+10,4,6,'#6b4a2b');F(X+8,Y+10,2,6,'#4e3520');F(X+1,Y,14,11,'#3f8f2f');for(let i=0;i<10;i++)F(X+1+(rnd()*12|0),Y+(rnd()*9|0),2,2,rnd()<.5?'#2f7424':'#58ad40');F(X+1,Y+9,14,2,'#2f7424');break;
  case 'F':grass(X,Y);F(X,Y+5,T,2,'#a8844f');F(X,Y+10,T,2,'#a8844f');F(X+1,Y+3,3,11,'#8a6a3e');F(X+12,Y+3,3,11,'#8a6a3e');F(X+1,Y+3,3,1,'#c29a5e');F(X+12,Y+3,3,1,'#c29a5e');break;
  case 's':F(X,Y,T,T,y%2?'#4fae4a':'#46a242');for(let i=0;i<4;i++)F(X+(rnd()*15|0),Y+(rnd()*15|0),1,1,'#5cbd55');break;
  case 'd':floor(X,Y);F(X+1,Y+2,14,8,'#a9744a');F(X+1,Y+2,14,1,'#c48d5e');F(X+1,Y+10,14,2,'#7e5433');F(X+5,Y+12,6,4,'#5b6b8a');F(X+3+(x%3)*3,Y+4,4,3,x%2?'#ffffff':'#7fb5ff');break;
  case 'm':tiles(X,Y);F(X,Y+3,T,9,'#c8794a');F(X,Y+3,T,1,'#e09a68');F(X,Y+12,T,2,'#8f5330');F(X+3,Y+5,4,4,'#eeeeee');F(X+4,Y+6,2,2,'#e8a33d');F(X+10,Y+5,3,4,'#eeeeee');break;
+ case 'c':tiles(X,Y);F(X+1,Y+6,14,6,'#9aa3b5');F(X+1,Y+12,14,2,'#6b7385');F(X+3,Y+1,10,7,'#2b2f3a');F(X+4,Y+2,8,5,x%2?'#4fb3ff':'#5be37d');F(X+7,Y+8,2,1,'#2b2f3a');F(X+4,Y+9,8,2,'#d6dbe6');break;
+ case 'i':floor(X,Y);F(X+1,Y+3,14,10,'#1d1d24');F(X+2,Y+8,12,4,'#ffffff');for(let i=0;i<4;i++)F(X+3+i*3,Y+8,1,4,'#1d1d24');F(X+3,Y+4,10,2,'#3a3a46');break;
+ case 'x':F(X,Y,T,T,'#e09a52');F(X+1,Y+2,14,12,'#8a5a30');F(X+1,Y+2,14,3,'#f2efe6');F(X+1,Y+7,14,1,'#5e3b1a');F(X+1,Y+10,14,1,'#5e3b1a');break;
  case 'b':F(X,Y,T,T,'#bdb6a8');for(const ox of [2,9]){F(X+ox,Y+3,5,1,'#6c7a89');F(X+ox,Y+3,1,10,'#6c7a89');F(X+ox+4,Y+3,1,10,'#6c7a89')}F(X,Y+12,T,1,'#5a6573');break;
  case 'n':grass(X,Y);F(X+2,Y+12,2,3,'#555');F(X+12,Y+12,2,3,'#555');F(X+1,Y+4,14,3,'#b07a45');F(X+1,Y+8,14,3,'#b07a45');F(X+1,Y+7,14,1,'#7e5433');F(X+1,Y+11,14,1,'#7e5433');break;
+ case 'r':F(X,Y,T,T,'#4a4d55');for(let i=0;i<5;i++)F(X+(rnd()*15|0),Y+(rnd()*15|0),1,1,'#5a5e68');if(y===44)F(X+3,Y+15,8,2,'#f2f2f2');break;
+ case 'u':grass(X,Y);F(X,Y+1,T,4,'#7f9cb5');F(X,Y+1,T,1,'#b8d0e3');F(X+1,Y+5,2,10,'#5a6573');F(X+13,Y+5,2,10,'#5a6573');F(X+3,Y+10,10,3,'#b07a45');break;
  case 'H':tiles(X,Y);F(X+1,Y+1,14,14,'#e0e0e0');F(X+2,Y+2,12,12,'#fafafa');F(X+6,Y+4,4,8,'#e53935');F(X+4,Y+6,8,4,'#e53935');break;
  case 'P':grass(X,Y);F(X+7,Y+9,2,7,'#7a5530');F(X+2,Y+2,12,8,'#8a6236');F(X+3,Y+3,10,6,'#c79a5a');F(X+4,Y+4,8,1,'#7a5530');F(X+4,Y+6,6,1,'#7a5530');break;
  default:grass(X,Y);
  }}
 function renderMap(){for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)drawTile(x,y);
- // Spielfeldlinien
  const fx=20*T+3,fy=2*T+3,fw=12*T-6,fh=8*T-6;mg.fillStyle='#f4fff0';
  mg.fillRect(fx,fy,fw,2);mg.fillRect(fx,fy+fh-2,fw,2);mg.fillRect(fx,fy,2,fh);mg.fillRect(fx+fw-2,fy,2,fh);mg.fillRect(26*T-1,fy,2,fh);
  for(let a=0;a<28;a++){const ang=a/28*Math.PI*2;mg.fillRect(26*T+Math.round(Math.cos(ang)*14)-1,6*T+Math.round(Math.sin(ang)*14)-1,2,2)}
  mg.fillStyle='#ffffff';mg.fillRect(fx-2,5*T,3,2*T);mg.fillRect(fx+fw-1,5*T,3,2*T);}
-renderMap();
 
 /* ---------- Zustand ---------- */
 const cv=$('cv'),g=cv.getContext('2d');
-let st='start',mon=null,hp=100,score=0,streak=0,right=0,total=0,badges=0,unlocked=false,cool=0,held=null,scale=3;
+let st='start',mon=null,stage=0,lvl=1,xp=0,sp=0,sk={},hp=100,score=0,streak=0,right=0,total=0,badges=0,cool=0,held=null,scale=3,champion=false;
 const P={x:6,y:15,dir:'up',moving:false,t0:0,fx:6,fy:15,tx:6,ty:15,step:0};
 const DUR=170,DIRS={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
+const SAVE='grammon-save-v2';
 let best=0;try{best=+localStorage.getItem('grammon-best')||0}catch(e){}
+const maxHp=()=>100+15*(sk.vital||0);
+const need=l=>40+l*20;
+const mName=()=>mon.names[stage],mAtk=()=>mon.atks[stage],mKey=()=>mon.id+stage;
+function resetSk(){sk={};SKILLS.forEach(s=>sk[s.id]=0)}
+resetSk();
 
-function hud(){$('hScore').textContent=score;$('hBadge').textContent=badges;$('hHp').style.width=hp+'%';$('hHp').style.background=hp>50?'#5be37d':hp>25?'#ffd23f':'#ff5a5a';}
+function hud(){$('hScore').textContent=score;$('hBadge').textContent=badges;$('hLv').textContent=lvl;
+ const p=Math.max(0,hp/maxHp()*100);$('hHp').style.width=p+'%';$('hHp').style.background=p>50?'#5be37d':p>25?'#ffd23f':'#ff5a5a';
+ $('hXp').style.width=(lvl>=20?100:xp/need(lvl)*100)+'%';$('spDot').hidden=!sp;$('spDot').textContent=sp;
+ if(mon)bigSprite($('hudMon'),mKey(),mKey(),false)}
+function save(){if(!mon)return;try{localStorage.setItem(SAVE,JSON.stringify({mon:mon.id,stage,lvl,xp,sp,sk,hp,score,right,total,champion,beaten:trainers.filter(t=>t.beaten).map(t=>t.id),x:P.x,y:P.y}))}catch(e){}}
+function loadSave(){try{return JSON.parse(localStorage.getItem(SAVE)||'null')}catch(e){return null}}
 
 /* ---------- Dialog ---------- */
 let dq=[],dcb=null;
@@ -386,82 +577,151 @@ function tryMove(d){
  const c=who(nx,ny);if(c){held=null;clearPad();return talk(c)}
  const t=M[ny][nx];
  if(t==='P'){held=null;clearPad();return say([SIGNS[nx+','+ny]])}
- if(t==='L'&&!unlocked){held=null;clearPad();return say(["Das Lehrerzimmer ist abgeschlossen.","Besiege erst alle 4 Trainer ("+badges+"/4 geschafft)."])}
- if(SOLID.has(t)&&!(t==='L'&&unlocked))return;
+ if(t==='L'&&!staffOpen()){held=null;clearPad();return say(["Das Lehrerzimmer ist abgeschlossen.","Besiege erst alle 8 Trainer ("+badges+"/8 geschafft)."])}
+ if(t==='Q'&&!gateOpen()){held=null;clearPad();return say(["Das Tor zum Neubau ist abgeschlossen.","Herr Kloppe öffnet es, wenn du 4 Abzeichen hast ("+badges+"/4)."])}
+ if(SOLID.has(t))return;
  P.moving=true;P.t0=performance.now();P.fx=P.x;P.fy=P.y;P.tx=nx;P.ty=ny;}
 function arrive(){P.x=P.tx;P.y=P.ty;P.moving=false;P.step++;
  const t=M[P.y][P.x];if(cool>0)cool--;
- if(t==='H'){held=null;clearPad();SFX.heal();hp=100;streak=0;hud();say([["Schulsanitäterin Pia","Fertig! "+mon.name+" ist wieder topfit."]])}
- else if(t===','&&cool===0&&Math.random()<.13)wild();}
+ if(t==='H'){held=null;clearPad();SFX.heal();hp=maxHp();streak=0;hud();say([[P.y<27?"Schulsanitäterin Pia":"Rotes Kreuz","Fertig! "+mName()+" ist wieder topfit."]])}
+ else if(t===','&&cool===0&&Math.random()<.13)wild();
+ if(P.step%5===0)save();}
 function talk(c){
  const face={up:'down',down:'up',left:'right',right:'left'};c.dir=face[P.dir];
- if(!c.foe)return say(c.lines.map(l=>[c.name,l]));
+ if(!c.foe)return say(c.lines().map(l=>[c.name,l]));
  if(c.beaten)return say(c.after.map(l=>[c.name,l]));
  say(c.lines.map(l=>[c.name,l]),()=>battle({...FOES[c.foe],hp:c.hp,lv:c.lv,trainer:c}));}
 function wild(){
- let pool,lv;if(P.x<=9){pool=['verbix','endungo'];lv=[1,2]}else if(P.y<=14){pool=['endungo','fragolem'];lv=[2,3]}else{pool=['fragolem','signalo'];lv=[3,4]}
+ let pool,lv;
+ if(P.y>=41){pool=['progresso','wortwirbel'];lv=[5,6]}
+ else if(P.y>=28){pool=['kraftklotz','progresso','signalo'];lv=[4,5]}
+ else if(P.x<=9){pool=['verbix','endungo'];lv=[1,2]}
+ else if(P.y<=14){pool=['endungo','fragolem'];lv=[2,3]}
+ else{pool=['fragolem','signalo'];lv=[3,4]}
  held=null;clearPad();st='busy';const f=pool[Math.random()*pool.length|0];
- battle({...FOES[f],hp:2,lv,trainer:null});}
+ battle({...FOES[f],hp:P.y>=28?3:2,lv,trainer:null});}
+
+/* ---------- Erfahrung & Skills ---------- */
+function addXP(n){const msgs=[];if(lvl>=20)return msgs;xp+=n;
+ while(lvl<20&&xp>=need(lvl)){xp-=need(lvl);lvl++;sp++;msgs.push('Level up! '+mName()+' ist jetzt Level '+lvl+' · +1 Skillpunkt')}
+ if(lvl>=20)xp=0;if(msgs.length)SFX.levelup();return msgs}
+function evoTarget(){return lvl>=10?2:lvl>=5?1:0}
+function renderSkills(){
+ bigSprite($('skSpr'),mKey(),mKey(),false);
+ $('skName').textContent=mName()+' · Lv '+lvl;
+ const nx=stage===0?'Entwicklung zu '+mon.names[1]+' ab Level 5':stage===1?'Entwicklung zu '+mon.names[2]+' ab Level 10':'Höchste Entwicklungsstufe erreicht';
+ $('skInfo').textContent='Typ '+mon.type+' · Attacke: '+mAtk()+' · '+maxHp()+' max. LP';
+ $('skXp').style.width=(lvl>=20?100:xp/need(lvl)*100)+'%';
+ $('skNext').textContent=(lvl>=20?'Maximales Level':'XP '+xp+' / '+need(lvl))+' · '+nx;
+ $('skPts').textContent=sp?('Du hast '+sp+' Skillpunkt'+(sp>1?'e':'')+'!'):'Keine Skillpunkte. Sammle Erfahrung in Kämpfen.';
+ $('skList').innerHTML='';
+ SKILLS.forEach(s=>{const r=sk[s.id];const d=document.createElement('div');d.className='sk';
+  d.innerHTML='<div><b></b><span class="pips">'+[0,1,2].map(i=>'<i class="'+(i<r?'on':'')+'"></i>').join('')+'</span></div><small></small><button></button>';
+  d.querySelector('b').textContent=s.name;d.querySelector('small').textContent=s.desc(r);
+  const b=d.querySelector('button');b.textContent=r>=3?'Max.':'Lernen';b.disabled=r>=3||!sp;
+  b.onclick=()=>{if(!sp||sk[s.id]>=3)return;sp--;sk[s.id]++;if(s.id==='vital')hp+=15;SFX.skill();hud();save();renderSkills()};
+  $('skList').append(d)});}
+let prevSt='map';
+function openOv(id){if(st!=='map')return;prevSt=st;st='menu';held=null;clearPad();if(id==='skills')renderSkills();$(id).hidden=false}
+function closeOv(id){$(id).hidden=true;st=prevSt}
+$('skillBtn').onclick=()=>{SFX.blip();openOv('skills')};
+$('skClose').onclick=()=>closeOv('skills');
+$('rulesBtn').onclick=()=>{SFX.blip();openOv('rules')};
+$('rulesClose').onclick=()=>closeOv('rules');
 
 /* ---------- Kampf ---------- */
 let B=null;
 function battle(foe){
  st='busy';held=null;SFX.encounter();music(foe.trainer&&foe.trainer.boss?'boss':'battle');const sc=$('screen');sc.classList.remove('flash');void sc.offsetWidth;sc.classList.add('flash');
  setTimeout(()=>{
-  B={...foe,cur:foe.hp,max:foe.hp};st='battle';$('app').classList.add('inbattle');$('battle').hidden=false;
-  bigSprite($('fSpr'),foe.art,foe.pal,false);bigSprite($('mSpr'),mon.id,mon.id,true);
+  B={...foe,cur:foe.hp,max:foe.hp,joker:sk.joker,hint:sk.hint,retry:sk.retry};st='battle';$('app').classList.add('inbattle');$('battle').hidden=false;
+  $('arena').className='arena'+(foe.trainer&&foe.trainer.boss?' boss':P.y>=28?' south':'');
+  bigSprite($('fSpr'),foe.art,foe.pal,false);drawMe();
   $('fName').textContent=foe.name;$('fInfo').textContent=foe.trainer?'von '+foe.trainer.name:'wildes Grammon';
-  $('mName').textContent=mon.name;$('mInfo').textContent='Typ '+mon.type;bars();
+  bars();
   $('flee').hidden=!!foe.trainer;$('qTopic').textContent=foe.trainer?(foe.trainer.boss?'Endkampf':'Trainerkampf'):'Wildes Grammon';
   $('qText').textContent=foe.trainer?foe.trainer.name+' schickt '+foe.name+' in den Kampf!':'Ein wildes '+foe.name+' springt aus dem Gras!';
-  $('opts').innerHTML='';$('opts').className='opts';
+  $('opts').innerHTML='';$('opts').className='opts';$('skbar').innerHTML='';
   $('fb').innerHTML='<button class="go" id="goBtn">Los geht’s!</button>';$('goBtn').onclick=ask;
  },foe.trainer?250:900);}
-function bars(){$('fHp').style.width=(B.cur/B.max*100)+'%';$('mHp').style.width=hp+'%';$('mHp').style.background=hp>50?'#5be37d':hp>25?'#ffd23f':'#ff5a5a';hud()}
+function drawMe(){const c=$('mSpr');bigSprite(c,mKey(),mKey(),true);c.className='s'+stage;$('mName').textContent=mName();$('mInfo').textContent='Lv '+lvl+' · Typ '+mon.type}
+function bars(){$('fHp').style.width=(B.cur/B.max*100)+'%';const p=Math.max(0,hp/maxHp()*100);$('mHp').style.width=p+'%';$('mHp').style.background=p>50?'#5be37d':p>25?'#ffd23f':'#ff5a5a';
+ $('mXp').style.width=(lvl>=20?100:xp/need(lvl)*100)+'%';$('mInfo').textContent='Lv '+lvl+' · '+hp+'/'+maxHp()+' LP';hud()}
+function skillBar(){const bar=$('skbar');bar.innerHTML='';if(!B||B.lock)return;
+ const mk=(label,n,fn)=>{const b=document.createElement('button');b.textContent=label+' ('+n+')';b.disabled=!n;b.onclick=fn;bar.append(b)};
+ if(sk.joker)mk('50:50',B.joker,useJoker);
+ if(sk.hint)mk('Regel-Blick',B.hint,useHint);
+ if(sk.retry){const s=document.createElement('span');s.textContent='Zweite Chance: '+B.retry;bar.append(s)}}
+function useJoker(){if(!B||B.lock||!B.joker||B.jokered)return;B.joker--;B.jokered=true;SFX.select();
+ const wrong=[...$('opts').children].filter(b=>!b.dataset.ok&&!b.disabled);shuffle(wrong).slice(0,2).forEach(b=>{b.disabled=true;b.classList.add('gone')});skillBar()}
+function useHint(){if(!B||B.lock||!B.hint||B.hinted)return;B.hint--;B.hinted=true;SFX.select();
+ $('fb').innerHTML='<div class="fb tip"><strong>Regel-Blick</strong>'+HINTS[B.qlv]+'</div>';skillBar()}
 const gapify=(s,fill)=>{let i=0;const parts=fill?fill.split(' … '):null;return s.replace(/___/g,()=>parts?'<span class="gap okw">'+parts[Math.min(i++,parts.length-1)]+'</span>':'<span class="gap">&nbsp;</span>')};
 function ask(){
- SFX.blip();const {lv,q}=pickQ(B.lv);B.q=q;B.lock=false;
+ SFX.blip();const {lv,q}=pickQ(B.lv);B.q=q;B.qlv=lv;B.lock=false;B.counted=false;B.retried=false;B.jokered=false;B.hinted=false;
  $('qTopic').textContent=TOPIC[lv];
  $('qText').innerHTML=gapify(q[0]);
  const opts=shuffle(q[1].map((t,i)=>({t,ok:i===q[2]})));
  const long=opts.some(o=>o.t.length>18);$('opts').className='opts'+(long?' one':'');
  $('opts').innerHTML='';opts.forEach(o=>{const b=document.createElement('button');b.textContent=o.t;b.onclick=()=>answer(b,o);b.dataset.ok=o.ok?1:'';$('opts').append(b)});
- $('fb').innerHTML='';}
+ $('fb').innerHTML='';skillBar();}
 function anim(el,cls){el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls)}
 function answer(btn,o){
- if(B.lock)return;B.lock=true;total++;
- const all=[...$('opts').children];all.forEach(b=>{b.disabled=true;if(b.dataset.ok)b.classList.add('right')});
+ if(B.lock)return;
+ if(!B.counted){total++;B.counted=true}
+ if(!o.ok&&B.retry>0&&!B.retried){B.retry--;B.retried=true;btn.disabled=true;btn.classList.add('wrong');SFX.wrong();
+  $('fb').innerHTML='<div class="fb tip"><strong>Zweite Chance!</strong>Das war nicht richtig. Wähle noch einmal, ohne Schaden.</div>';skillBar();return}
+ B.lock=true;$('skbar').innerHTML='';
+ const all=[...$('opts').children];all.forEach(b=>{b.disabled=true;if(b.dataset.ok){b.classList.add('right');b.classList.remove('gone')}});
  const ans=B.q[1][B.q[2]];if(B.q[0].includes('___'))$('qText').innerHTML=gapify(B.q[0],ans);
- let html;
- if(o.ok){right++;streak++;const pts=10+Math.min(streak-1,4)*5+(mon.id==='fire'?5:0);score+=pts;B.cur--;
+ let html,lv=[];
+ if(o.ok){
+  if(B.retried)streak=0;else{right++;streak++}
+  const pts=B.retried?5:10+Math.min(streak-1,4)*5+(mon.id==='fire'?5:0)+4*sk.hunter;score+=pts;
+  const crit=Math.random()<.15*sk.crit,dmg=crit?2:1;B.cur=Math.max(0,B.cur-dmg);
+  lv=addXP(B.retried?4:10+2*Math.min(streak,5));
   SFX.correct();anim($('mSpr'),'lungeR');setTimeout(()=>{anim($('fSpr'),'hit');SFX.hit()},300);
-  html='<div class="fb ok"><strong>Richtig! '+mon.name+' setzt '+mon.atk+' ein. +'+pts+' Punkte'+(streak>1?' (Serie '+streak+')':'')+'</strong>'+B.q[3]+'</div>';}
- else{btn.classList.add('wrong');streak=0;const dmg=mon.id==='water'?18:25;hp=Math.max(0,hp-dmg);
+  html='<div class="fb ok"><strong>'+(crit?'Volltreffer! ':'Richtig! ')+mName()+' setzt '+mAtk()+' ein. +'+pts+' Punkte'+(streak>1?' (Serie '+streak+')':'')+'</strong>'+B.q[3]+'</div>';}
+ else{btn.classList.add('wrong');streak=0;const dmg=Math.max(6,(mon.id==='water'?18:25)-4*sk.armor);hp=Math.max(0,hp-dmg);
   SFX.wrong();anim($('fSpr'),'lungeL');setTimeout(()=>{anim($('mSpr'),'hit');SFX.hurt()},420);
-  html='<div class="fb no"><strong>Leider falsch. Richtig ist: '+ans+'</strong>'+B.q[3]+'</div>';}
+  html='<div class="fb no"><strong>Leider falsch. Richtig ist: '+ans+' (−'+dmg+' LP)</strong>'+B.q[3]+'</div>';}
  setTimeout(bars,250);
- $('fb').innerHTML=html+'<button class="go" id="goBtn">Weiter</button>';$('goBtn').onclick=cont;$('goBtn').focus({preventScroll:true});
+ $('fb').innerHTML=html+lv.map(m=>'<div class="lvup">'+m+'</div>').join('')+'<button class="go" id="goBtn">Weiter</button>';$('goBtn').onclick=cont;$('goBtn').focus({preventScroll:true});
  $('fb').scrollIntoView({block:'nearest'});}
 function cont(){if(B.cur<=0)win();else if(hp<=0)lose();else ask()}
 function win(){
- if(!(B.trainer&&B.trainer.boss))SFX.win();const t=B.trainer,bonus=t?(t.boss?100:50):20;score+=bonus;if(mon.id==='grass')hp=Math.min(100,hp+20);
+ const t=B.trainer,boss=t&&t.boss;if(!boss)SFX.win();
+ const bonus=t?(boss?150:60):20;score+=bonus;
+ const lvm=addXP(t?(boss?120:45):15);
+ if(mon.id==='grass')hp=Math.min(maxHp(),hp+20);
  let msg=B.name+' ist besiegt! +'+bonus+' Bonuspunkte.';
- if(t){t.beaten=true;if(!t.boss){badges++;msg+=' Du erhältst ein Abzeichen ('+badges+'/4).';if(badges===4){unlocked=true;drawTile(11,10);msg+=' Das Lehrerzimmer ist jetzt offen!'}}}
- if(mon.id==='grass')msg+=' Moosmo heilt sich.';
- bars();$('qText').textContent=msg;$('opts').innerHTML='';
- $('fb').innerHTML='<button class="go" id="goBtn">'+(t&&t.boss?'Zur Siegerehrung':'Zurück zur Karte')+'</button>';
- $('goBtn').onclick=()=>endBattle(()=>{if(t){if(t.boss)finish();else say(t.after.map(l=>[t.name,l]))}});}
+ if(t&&!t.beaten){t.beaten=true;if(!boss){badges++;msg+=' Du erhältst ein Abzeichen ('+badges+'/8).';
+  if(badges===4){renderMap();msg+=' Das Tor zum Neubau im Süden ist jetzt offen!'}
+  if(badges===8){renderMap();msg+=' Das Lehrerzimmer ist jetzt offen!'}}}
+ if(mon.id==='grass')msg+=' '+mName()+' heilt sich.';
+ $('qTopic').textContent='Sieg!';$('flee').hidden=true; $('qText').textContent=msg;$('opts').innerHTML='';$('skbar').innerHTML='';bars();
+ const finishBtn=()=>{$('fb').innerHTML+='<button class="go" id="goBtn">'+(boss?'Zur Siegerehrung':'Zurück zur Karte')+'</button>';
+  $('goBtn').onclick=()=>{save();endBattle(()=>{if(t){if(boss)finish();else say(t.after.map(l=>[t.name,l]))}})}};
+ $('fb').innerHTML=lvm.map(m=>'<div class="lvup">'+m+'</div>').join('');
+ if(evoTarget()>stage){
+  $('fb').innerHTML+='<button class="go" id="goBtn">Weiter</button>';
+  $('goBtn').onclick=()=>{const old=mName();stage=evoTarget();$('qTopic').textContent='Entwicklung!';SFX.evolve();anim($('mSpr'),'evo');
+   setTimeout(()=>{drawMe();bars();$('qText').textContent='Was? '+old+' entwickelt sich zu '+mName()+'! Neue Attacke: '+mAtk()+'.';$('fb').innerHTML='';finishBtn();save()},900);
+   $('qText').textContent=old+' leuchtet hell …';$('fb').innerHTML=''};
+ }else finishBtn();
+ save();}
 function lose(){
- SFX.lose();$('qText').textContent=mon.name+' ist erschöpft! Du bringst es schnell ins Sekretariat.';$('opts').innerHTML='';
- $('fb').innerHTML='<button class="go" id="goBtn">Ins Sekretariat</button>';
- $('goBtn').onclick=()=>{hp=100;streak=0;P.x=4;P.y=10;P.dir='left';endBattle(()=>say([["Schulsanitäterin Pia","Da bist du ja! "+mon.name+" ist wieder fit. Schau dir ruhig nochmal die Regeln an."]]))};}
+ SFX.lose();$('qText').textContent=mName()+' ist erschöpft! Du bringst es schnell zum nächsten roten Kreuz.';$('opts').innerHTML='';$('skbar').innerHTML='';
+ $('fb').innerHTML='<button class="go" id="goBtn">Zum roten Kreuz</button>';
+ $('goBtn').onclick=()=>{hp=maxHp();streak=0;if(P.y>=28){P.x=11;P.y=38}else{P.x=4;P.y=10}P.dir='left';save();endBattle(()=>say([["Rotes Kreuz",mName()+" ist wieder fit. Tipp: Lerne Skills und schau dir die Regeln an."]]))};}
 function endBattle(cb){if(st!=='end')music('title');$('battle').hidden=true;$('app').classList.remove('inbattle');B=null;cool=4;st='map';hud();requestAnimationFrame(()=>{resize();cb&&cb()})}
-$('flee').onclick=()=>{if(B&&!B.trainer)endBattle(()=>say(["Du bist entkommen."]))};
+$('flee').onclick=()=>{if(B&&!B.trainer&&!B.lock)endBattle(()=>say(["Du bist entkommen."]))};
 
-function finish(){st='end';SFX.fanfare();setTimeout(()=>{if(st==='end')music('title')},2600);try{if(score>best){best=score;localStorage.setItem('grammon-best',best)}}catch(e){}
- $('eScore').textContent=score;$('eAcc').textContent=(total?Math.round(right/total*100):0)+' %';$('eRight').textContent=right+' / '+total;$('eBest').textContent=Math.max(best,score);$('end').hidden=false}
-$('again').onclick=()=>{score=0;streak=0;right=0;total=0;badges=0;unlocked=false;hp=100;cool=0;makeChars();drawTile(11,10);P.x=6;P.y=15;P.dir='up';P.moving=false;$('end').hidden=true;$('start').hidden=false;st='start';hud()};
-
+function finish(){st='end';champion=true;SFX.fanfare();setTimeout(()=>{if(st==='end')music('title')},2600);try{if(score>best){best=score;localStorage.setItem('grammon-best',best)}}catch(e){}save();
+ $('eScore').textContent=score;$('eAcc').textContent=(total?Math.round(right/total*100):0)+' %';$('eRight').textContent=right+' / '+total;$('eLv').textContent=lvl;$('eBest').textContent=Math.max(best,score);$('end').hidden=false}
+$('keep').onclick=()=>{$('end').hidden=true;st='map';say(["Du kannst weiter Grammon im Gras trainieren und deinen Punktestand verbessern."])};
+function resetGame(){score=0;streak=0;right=0;total=0;badges=0;hp=100;cool=0;stage=0;lvl=1;xp=0;sp=0;champion=false;resetSk();makeChars();P.x=6;P.y=15;P.dir='up';P.moving=false;renderMap()}
+$('again').onclick=()=>{try{localStorage.removeItem(SAVE)}catch(e){}resetGame();$('end').hidden=true;showStart();hud()};
 
 /* ---------- 8-Bit-Sound ---------- */
 const SND={ac:null,on:true,cur:null,step:0,next:0,timer:null};
@@ -514,6 +774,9 @@ const SFX={
  hit(){const a=ac();if(!a)return;const t=a.currentTime;noise(t,.18,.3,500);tone(600,t,.15,'p25',.1,null,90)},
  hurt(){const a=ac();if(!a)return;const t=a.currentTime;noise(t,.25,.3,200);tone(300,t,.22,'square',.08,null,60)},
  heal(){seq([['C5',1],['E5',1],['G5',1],['C6',1],['E6',1],['G6',1],['C7',3]],.055,'p12',.1)},
+ levelup(){setTimeout(()=>seq([['G5',1],['A5',1],['B5',1],['D6',2],['G6',4]],.07,'p25',.1,true),550)},
+ skill(){seq([['E6',1],['G6',1],['C7',2]],.05,'p12',.11)},
+ evolve(){const a=ac();if(!a)return;const t=a.currentTime;for(let i=0;i<16;i++)tone(nf(['C5','G5','C6','E6'][i%4])*(1+i*.05),t+i*.08,.08,'p25',.08);setTimeout(()=>seq([['C6',2],['E6',2],['G6',2],['C7',6]],.09,'p25',.12,true),1300)},
  win(){stopMusic();return seq([['G5',1],['C6',1],['E6',1],['G6',3],['E6',1],['G6',6]],.1,'p25',.11,true)},
  lose(){stopMusic();return seq([['E5',2],['D#5',2],['D5',2],['C#5',6]],.14,'p25',.1,true)},
  fanfare(){stopMusic();return seq([['C5',1],['C5',1],['C5',1],['C5',3],['G#4',3],['A#4',3],['C5',2],['A#4',1],['C5',8]],.11,'p25',.12,true)}
@@ -526,13 +789,20 @@ document.addEventListener('visibilitychange',()=>{if(!SND.ac)return;if(document.
 
 /* ---------- Start ---------- */
 ['fire','water','grass'].forEach(id=>{const m=MONS[id];const b=document.createElement('button');b.className='card';
- const c=document.createElement('canvas');bigSprite(c,id,id,false);
- b.append(c);b.insertAdjacentHTML('beforeend','<b>'+m.name+'</b><span class="ty" style="background:'+m.col+'">'+m.type+'</span><small>'+m.perk+'</small>');
- b.onclick=()=>{SFX.select();music('title');mon=m;bigSprite($('hudMon'),id,id,false);$('start').hidden=true;hud();
-  say([[ 'Hausmeister Herr Kloppe','Willkommen auf dem Schulgelände! Du hast dich für '+m.name+' entschieden.'],['Hausmeister Herr Kloppe','Vier Trainer warten auf dich: in den Klassenräumen, auf dem Sportplatz und in der Mensa.'],['Hausmeister Herr Kloppe','Hast du alle besiegt, wartet im Lehrerzimmer der Endkampf. Viel Erfolg!']])};
+ const c=document.createElement('canvas');bigSprite(c,id+'0',id+'0',false);
+ b.append(c);b.insertAdjacentHTML('beforeend','<b>'+m.names[0]+'</b><span class="ty" style="background:'+m.col+'">'+m.type+'</span><small>'+m.perk+'</small>');
+ b.onclick=()=>{SFX.select();music('title');resetGame();mon=m;$('start').hidden=true;hud();save();
+  say([['Hausmeister Herr Kloppe','Willkommen auf dem Schulgelände! Du hast dich für '+m.names[0]+' entschieden.'],['Hausmeister Herr Kloppe','Acht Trainer warten auf dich. Die ersten vier findest du in den Klassenräumen, auf dem Sportplatz und in der Mensa.'],['Hausmeister Herr Kloppe','Mit 4 Abzeichen öffne ich dir das Tor zum Neubau. Mit 8 Abzeichen wartet im Lehrerzimmer der Endkampf.'],['Hausmeister Herr Kloppe','Mit jedem Level bekommst du einen Skillpunkt. Tippe unten auf „Skills“, um neue Fähigkeiten zu lernen!']])};
  $('cards').append(b)});
-$('rulesBtn').onclick=()=>{SFX.blip();if(st==='end')return;$('rules').hidden=false};
-$('rulesClose').onclick=()=>{$('rules').hidden=true};
+function showStart(){st='start';$('start').hidden=false;const s=loadSave();const cb=$('contBtn');
+ if(s&&MONS[s.mon]){cb.hidden=false;cb.innerHTML='Weiterspielen<small></small>';cb.querySelector('small').textContent=MONS[s.mon].names[s.stage||0]+' · Level '+s.lvl+' · '+s.beaten.filter(i=>i!=='boss').length+'/8 Abzeichen · '+s.score+' Punkte';$('newHead').textContent='Oder neues Spiel: Wähle dein Grammon'}
+ else{cb.hidden=true;$('newHead').textContent='Wähle dein Grammon'}}
+$('contBtn').onclick=()=>{const s=loadSave();if(!s||!MONS[s.mon])return;SFX.select();music('title');resetGame();
+ mon=MONS[s.mon];stage=s.stage||0;lvl=s.lvl||1;xp=s.xp||0;sp=s.sp||0;SKILLS.forEach(k=>sk[k.id]=(s.sk&&s.sk[k.id])||0);
+ score=s.score||0;right=s.right||0;total=s.total||0;champion=!!s.champion;
+ trainers.forEach(t=>{t.beaten=s.beaten.includes(t.id)});badges=trainers.filter(t=>t.beaten&&!t.boss).length;
+ hp=Math.min(maxHp(),s.hp||maxHp());P.x=s.x;P.y=s.y;if(SOLID.has(M[P.y][P.x])||who(P.x,P.y)){P.x=6;P.y=15}
+ renderMap();$('start').hidden=true;st='map';hud();say(["Willkommen zurück! "+mName()+" freut sich, dich zu sehen."])};
 
 /* ---------- Eingabe ---------- */
 const padBtns=[...document.querySelectorAll('.dpad button')];
@@ -546,14 +816,14 @@ $('aBtn').addEventListener('click',pressA);
 const KEYS={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right',W:'up',S:'down',A:'left',D:'right'};
 addEventListener('keydown',e=>{if(KEYS[e.key]&&st!=='battle'){e.preventDefault();if(st==='map')held=KEYS[e.key]}
  else if((e.key==='Enter'||e.key===' ')&&(st==='dialog'||(st==='battle'&&document.activeElement.tagName!=='BUTTON'))){e.preventDefault();pressA()}
- else if(st==='battle'&&B&&!B.lock&&/^[1-4]$/.test(e.key)){const b=$('opts').children[+e.key-1];if(b)b.click()}});
+ else if(st==='battle'&&B&&!B.lock&&/^[1-4]$/.test(e.key)){const b=$('opts').children[+e.key-1];if(b&&!b.disabled)b.click()}});
 addEventListener('keyup',e=>{if(KEYS[e.key]===held)held=null});
 
 /* ---------- Zeichnen ---------- */
 function resize(){const r=cv.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,3);cv.width=Math.max(1,Math.round(r.width*dpr));cv.height=Math.max(1,Math.round(r.height*dpr));
  scale=Math.max(1,Math.floor(Math.min(cv.width/(11*T),cv.height/(9*T))));}
 const ro=new ResizeObserver(resize);ro.observe($('screen'));
-function person(art,pal,x,y,dir,frame){
+function person(pal,x,y,dir,frame){
  let a=dir==='up'?PB:dir==='down'?PF:PS;a=step(a,frame);
  g.fillStyle='rgba(0,0,0,.25)';g.fillRect(x+3,y+14,10,2);
  drawArt(g,a,pal,x+3,y+(frame?0:1),dir==='left');}
@@ -569,11 +839,11 @@ function loop(t){
  g.drawImage(mapC,0,0);
  const chars=[...trainers,...npcs].map(c=>({c,y:c.y})).concat([{p:1,y:py}]).sort((a,b)=>a.y-b.y);
  for(const o of chars){
-  if(o.p){person(null,PEOPLE.player,Math.round(px*T),Math.round(py*T)-2,P.dir,frame);continue}
-  const c=o.c;person(null,PEOPLE[c.id],c.x*T,c.y*T-2,c.dir,0);
-  if(c.foe&&!c.beaten&&(!c.boss||unlocked)){const by=c.y*T-12+Math.round(Math.sin(t/220)*1.5);g.fillStyle='#ffffff';g.fillRect(c.x*T+5,by,6,8);g.fillStyle='#1b1b22';g.fillRect(c.x*T+7,by+1,2,4);g.fillRect(c.x*T+7,by+6,2,1)}
+  if(o.p){person(PEOPLE.player,Math.round(px*T),Math.round(py*T)-2,P.dir,frame);continue}
+  const c=o.c;person(PEOPLE[c.id],c.x*T,c.y*T-2,c.dir,0);
+  if(c.foe&&!c.beaten&&(!c.boss||staffOpen())){const by=c.y*T-12+Math.round(Math.sin(t/220)*1.5);g.fillStyle='#ffffff';g.fillRect(c.x*T+5,by,6,8);g.fillStyle='#1b1b22';g.fillRect(c.x*T+7,by+1,2,4);g.fillRect(c.x*T+7,by+6,2,1)}
  }
  requestAnimationFrame(loop);}
-resize();hud();requestAnimationFrame(loop);
+renderMap();resize();hud();showStart();requestAnimationFrame(loop);
 }
 </script></body></html>
