@@ -2,6 +2,9 @@
 <html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>Grammon Simple Present</title>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Grammon">
+<meta name="theme-color" content="#b02b34"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
 <style>
@@ -24,6 +27,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 @media (max-width:400px){.hud .row{font-size:12.5px}}
 #sndBtn{width:44px;height:44px;border:0;border-radius:10px;background:var(--dark);color:#fff;font-size:20px;flex:none}
 #sndBtn.off{opacity:.45;text-decoration:line-through}
+#fsBtn{width:44px;height:44px;border:0;border-radius:10px;background:var(--dark);color:#fff;font-size:20px;flex:none}
+.fshint{font-size:13px;color:#ffe08a;margin:4px auto 0;max-width:30em}
 .hpbar{height:8px;background:rgba(0,0,0,.35);border-radius:4px;overflow:hidden}
 .hpbar i{display:block;height:100%;width:100%;background:#5be37d;transition:width .4s}
 .xpbar{height:5px;background:rgba(0,0,0,.35);border-radius:3px;overflow:hidden}
@@ -184,7 +189,7 @@ textarea.codebox{min-height:96px;resize:none;color:#fff;-webkit-user-select:text
       <div class="hpbar" title="Lebenspunkte"><i id="hHp"></i></div>
       <div class="xpbar" title="Erfahrung"><i id="hXp"></i></div>
     </div>
-    <button id="sndBtn" aria-label="Ton an oder aus" aria-pressed="true">&#9835;</button>
+    <button id="fsBtn" aria-label="Vollbild an oder aus" hidden>&#x26F6;</button><button id="sndBtn" aria-label="Ton an oder aus" aria-pressed="true">&#9835;</button>
   </div>
   <div class="screen" id="screen">
     <canvas id="cv"></canvas>
@@ -206,7 +211,7 @@ textarea.codebox{min-height:96px;resize:none;color:#fff;-webkit-user-select:text
     </div>
     <div class="ov" id="start">
       <h1>Grammon</h1>
-      <p style="font-family:'Pixelify Sans';font-size:18px;color:#fff">Simple Present Edition</p><p style="font-size:13px">Mit Ton spielen: Handy nicht auf lautlos stellen.</p>
+      <p style="font-family:'Pixelify Sans';font-size:18px;color:#fff">Simple Present Edition</p><p style="font-size:13px">Mit Ton spielen: Handy nicht auf lautlos stellen.</p><p class="fshint" id="fsHint">Tippe einmal auf den Bildschirm – dann startet das Vollbild.</p>
       <button class="cont" id="contBtn" hidden></button>
       <button class="cont alt" id="codeStart">Mit Speichercode laden</button>
       <h2 id="newHead">Wähle dein Grammon</h2>
@@ -1207,18 +1212,34 @@ addEventListener('pointerdown',()=>{if(ac()&&st==='start')music('title')},{captu
 addEventListener('keydown',()=>{if(ac()&&st==='start')music('title')},{capture:true});
 document.addEventListener('visibilitychange',()=>{if(!SND.ac)return;if(document.hidden)SND.ac.suspend();else SND.ac.resume()});
 
+/* ---------- Vollbild ---------- */
+const FS={el:document.documentElement};
+const fsActive=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+const fsReq=FS.el.requestFullscreen||FS.el.webkitRequestFullscreen||FS.el.msRequestFullscreen;
+const fsExit=document.exitFullscreen||document.webkitExitFullscreen||document.msExitFullscreen;
+const standalone=(window.matchMedia&&matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches)||navigator.standalone===true;
+const isIOS=/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let fsTried=false;
+function goFS(){if(!fsReq||fsActive())return;try{const r=fsReq.call(FS.el,{navigationUI:'hide'});if(r&&r.catch)r.catch(()=>{})}catch(e){}}
+function fsUI(){const b=$('fsBtn');b.hidden=!fsReq||standalone;b.innerHTML=fsActive()?'&#x2716;':'&#x26F6;';b.setAttribute('aria-label',fsActive()?'Vollbild beenden':'Vollbild');
+ const h=$('fsHint');if(standalone)h.hidden=true;else if(!fsReq&&isIOS)h.textContent='iPhone/iPad: Teilen-Symbol → „Zum Home-Bildschirm“. Dann startet Grammon immer im Vollbild.';else if(!fsReq)h.hidden=true}
+$('fsBtn').onclick=e=>{e.stopPropagation();if(fsActive()){try{const r=fsExit.call(document);if(r&&r.catch)r.catch(()=>{})}catch(_){}}else goFS()};
+['pointerdown','keydown','touchend'].forEach(ev=>addEventListener(ev,e=>{if(fsTried||e.target.closest&&e.target.closest('#fsBtn'))return;fsTried=true;goFS()},{capture:true}));
+document.addEventListener('fullscreenchange',()=>{fsUI();setTimeout(resize,50)});document.addEventListener('webkitfullscreenchange',()=>{fsUI();setTimeout(resize,50)});
+fsUI();
+
 /* ---------- Start ---------- */
 ['fire','water','grass'].forEach(id=>{const m=MONS[id];const b=document.createElement('button');b.className='card';
  const c=document.createElement('canvas');bigSprite(c,id+'0',id+'0',false);
  b.append(c);b.insertAdjacentHTML('beforeend','<b>'+m.names[0]+'</b><span class="ty" style="background:'+m.col+'">'+m.type+'</span><small>'+m.perk+'</small>');
- b.onclick=()=>{SFX.select();music('title');resetGame();team=[newMonState(id)];active=0;mon=null;useMon(0);$('start').hidden=true;hud();save();
+ b.onclick=()=>{goFS();SFX.select();music('title');resetGame();team=[newMonState(id)];active=0;mon=null;useMon(0);$('start').hidden=true;hud();save();
   say([['Hausmeister Herr Kloppe','Willkommen auf dem Schulgelände! Du hast dich für '+m.names[0]+' entschieden.'],['Hausmeister Herr Kloppe','Vor dir liegen vier Gebiete und fünf Bosse: Schulhof, Neubau & Sporthalle, das Sunny Lake Festival und der Backstage-Bereich.'],['Hausmeister Herr Kloppe','Besiege zuerst Jonas, Mia, Lea und Bruno. Dann wartet im Lehrerzimmer der erste Boss.'],['Hausmeister Herr Kloppe','Lerne Skills mit „Skills“ und denk an „Speichern“: Dort bekommst du einen Code für deinen Spielstand!']])};
  $('cards').append(b)});
 function showStart(){st='start';$('start').hidden=false;const s=loadLocal();const cb=$('contBtn');
  if(s){cb.hidden=false;cb.innerHTML='Weiterspielen<small></small>';const nb=s[7].toString(2).split('').reverse();const nB=ALL.filter((t,i)=>nb[i]==='1'&&!t.boss).length,nBo=ALL.filter((t,i)=>nb[i]==='1'&&t.boss).length;const ab=s.slice(12+7*Math.min(s[2],s[11]-1));
   cb.querySelector('small').textContent=MONS[MONIDS[ab[0]]].names[Math.min(2,ab[1])]+' · Level '+ab[2]+' · Team: '+s[11]+' · '+nB+'/'+TOTALB+' Abzeichen · '+nBo+'/5 Bosse · '+s[3]+' Punkte';$('newHead').textContent='Oder neues Spiel: Wähle dein Grammon'}
  else{cb.hidden=true;$('newHead').textContent='Wähle dein Grammon'}}
-$('contBtn').onclick=()=>{const s=loadLocal();if(!s)return;SFX.select();applyArr(s);music(CUR.music);$('start').hidden=true;st='map';hud();say(["Willkommen zurück! "+mName()+" freut sich, dich zu sehen. Ort: "+CUR.name+"."])};
+$('contBtn').onclick=()=>{goFS();const s=loadLocal();if(!s)return;SFX.select();applyArr(s);music(CUR.music);$('start').hidden=true;st='map';hud();say(["Willkommen zurück! "+mName()+" freut sich, dich zu sehen. Ort: "+CUR.name+"."])};
 
 /* ---------- Eingabe ---------- */
 const padBtns=[...document.querySelectorAll('.dpad button')];
