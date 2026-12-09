@@ -65,6 +65,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .arena.fest{background:linear-gradient(#ffb2d0 0 30%,#ffd98a 52%,#e5c37a 52% 100%)}
 .arena.stage{background:linear-gradient(#1b1438 0 52%,#3a2f55 52% 100%)}
 .arena.boss{background:linear-gradient(#4b2a4f 0 52%,#8a5a3b 52% 100%)}
+.arena.stadium{background:linear-gradient(#7fc4ff 0 40%,#d9e4ef 40% 52%,#3aa84a 52% 100%)}
+.arena.winter{background:linear-gradient(#bcd9f2 0 52%,#f4f8ff 52% 100%)}
 .arena.final{background:radial-gradient(circle at 70% 20%,#ffd23f 0 8%,transparent 9%),linear-gradient(#120a24 0 52%,#3d1a4f 52% 100%)}
 .arena::before{content:"";position:absolute;inset:52% 0 0;background:repeating-linear-gradient(90deg,transparent 0 16px,rgba(0,0,0,.05) 16px 32px)}
 .foe,.me{position:absolute;display:flex;align-items:flex-end;gap:10px}
@@ -72,7 +74,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .me{bottom:10px;left:10px}
 .spr{position:relative}
 .spr canvas{display:block;image-rendering:pixelated;width:96px;height:96px;position:relative;z-index:1}
-.spr canvas.s1{width:108px;height:108px}.spr canvas.s2{width:120px;height:120px}.spr canvas.big{width:124px;height:124px}
+.spr canvas.s1{width:108px;height:108px}.spr canvas.s2{width:120px;height:120px}.spr canvas.s3{width:130px;height:130px;filter:drop-shadow(0 0 6px rgba(255,210,63,.7))}.spr canvas.s4{width:140px;height:140px;filter:drop-shadow(0 0 10px rgba(255,210,63,.95))}.spr canvas.big{width:124px;height:124px}
 .spr::after{content:"";position:absolute;left:4px;right:4px;bottom:-6px;height:16px;border-radius:50%;background:rgba(40,80,30,.35)}
 .plate{background:#fffdf5;border:3px solid var(--dark);border-radius:10px;padding:6px 10px;min-width:140px;font-family:'Pixelify Sans';font-size:15px;box-shadow:3px 3px 0 rgba(0,0,0,.2)}
 .plate small{display:block;font-family:Nunito;font-size:13px;color:#555}
@@ -158,6 +160,19 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .sk button:disabled{background:#555a77;color:#aab;box-shadow:none;cursor:default}
 .cont{display:block;width:100%;max-width:30em;margin:10px auto 0;padding:12px;border:0;border-radius:12px;background:var(--acc);color:var(--dark);font-family:'Pixelify Sans';font-size:18px;box-shadow:0 5px 0 #b8901a}
 .cont small{display:block;font-family:Nunito;font-size:13px}
+.achb{position:absolute;left:50%;top:8px;transform:translateX(-50%);z-index:9;background:#1d1d24;color:#fff;border:3px solid var(--acc);border-radius:12px;padding:8px 12px;font-size:14px;max-width:92%;box-shadow:0 4px 0 #0c0d16;text-align:center;animation:achIn .35s ease-out}
+.achb b{display:block;font-family:'Pixelify Sans';color:var(--acc);font-size:16px}
+@keyframes achIn{from{transform:translate(-50%,-30px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+.achlist{display:grid;gap:6px;max-width:30em;margin:0 auto;text-align:left}
+.ach{display:grid;grid-template-columns:34px minmax(0,1fr);gap:2px 10px;align-items:center;background:rgba(255,255,255,.06);border-radius:12px;padding:8px 10px;opacity:.55}
+.ach.on{opacity:1;background:rgba(255,210,63,.16)}
+.ach i{grid-row:1/3;font-style:normal;font-size:22px;text-align:center}
+.ach b{font-family:'Pixelify Sans';font-size:16px}.ach small{color:#d7daf0;font-size:13px}
+.accs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:30em;margin:0 auto}
+.accs button{min-height:40px;padding:4px 10px;border:3px solid transparent;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;font-family:'Pixelify Sans';font-size:14px}
+.accs button.on{border-color:var(--acc);background:rgba(255,210,63,.22)}
+.accs button:disabled{opacity:.35}
+.mid{grid-template-rows:repeat(3,auto)}.mid button{min-height:38px}#loadBtnPad{grid-column:span 2}
 .team{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:30em;margin:0 auto 12px}
 .team button{display:flex;flex-direction:column;align-items:center;gap:2px;width:64px;padding:6px 2px;border:3px solid transparent;border-radius:12px;background:rgba(255,255,255,.1);color:#fff;font-family:'Pixelify Sans';font-size:12px}
 .team button.on{border-color:var(--acc);background:rgba(255,210,63,.18)}
@@ -221,7 +236,7 @@ textarea.codebox{min-height:96px;resize:none;color:#fff;-webkit-user-select:text
         <li>Trainer mit „!“ fordern dich heraus. Manche laufen Streife: Wenn sie dich sehen, greifen sie an!</li>
         <li>Jede richtige Antwort ist ein Treffer. Fehler, Countdowns und Konter kosten Lebenspunkte.</li>
         <li>Bosse greifen von selbst an, während du überlegst, und haben Spezialattacken. Dein Grammon lädt mit richtigen Antworten eine eigene Spezialattacke auf.</li>
-        <li>4 Gebiete, 21 Trainer, 5 Bosse: Schulhof, Neubau & Sporthalle, Sunny Lake Festival und Backstage.</li><li>Neben dem Simple Present lernst du Wortschatz zu „special days and holidays“.</li><li>Sammle Grammotaler und hol dir im Grammon-Zentrum auf dem Schulhof bis zu 7 weitere Grammon, jedes mit eigenen Fähigkeiten und Skills.</li>
+        <li>6 Gebiete, 8 Bosse: Schulhof, Neubau & Sporthalle, Sunny Lake Festival, Backstage, Grammon-Stadion und Winterdorf. Danach wartet „Spiel+“ mit stärkeren Gegnern.</li><li>Unter „Erfolge“ schaltest du Fußspuren und Hüte für deine Spielfigur frei, z. B. flammende Fußspuren.</li><li>Neben dem Simple Present lernst du Wortschatz zu „special days and holidays“.</li><li>Sammle Grammotaler und hol dir im Grammon-Zentrum auf dem Schulhof bis zu 7 weitere Grammon, jedes mit eigenen Fähigkeiten und Skills.</li>
         <li>„Speichern“ gibt dir einen Code. Mit „Laden“ geht es später weiter, auch auf einem anderen Gerät.</li>
       </ul>
     </div>
@@ -238,6 +253,14 @@ textarea.codebox{min-height:96px;resize:none;color:#fff;-webkit-user-select:text
       <div class="coins" id="shopCoins"></div>
       <div class="shop" id="shopList"></div>
       <button class="go" id="shopClose" style="max-width:20em;margin:14px auto 0">Zurück</button>
+    </div>
+    <div class="ov" id="achOv" hidden>
+      <h1 style="font-size:30px">Erfolge & Style</h1>
+      <p id="achSum"></p>
+      <h2>Fußspuren</h2><div class="accs" id="trailList"></div>
+      <h2>Kopfbedeckung</h2><div class="accs" id="hatList"></div>
+      <h2>Erfolge</h2><div class="achlist" id="achList"></div>
+      <button class="go" id="achClose" style="max-width:20em;margin:14px auto 0">Zurück</button>
     </div>
     <div class="ov" id="saveOv" hidden>
       <h1 style="font-size:32px">Speichern</h1>
@@ -268,11 +291,13 @@ textarea.codebox{min-height:96px;resize:none;color:#fff;-webkit-user-select:text
         <div><b>Simple Present oder Progressive?</b> Gewohnheit (every day, usually) → Simple Present. Gerade jetzt (now, Look!, Listen!, at the moment) → <b>am/is/are + -ing</b>.</div>
         <div><b>Special days & holidays</b>: birthday = Geburtstag · anniversary = Jahrestag · Christmas Eve = Heiligabend · Christmas Day = 1. Weihnachtstag · Boxing Day = 2. Weihnachtstag (GB) · carol = Weihnachtslied · Easter = Ostern · Easter egg hunt = Ostereiersuche · New Year's Eve = Silvester · Halloween: trick or treat, pumpkin = Kürbis, costume = Kostüm · Thanksgiving (USA) · Bonfire Night (GB, 5. November) · Valentine's Day · St Patrick's Day · Independence Day (USA) · Diwali · Eid · public holiday / bank holiday = Feiertag · celebrate = feiern · decorate = schmücken · wrap = einpacken · present / gift = Geschenk · invite = einladen · invitation = Einladung · candle = Kerze · fireworks = Feuerwerk · parade = Umzug · fall on = auf einen Tag fallen · Happy birthday! · Merry Christmas! · Happy New Year!</div>
       </div>
+      <div class="rules" style="margin-top:8px"><div><b>Sport & Freizeit</b>: referee = Schiedsrichter · team = Mannschaft · match = Spiel · draw = Unentschieden · goalkeeper = Torwart · coach = Trainer/in · fan = Fan · score a goal = ein Tor schießen</div>
+      <div><b>Winter & Weihnachten</b>: sledge = Schlitten · snowflake = Schneeflocke · snowman = Schneemann · gloves = Handschuhe · scarf = Schal · fireplace = Kamin · carol = Weihnachtslied · black ice = Glatteis · Christmas market = Weihnachtsmarkt · reindeer = Rentier</div></div>
       <button class="go" id="rulesClose" style="max-width:20em;margin:14px auto 0">Zurück</button>
     </div>
     <div class="ov" id="end" hidden>
       <h1>Geschafft!</h1>
-      <p>Du hast Mister G. und Grammatikon auf der Hauptbühne besiegt und bist der <b style="color:#fff">wahre Simple-Present-Champion</b>!</p>
+      <p id="endTxt">Du hast Professor Polaris und den Polar-Grammatikon im Eispalast besiegt und bist der <b style="color:#fff">wahre Simple-Present-Champion</b>!</p>
       <div class="stats">
         <div><strong id="eScore">0</strong>Punkte</div>
         <div><strong id="eAcc">0 %</strong>richtig</div>
@@ -280,6 +305,8 @@ textarea.codebox{min-height:96px;resize:none;color:#fff;-webkit-user-select:text
         <div><strong id="eLv">1</strong>Level</div>
       </div>
       <p>Rekord auf diesem Gerät: <b id="eBest" style="color:#fff">0</b> Punkte</p>
+      <button class="go" id="ngBtn" style="max-width:20em;margin:10px auto 0">Spiel+ starten</button>
+      <p style="font-size:13px">Spiel+: Alle Trainer und Bosse kommen zurück, stärker und an dein Level angepasst. Dein Team, deine Taler, Erfolge und Accessoires behältst du. Dafür gibt es mehr Punkte, Erfahrung und Taler.</p>
       <button class="go alt" id="keep" style="max-width:20em;margin:10px auto 0">Weiter erkunden und trainieren</button>
       <button class="go" id="again" style="max-width:20em;margin:10px auto 0">Neues Spiel</button>
     </div>
@@ -294,6 +321,7 @@ textarea.codebox{min-height:96px;resize:none;color:#fff;-webkit-user-select:text
     </div>
     <div class="mid">
       <button id="skillBtn">Team<span class="dot" id="spDot" hidden>0</span></button>
+      <button id="achBtn">Erfolge</button>
       <button id="rulesBtn">Regeln</button>
       <button id="saveBtn">Speichern</button>
       <button id="loadBtnPad">Laden</button>
@@ -475,8 +503,44 @@ const Q={
 ["On Mother's Day, my sister often ___ breakfast for our mum.",["makes","make","making","is make"],0,"my sister = she → makes."],
 ["Which question is correct?",["When do you celebrate your birthday?","When you celebrate your birthday?","When does you celebrate your birthday?","When do you celebrates your birthday?"],0,"Fragewort + do + you + Grundform."],
 ["Everybody ___ „Happy New Year!“ at midnight.",["shouts","shout","shouting","are shout"],0,"everybody → wie he/she/it → shouts."]
+],
+9:[
+["My best friend ___ tennis every Tuesday.",["plays","play","playing","is play"],0,"my best friend = he/she → plays."],
+["We ___ to the swimming pool on Saturdays.",["go","goes","going","are go"],0,"we → Grundform: go."],
+["The goalkeeper ___ the ball with both hands.",["catches","catchs","catch","catchies"],0,"catch endet auf -ch → catches."],
+["___ your team train on Mondays?",["Does","Do","Is","Are"],0,"your team = it → Does … train?"],
+["Our coach ___ shout at us. He is very calm.",["doesn't","don't","isn't","not"],0,"our coach = he → doesn't + Grundform."],
+["Which sentence is correct?",["She usually rides her bike to training.","She rides usually her bike to training.","Usually she ride her bike to training.","She usually ride her bike to training."],0,"Signalwort vor dem Vollverb, she → rides."],
+["Look! The striker ___ the ball into the goal right now!",["is kicking","kicks","kick","does kick"],0,"Look! + right now → Present Progressive."],
+["The fans ___ the national anthem before every match.",["sing","sings","singing","is sing"],0,"the fans = they → sing."],
+["Jonas ___ karate twice a week.",["does","do","dos","doing"],0,"do → does bei he/she/it."],
+["Wie heißt „Schiedsrichter“ auf Englisch?",["referee","judge","coach","keeper"],0,"referee = Schiedsrichter/in."],
+["Wie heißt „Mannschaft“ auf Englisch?",["team","crew","club","group"],0,"team = Mannschaft. club = Verein."],
+["„Unentschieden“ heißt auf Englisch …",["a draw","a tie-break","a match","a goal"],0,"It's a draw = Es steht unentschieden."],
+["My sister ___ her horse every afternoon.",["rides","ride","rids","riding"],0,"my sister = she → rides."],
+["How often ___ you practise the piano?",["do","does","are","is"],0,"you → do + Grundform."],
+["Which question is correct?",["Who wins the match?","Who does win the match?","Who do wins the match?","Who winning the match?"],0,"Frage nach dem Subjekt (Who?) → ohne do/does, Verb + s."],
+["The match ___ at 3 o'clock. Don't be late!",["starts","start","is start","starting"],0,"Fahrplan/Zeitplan → Simple Present: the match = it → starts."]
+],
+10:[
+["In winter, the children ___ snowmen in the garden.",["build","builds","building","is build"],0,"the children = they → build."],
+["My grandma ___ biscuits every December.",["bakes","bake","bakeing","is bake"],0,"my grandma = she → bakes."],
+["It ___ snow much in Kiel.",["doesn't","don't","isn't","not"],0,"it → doesn't + Grundform."],
+["Wie heißt „Schlitten“ auf Englisch?",["sledge","skate","slope","sleeve"],0,"sledge (BE) / sled (AE) = Schlitten."],
+["Wie heißt „Schneeflocke“ auf Englisch?",["snowflake","snowball","snowman","snowfall"],0,"snowflake = Schneeflocke."],
+["„Glatteis“ heißt auf Englisch …",["black ice","ice cream","iceberg","cold ice"],0,"black ice = Glatteis."],
+["___ your family decorate the tree on Christmas Eve?",["Does","Do","Is","Are"],0,"your family = it → Does … decorate?"],
+["Listen! The choir ___ a carol at the moment.",["is singing","sings","sing","does sing"],0,"Listen! + at the moment → Present Progressive."],
+["Tom often ___ ice skating with his friends.",["goes","go","gos","going"],0,"go → goes (-es nach o)."],
+["Which sentence is correct?",["We never forget our gloves in winter.","We forget never our gloves in winter.","We never forgets our gloves in winter.","Never we forget our gloves in winter."],0,"Signalwort vor dem Vollverb; we → Grundform."],
+["The Christmas market ___ at 11 a.m. every day.",["opens","open","is open","opening"],0,"the Christmas market = it → opens."],
+["Wie heißt „Handschuhe“ auf Englisch?",["gloves","scarves","boots","mittens"],0,"gloves = Handschuhe (mittens = Fäustlinge)."],
+["My little brother ___ his presents very carefully.",["unwraps","unwrap","unwrapes","unwrapping"],0,"he → unwraps."],
+["What ___ people in Germany eat on Christmas Eve?",["do","does","are","is"],0,"people = they → do."],
+["„Kamin“ heißt auf Englisch …",["fireplace","chimney","firework","fire station"],0,"fireplace = Kamin (chimney = Schornstein)."],
+["The reindeer ___ Santa's sleigh through the sky.",["pull","pulls","pulling","is pull"],0,"reindeer ist hier Plural (they) → pull."]
 ]};
-const TOPIC={1:"Verbform einsetzen",2:"Rechtschreibung: -s, -es, -ies",3:"Verneinung & Fragen",4:"Signalwörter & ganze Sätze",5:"Simple Present oder Progressive?",6:"Satzbau, Fragewörter, Fehler finden",7:"Special days & holidays",8:"Special days & Simple Present"};
+const TOPIC={1:"Verbform einsetzen",2:"Rechtschreibung: -s, -es, -ies",3:"Verneinung & Fragen",4:"Signalwörter & ganze Sätze",5:"Simple Present oder Progressive?",6:"Satzbau, Fragewörter, Fehler finden",7:"Special days & holidays",8:"Special days & Simple Present",9:"Sport & Freizeit",10:"Winter & Weihnachten"};
 const HINTS={1:"I, you, we, they → Grundform. he, she, it → Verb + s. be: I am, he/she/it is, we/you/they are.",
 2:"-es nach s, sh, ch, x, o · Konsonant + y → -ies · Vokal + y → -s · have → has.",
 3:"do / don't bei I, you, we, they · does / doesn't bei he, she, it. Danach immer die Grundform!",
@@ -484,7 +548,9 @@ const HINTS={1:"I, you, we, they → Grundform. he, she, it → Verb + s. be: I 
 5:"Gewohnheit (every day, usually) → Simple Present. Gerade jetzt (now, Look!, Listen!, at the moment) → am/is/are + -ing.",
 6:"Fragewort + do/does + Subjekt + Grundform. Fragt man nach dem Subjekt (Who …?), fällt do/does weg.",
 7:"birthday = Geburtstag · Christmas Eve = Heiligabend · Easter = Ostern · New Year's Eve = Silvester · public/bank holiday = Feiertag · celebrate = feiern · decorate = schmücken · wrap = einpacken · present = Geschenk · invitation = Einladung.",
-8:"Vokabel UND Verbform: he/she/it (auch family, everybody) → -s · do/does in Fragen · Look!/Listen!/now → -ing · fall on = auf einen Tag fallen."};
+8:"Vokabel UND Verbform: he/she/it (auch family, everybody) → -s · do/does in Fragen · Look!/Listen!/now → -ing · fall on = auf einen Tag fallen.",
+9:"referee = Schiedsrichter · team = Mannschaft · match = Spiel · draw = Unentschieden · goalkeeper = Torwart · coach = Trainer · he/she/it → -s, do → does, go → goes, catch → catches.",
+10:"sledge = Schlitten · snowflake = Schneeflocke · gloves = Handschuhe · fireplace = Kamin · carol = Weihnachtslied · black ice = Glatteis · Listen!/at the moment → -ing."};
 const decks={};
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 function pickQ(lv){const l=lv[Math.random()*lv.length|0];if(!decks[l]||!decks[l].length)decks[l]=shuffle(Q[l].slice());return {lv:l,q:decks[l].pop()}}
@@ -512,6 +578,10 @@ stein0:["...oooooo...","..oaabaaao..",".oaacaaabao.",".oaaaaaaaao.",".oawkaawkao
 schattix0:["...oooooo...","..oaaaaaao..",".oaaaaaaaao.",".oawwaawwao.",".oawkaawkao.",".oaaaaaaaao.",".oaakkkkaao.",".oaaaaaaaao.",".oaaaaaaaao.",".oaoaaoaaoa.",".o.oo.oo.o..","............"],
 melodino0:[".......zz...",".......z.z..","..ooooozo...",".obbbbbbo...","obbwkbbbbo..","obbkkbbbbo..","oyyabbbbbbo.",".oaaaaaaaao.",".oaaaaaaaco.","..occccccoo.","...oo..oo...","...oo..oo..."],
 glitzer0:[".....yy.....","....yzzy....","..oooooooo..",".obbbbbbbbo.","zobwkbbwkboz","zobkkbbkkboz",".obbbaabbbo.",".oaaaaaaaao.","..oaaaaaao..","...oaaaao...","...yo..oy...","............"],
+pferd0:["..oo....oo..","..oaozzoao..","..oaazzaao..","..oaaaaaao..","..owkaawko..","..okkaakko..","..oaaaaaao..","...obbbbo...","...obkkbo...","...obbbbo...","....oooo....","............"],
+kicker0:["....oooo....","..ooaaaaoo..",".oaazzzaaao.",".oazzzzzaao.","oaabkaabkaao","oaakkaakkaao","ozaaaaaaaazo","ozzaarraazzo",".oaaaaaaaao.","..ooaaaaoo..","..ooo..ooo..","..zzz..zzz.."],
+schnee0:["....zzzz....","....zzzz....","...zzzzzz...","...oaaaao...","...awkawka..","...aaarraa..","..oyyyyyyo..",".oaaakaaaao.",".oaaaaaaaao.",".oaaakaaaao.",".oaaaaaaaao.","..oooooooo.."],
+rentier0:["z.z......z.z",".zz......zz.","..zz.oo.zz..","...oaaaao...","..oaaaaaao..","..owkaawko..","..okkaakko..","..oabbbbao..","...obrrbo...","...oybbyo...","..oao..oao..","..ooo..ooo.."],
 pixel0:["............","....oooo....","....obbo....","..oooooooo..",".obbbbbbbbo.",".obwkbbwkbo.",".obkkbbkkbo.",".oaaaaaaaao.","oaaczaazcaao","occcccccccco",".ozozozozoz.","..oooooooo.."]
 });
 const W0={w:'#ffffff',k:'#1b1b22'};
@@ -544,34 +614,56 @@ zeitwaechter:{...W0,o:'#062226',a:'#1f8f9a',b:'#7fdbe0',c:'#0f5a62'},
 rex:{...W0,o:'#2a0a12',a:'#b3243f',b:'#ffcf4d',c:'#6e1426'},
 festivora:{...W0,o:'#2e1a00',a:'#e8b21f',b:'#fff0a0',c:'#a0700a'},
 beatbass:{...W0,o:'#061a06',a:'#39d353',b:'#b6ff9a',c:'#147a24'},
-grammatikon:{...W0,o:'#14062a',a:'#6a2fd0',b:'#c49aff',c:'#3a1480',y:'#ffd23f'}
+grammatikon:{...W0,o:'#14062a',a:'#6a2fd0',b:'#c49aff',c:'#3a1480',y:'#ffd23f'},
+kickslime:{...W0,o:'#0f3a1a',a:'#2e9e4f',b:'#8ee0a0',c:'#1e6a34'},pfiffix:{...W0,o:'#1d1d24',a:'#3a3a46',b:'#f4f4f4',c:'#1d1d24'},tribuenix:{...W0,o:'#1e2633',a:'#2f80ed',b:'#9fd0ff',c:'#1a4f99'},
+pokalix:{...W0,o:'#4a3500',a:'#e0b000',b:'#fff17a',c:'#a88a00'},tortitan:{...W0,o:'#141414',a:'#e8e8e8',b:'#ffffff',c:'#9a9a9a'},
+schneeballi:{...W0,o:'#6f86a0',a:'#e8f0fa',b:'#ffffff',c:'#b8cce0'},eiszapfi:{...W0,o:'#0b3a52',a:'#7fd3f0',b:'#e0f8ff',c:'#3a9cc0'},lebkuchler:{...W0,o:'#3a1e0a',a:'#b0702a',b:'#f2e6d0',c:'#7a4818'},
+glockix:{...W0,o:'#4a3500',a:'#f2c500',b:'#fff6b0',c:'#c0392b'},eisdrache:{...W0,o:'#0a2440',a:'#4fb3ff',b:'#d6f4ff',c:'#1a5fa0'},polargrammatikon:{...W0,o:'#0a1a33',a:'#7fd3f0',b:'#ffffff',c:'#2a6aa0',y:'#ffd23f'}
 };
 {const base={blitz:{o:'#2a2200',a:'#f2c500',b:'#fff17a',c:'#a88a00',y:'#ffffff',z:'#4fb3ff'},frost:{o:'#0b2a3a',a:'#7fd3f0',b:'#d6f4ff',c:'#3a9cc0',z:'#ffffff',y:'#ffd23f'},
  stein:{o:'#1e1a14',a:'#8a7a66',b:'#bfb29e',c:'#5c5040',z:'#e8662a',y:'#ffd23f'},schattix:{o:'#120a1e',a:'#4a3a6a',b:'#7a6aa0',c:'#2a1f40',z:'#b46aff',y:'#ffd23f'},
  melodino:{o:'#2a0a1e',a:'#e05a9a',b:'#ffb0d0',c:'#9a2a62',y:'#ffd23f',z:'#1d1d24'},glitzer:{o:'#2a1a3a',a:'#c49aff',b:'#f0e4ff',c:'#8a5ad0',y:'#ffd23f',z:'#ff8ad0'},
- pixel:{o:'#14161c',a:'#7a8496',b:'#c3cad8',c:'#4a5260',z:'#ff4a3a',y:'#ffd23f'}};
+ pixel:{o:'#14161c',a:'#7a8496',b:'#c3cad8',c:'#4a5260',z:'#ff4a3a',y:'#ffd23f'},
+ pferd:{o:'#3a2210',a:'#a86a3a',b:'#e3c49a',c:'#7a4a22',z:'#2b1d12',y:'#ffd23f',w:'#ffffff'},kicker:{o:'#1d1d24',a:'#f4f4f4',b:'#9fd0ff',c:'#c9c9d6',z:'#1d1d24',r:'#e53935',y:'#ffd23f'},
+ schnee:{o:'#7f97b2',a:'#f2f7ff',b:'#ffffff',c:'#c9d8ea',z:'#1d1d24',r:'#f08a24',y:'#e53935'},rentier:{o:'#3a2210',a:'#a86a3a',b:'#e3c49a',c:'#7a4a22',z:'#6b4423',r:'#ff2a2a',y:'#ffd23f'}};
  const shade=(h,f)=>'#'+[1,3,5].map(i=>Math.max(0,Math.min(255,Math.round(parseInt(h.substr(i,2),16)*f))).toString(16).padStart(2,'0')).join('');
  const over=(row,ov)=>row.split('').map((c,i)=>c==='.'&&ov[i]!=='.'?ov[i]:c).join('');
  for(const id in base){const b0=ART[id+'0'];
   ART[id+'1']=[over(b0[0],'.z........z.')].concat(b0.slice(1));
   ART[id+'2']=[over(b0[0],'zy.y.yy.y.yz'),over(b0[1],'z..........z')].concat(b0.slice(2,11),[over(b0[11],'y..........y')]);
-  [1,.88,.76].forEach((f,s)=>{const p={...W0,...base[id]};p.a=shade(p.a,f);p.c=shade(p.c,f);if(s)p.o=shade(p.o,.8);PAL[id+s]=p})}}
+  [1,.88,.76].forEach((f,s)=>{const p={...W0,...base[id]};p.a=shade(p.a,f);p.c=shade(p.c,f);if(s)p.o=shade(p.o,.8);PAL[id+s]=p})}
+ const zdef={fire:'#ffd23f',water:'#7ff0d8',grass:'#ff7eb6'};
+ for(const id of ['fire','water','grass','blitz','frost','stein','schattix','melodino','glitzer','pixel','pferd','kicker','schnee','rentier']){
+  const a2=ART[id+'2'];const a3=a2.map((r,j)=>j>=3&&j<=8?over(r,'z..........z'):r);a3[11]=over(a3[11],'z..........z');ART[id+'3']=a3;
+  const a4=a3.map((r,j)=>j===0?over(r,'yzy.y..y.yzy'):j===1?over(r,'y..........y'):j>=4&&j<=7?over(r,'yz........zy'):r);ART[id+'4']=a4;
+  const p2=PAL[id+'2'];const z=p2.z||zdef[id]||'#ffd23f';
+  PAL[id+'3']={...p2,z,y:p2.y||'#ffd23f',a:shade(p2.a,.92),c:shade(p2.c||p2.a,.9)};
+  PAL[id+'4']={...PAL[id+'3'],o:'#b8860b',z:'#ffd23f',y:'#fff3a0'}}
+ ['kicker','schnee'].forEach(id=>{for(let k=1;k<5;k++)PAL[id+k].a=base[id].a})}
 const MONS={
-fire:{id:'fire',names:['Flammquad','Glutblock','Infernoquad'],atks:['Glutwürfel','Feuerkante','Lavawalze'],sps:['Flammenwirbel','Glutsturm','Inferno-Quader'],type:'Feuer',col:'#e8662a',perk:'+5 Bonuspunkte für jede richtige Antwort',spDesc:'3-facher Schaden',skills:['joker','crit','hunter','pierce','retry','vital']},
-water:{id:'water',names:['Blubblock','Blubturm','Tsunablock'],atks:['Blockblase','Wasserquader','Flutwelle'],sps:['Blubberflut','Tidenhub','Tsunami-Block'],type:'Wasser',col:'#2f86d1',perk:'Robuster Panzer: weniger Schaden bei Fehlern',spDesc:'doppelter Schaden und 25 % Heilung',skills:['hint','armor','regen','retry','vital','focus']},
-grass:{id:'grass',names:['Moosmo','Moosgolem','Waldmonolith'],atks:['Rankenhieb','Wurzelblock','Urwaldsturm'],sps:['Rankenfalle','Wurzelgriff','Urwald-Zorn'],type:'Pflanze',col:'#3f9a2c',perk:'Heilt sich nach jedem Sieg um 20 LP',spDesc:'doppelter Schaden, stoppt Boss-Effekte',skills:['regen','vital','joker','hint','thorns','xpboost']},
-blitz:{id:'blitz',names:['Blitzbit','Voltblock','Gigawatt'],atks:['Funkenwürfel','Stromstoß','Donnerquader'],sps:['Kurzschluss','Hochspannung','Megablitz'],type:'Elektro',col:'#d9a800',perk:'Blitzschnell: 20 % mehr Zeit bei Countdowns',spDesc:'doppelter Schaden, setzt Boss-Angriff zurück, lädt 1 Punkt zurück',skills:['focus','charge','crit','joker','hunter','hint'],price:150},
-frost:{id:'frost',names:['Frostquader','Eisblock','Gletscherkönig'],atks:['Eiswürfel','Frostkante','Gletscherwalze'],sps:['Eishauch','Schockfrost','Ewiges Eis'],type:'Eis',col:'#3a9cc0',perk:'Kühler Kopf: Boss-Angriffe laden 25 % langsamer',spDesc:'doppelter Schaden, friert Countdown und Boss-Angriff eine Frage lang ein',skills:['freeze','armor','focus','retry','hint','vital'],price:200},
-stein:{id:'stein',names:['Steinbert','Felsbert','Bergbert'],atks:['Kieselwurf','Felsbrocken','Bergsturz'],sps:['Steinwall','Felsrutsch','Gebirgsfaust'],type:'Gestein',col:'#8a7a66',perk:'Steinhart: +30 max. LP',spDesc:'doppelter Schaden und eine Steinmauer, die den nächsten Schaden blockt',skills:['vital','armor','thorns','regen','retry','joker'],price:250},
-schattix:{id:'schattix',names:['Schattix','Nachtix','Finsterix'],atks:['Schattenpfote','Nachtstoß','Finsterwelle'],sps:['Schattenstoß','Albtraum','Schwarzes Loch'],type:'Geist',col:'#6a4aa0',perk:'Flüchtig: 15 % Chance, Schaden auszuweichen',spDesc:'doppelter Schaden, dreifach wenn der Gegner einen Effekt aktiv hat',skills:['dodge','pierce','crit','retry','charge','hint'],price:300},
-melodino:{id:'melodino',names:['Melodino','Rhythmino','Symphonix'],atks:['Pfeifton','Trommelschlag','Fortissimo'],sps:['Ohrwurm','Power-Chorus','Große Sinfonie'],type:'Klang',col:'#e05a9a',perk:'Musikalisch: +10 % Erfahrung',spDesc:'doppelter Schaden, 15 % Heilung und doppelte Erfahrung',skills:['xpboost','regen','hint','joker','focus','greed'],price:350},
-glitzer:{id:'glitzer',names:['Glitzerfee','Sternfee','Galaxiafee'],atks:['Glitzerstaub','Sternschnuppe','Galaxiestrahl'],sps:['Sternenregen','Kometenschauer','Supernova'],type:'Stern',col:'#a070e0',perk:'Glücksbringer: +1 Taler pro richtiger Antwort',spDesc:'doppelter Schaden, 10 Taler und ein 50:50 bei der nächsten Frage',skills:['greed','joker','hunter','hint','charge','dodge'],price:400},
-pixel:{id:'pixel',names:['Pixelpanzer','Bitbrecher','Megabyte'],atks:['Pixelschuss','Bitlaser','Datenkanone'],sps:['Pixelkanone','Overclock','System-Crash'],type:'Metall',col:'#5a6478',perk:'Metallhülle: −5 Schaden bei jedem Treffer gegen dich',spDesc:'3-facher Schaden (braucht 4 Ladepunkte)',skills:['armor','pierce','crit','charge','vital','focus'],price:500}
+fire:{id:'fire',names:['Flammquad','Glutblock','Infernoquad','Phönixquad','Solarflammus'],atks:['Glutwürfel','Feuerkante','Lavawalze','Phönixflügel','Sonnenwalze'],sps:['Flammenwirbel','Glutsturm','Inferno-Quader','Phönixsturm','Sonnen-Quader'],type:'Feuer',col:'#e8662a',perk:'+5 Bonuspunkte für jede richtige Antwort',spDesc:'3-facher Schaden',skills:['joker','crit','hunter','pierce','retry','vital','combo','doublehit']},
+water:{id:'water',names:['Blubblock','Blubturm','Tsunablock','Ozeanbastion','Leviablock'],atks:['Blockblase','Wasserquader','Flutwelle','Tiefseeschlag','Mahlstrom'],sps:['Blubberflut','Tidenhub','Tsunami-Block','Tiefenrausch','Leviathan-Welle'],type:'Wasser',col:'#2f86d1',perk:'Robuster Panzer: weniger Schaden bei Fehlern',spDesc:'doppelter Schaden und 25 % Heilung',skills:['hint','armor','regen','retry','vital','focus','frostshield','secondwind']},
+grass:{id:'grass',names:['Moosmo','Moosgolem','Waldmonolith','Weltenbaum','Gaiamonolith'],atks:['Rankenhieb','Wurzelblock','Urwaldsturm','Dornenwald','Erdbeben'],sps:['Rankenfalle','Wurzelgriff','Urwald-Zorn','Blütensturm','Gaias Zorn'],type:'Pflanze',col:'#3f9a2c',perk:'Heilt sich nach jedem Sieg um 20 LP',spDesc:'doppelter Schaden, stoppt Boss-Effekte',skills:['regen','vital','joker','hint','thorns','xpboost','secondwind','mentor']},
+blitz:{id:'blitz',names:['Blitzbit','Voltblock','Gigawatt','Teslatron','Donnergott'],atks:['Funkenwürfel','Stromstoß','Donnerquader','Kettenblitz','Gewitterhammer'],sps:['Kurzschluss','Hochspannung','Megablitz','Tesla-Spule','Weltgewitter'],type:'Elektro',col:'#d9a800',perk:'Blitzschnell: 20 % mehr Zeit bei Countdowns',spDesc:'doppelter Schaden, setzt Boss-Angriff zurück, lädt 1 Punkt zurück',skills:['focus','charge','crit','joker','hunter','hint','doublehit','combo'],price:150},
+frost:{id:'frost',names:['Frostquader','Eisblock','Gletscherkönig','Polarfürst','Eiszeitkaiser'],atks:['Eiswürfel','Frostkante','Gletscherwalze','Polarlanze','Eiszeit'],sps:['Eishauch','Schockfrost','Ewiges Eis','Blizzard','Absoluter Nullpunkt'],type:'Eis',col:'#3a9cc0',perk:'Kühler Kopf: Boss-Angriffe laden 25 % langsamer',spDesc:'doppelter Schaden, friert Countdown und Boss-Angriff eine Frage lang ein',skills:['freeze','armor','focus','retry','hint','vital','frostshield','secondwind'],price:200},
+stein:{id:'stein',names:['Steinbert','Felsbert','Bergbert','Titanbert','Kolossbert'],atks:['Kieselwurf','Felsbrocken','Bergsturz','Titanfaust','Kontinentalbeben'],sps:['Steinwall','Felsrutsch','Gebirgsfaust','Titanwall','Meteorschlag'],type:'Gestein',col:'#8a7a66',perk:'Steinhart: +30 max. LP',spDesc:'doppelter Schaden und eine Steinmauer, die den nächsten Schaden blockt',skills:['vital','armor','thorns','regen','retry','joker','secondwind','frostshield'],price:250},
+schattix:{id:'schattix',names:['Schattix','Nachtix','Finsterix','Nachtmahr','Schattenkaiser'],atks:['Schattenpfote','Nachtstoß','Finsterwelle','Mondfinsternis','Leere'],sps:['Schattenstoß','Albtraum','Schwarzes Loch','Albtraumklinge','Ewige Nacht'],type:'Geist',col:'#6a4aa0',perk:'Flüchtig: 15 % Chance, Schaden auszuweichen',spDesc:'doppelter Schaden, dreifach wenn der Gegner einen Effekt aktiv hat',skills:['dodge','pierce','crit','retry','charge','hint','doublehit','gift'],price:300},
+melodino:{id:'melodino',names:['Melodino','Rhythmino','Symphonix','Orchestrix','Maestrissimo'],atks:['Pfeifton','Trommelschlag','Fortissimo','Paukenschlag','Grande Finale'],sps:['Ohrwurm','Power-Chorus','Große Sinfonie','Rock-Hymne','Ode an die Freude'],type:'Klang',col:'#e05a9a',perk:'Musikalisch: +10 % Erfahrung',spDesc:'doppelter Schaden, 15 % Heilung und doppelte Erfahrung',skills:['xpboost','regen','hint','joker','focus','greed','mentor','combo'],price:350},
+glitzer:{id:'glitzer',names:['Glitzerfee','Sternfee','Galaxiafee','Nebulafee','Kosmosfee'],atks:['Glitzerstaub','Sternschnuppe','Galaxiestrahl','Nebelstrahl','Urknall'],sps:['Sternenregen','Kometenschauer','Supernova','Sternennebel','Kosmischer Tanz'],type:'Stern',col:'#a070e0',perk:'Glücksbringer: +1 Taler pro richtiger Antwort',spDesc:'doppelter Schaden, 10 Taler und ein 50:50 bei der nächsten Frage',skills:['greed','joker','hunter','hint','charge','dodge','gift','mentor'],price:400},
+pixel:{id:'pixel',names:['Pixelpanzer','Bitbrecher','Megabyte','Gigabyte','Terabyte'],atks:['Pixelschuss','Bitlaser','Datenkanone','Quantenlaser','Matrix-Strahl'],sps:['Pixelkanone','Overclock','System-Crash','Firewall-Breaker','Blue Screen'],type:'Metall',col:'#5a6478',perk:'Metallhülle: −5 Schaden bei jedem Treffer gegen dich',spDesc:'3-facher Schaden (braucht 4 Ladepunkte)',skills:['armor','pierce','crit','charge','vital','focus','doublehit','secondwind'],price:500}
 };
-const MONIDS=['fire','water','grass','blitz','frost','stein','schattix','melodino','glitzer','pixel'];
+Object.assign(MONS,{
+kicker:{id:'kicker',names:['Kickix','Dribblo','Torjäger','Elfmetrix','Weltmeistix'],atks:['Pass','Dribbling','Torschuss','Elfmeter','Fallrückzieher'],sps:['Volleyschuss','Bananenflanke','Hattrick','Fallrückzieher-Finale','WM-Tor'],type:'Sport',col:'#2e9e4f',perk:'Teamgeist: Ab einer Serie von 3 richtigen Antworten 30 % Chance auf Doppeltreffer',spDesc:'doppelter Schaden, ab einer Serie von 3 dreifach (Hattrick!)',skills:['combo','crit','hunter','doublehit','joker','charge','retry','mentor'],price:350},
+pferd:{id:'pferd',names:['Hufi','Galoppo','Sturmross','Pegasturm','Himmelshengst'],atks:['Huftritt','Galopp','Sturmritt','Flügelschlag','Himmelsritt'],sps:['Doppeltritt','Galoppade','Sturmgalopp','Pegasus-Sprint','Sternenritt'],type:'Huf',col:'#a86a3a',perk:'Galopp: Du läufst auf der Karte doppelt so schnell',spDesc:'doppelter Schaden und 1 Ladepunkt sofort zurück',skills:['doublehit','dodge','focus','combo','charge','vital','secondwind','hunter'],price:450},
+schnee:{id:'schnee',names:['Flöckchen','Schneebert','Frostmann','Eisriese','Winterkönig'],atks:['Schneeball','Schneelawine','Frostatem','Eissturm','Ewiger Winter'],sps:['Schneesturm','Lawine','Blizzard-Wall','Eisgigant','Polarnacht'],type:'Schnee',col:'#7f97b2',perk:'Kalte Ruhe: Boss-Angriffe 20 % langsamer, Countdown 10 % länger',spDesc:'doppelter Schaden, ein Frostschild gegen den nächsten Schaden und eine eingefrorene nächste Frage',skills:['frostshield','freeze','armor','vital','regen','focus','secondwind','hint'],price:550},
+rentier:{id:'rentier',names:['Rudi','Rentiero','Polarstern','Nordlicht','Weihnachtswächter'],atks:['Geweihstoß','Schlittenfahrt','Sternenlicht','Polarlicht','Weihnachtswunder'],sps:['Geschenkeregen','Glockenklang','Nordlicht-Zauber','Rentier-Express','Weihnachtsmagie'],type:'Weihnacht',col:'#c0392b',perk:'Bescherung: +2 Taler pro richtiger Antwort und +5 % Erfahrung',spDesc:'doppelter Schaden und ein Geschenk: Heilung, 25 Taler oder volle Spezialladung',skills:['gift','greed','xpboost','joker','regen','mentor','charge','hint'],price:650}});
+const MONIDS=['fire','water','grass','blitz','frost','stein','schattix','melodino','glitzer','pixel','kicker','pferd','schnee','rentier'];
+const EVO=[0,5,10,18,28];
 const FOES={};
 [['verbix','Verbix','slime'],['endungo','Endungo','slime'],['fragolem','Fragolem','golem'],['signalo','Signalo','golem'],['kraftklotz','Kraftklotz','golem'],['progresso','Progresso','bat'],['wortwirbel','Wortwirbel','bat'],['busbert','Busbert','slime'],
  ['zeltzack','Zeltzack','slime'],['snackslime','Snackschleim','slime'],['bassbaer','Bassbär','golem'],['glitzerling','Glitzerling','bat'],['lampion','Lampion','bat'],['kabelsalat','Kabelsalat','slime'],['echo','Echo','bat'],
+ ['kickslime','Kickschleim','slime'],['pfiffix','Pfiffix','bat'],['tribuenix','Tribünix','golem'],['pokalix','Pokalix','bat'],['tortitan','Tor-Titan','golem'],
+ ['schneeballi','Schneeballi','slime'],['eiszapfi','Eiszapfi','bat'],['lebkuchler','Lebkuchler','golem'],['glockix','Glockix','bat'],['eisdrache','Eisdrachus','bat'],['polargrammatikon','Polar-Grammatikon','king'],
  ['zeitwaechter','Zeitwächter','golem'],['rex','Präsentus Rex','golem'],['festivora','Festivora','bat'],['beatbass','Beatbass','golem'],['grammatikon','Grammatikon','king']].forEach(([id,name,art])=>FOES[id]={name,art,pal:id});
 const SKP={
 joker:{name:'50:50-Joker',desc:r=>'Streicht zwei falsche Antworten weg. '+(r?r+'× pro Kampf.':'Bis zu 3× pro Kampf.')},
@@ -589,7 +681,13 @@ greed:{name:'Talerjäger',desc:r=>'Mehr Grammotaler pro richtiger Antwort: '+(r?
 charge:{name:'Schnellladung',desc:r=>'Startet jeden Kampf mit aufgeladener Spezialattacke: '+(r?r+' Ladepunkt'+(r>1?'e':'')+'.':'1 Punkt pro Stufe.')},
 dodge:{name:'Ausweichen',desc:r=>'Chance, Schaden komplett auszuweichen: '+(r?8*r+' %.':'8 % pro Stufe.')},
 pierce:{name:'Durchschlag',desc:r=>'Chance, einen Schutzschild zu durchbrechen: '+(r?25*r+' %.':'25 % pro Stufe.')},
-freeze:{name:'Kältehauch',desc:r=>'Boss-Angriffe laden langsamer: '+(r?'+'+12*r+' %.':'+12 % pro Stufe.')}
+freeze:{name:'Kältehauch',desc:r=>'Boss-Angriffe laden langsamer: '+(r?'+'+12*r+' %.':'+12 % pro Stufe.')},
+doublehit:{name:'Doppelschlag',desc:r=>'Chance, bei einer richtigen Antwort zweimal zu treffen: '+(r?10*r+' %.':'10 % pro Stufe.')},
+combo:{name:'Kombo',desc:r=>'Ab einer Serie von 3: Chance auf einen Extra-Treffer: '+(r?15*r+' %.':'15 % pro Stufe.')},
+frostshield:{name:'Frostschild',desc:r=>'Jeder Kampf startet mit Schilden, die Schaden blocken: '+(r?r+' Schild'+(r>1?'e':'')+'.':'1 Schild pro Stufe.')},
+secondwind:{name:'Zähigkeit',desc:r=>'Einmal pro Kampf überlebst du mit 1 LP und heilst dich: '+(r?10*r+' %.':'10 % pro Stufe.')},
+gift:{name:'Bescherung',desc:r=>'Chance auf ein Geschenk nach jedem Sieg (Taler oder Heilung): '+(r?20*r+' %.':'20 % pro Stufe.')},
+mentor:{name:'Mentor',desc:r=>'Die anderen Grammon im Team bekommen Erfahrung mit: '+(r?10*r+' %.':'10 % pro Stufe.')}
 };
 const K=id=>(mon&&mon.skills.includes(id))?(sk[id]||0):0;
 const SPECIALS={konter:{name:'Konterhaltung',tag:'Konter',msg:'Ein Fehler verursacht jetzt doppelten Schaden!'},shield:{name:'Schutzschild',tag:'Schild',msg:'Der nächste normale Treffer wird geblockt. Spezialattacken durchbrechen den Schild.'},
@@ -606,13 +704,19 @@ boss:PP('#c9c9c9','#e9bd98','#7b1f3a','#22223b','#111'),kloppe:PP('#5b3a1e','#e2
 jana:PP('#c9302c','#f0c49c','#f2c500','#2b2b44','#222'),kai:PP('#1f1f1f','#c48a62','#111111','#3a3a46','#e53935'),ali:PP('#2b1d12','#b67b55','#ffffff','#c0392b','#222'),lotte:PP('#e6b85c','#f2cdb0','#5fb432','#6b4a2b','#5a3b1a'),gina:PP('#ff6fd0','#f0c49c','#7f3fd0','#2b2b44','#fff'),
 sven:PP('#2b2b2b','#e2a77f','#1d1d24','#1d1d24','#000'),sandra:PP('#7a4a1a','#9a6644','#1d1d24','#1d1d24','#000'),marla:PP('#d43f7a','#f0c49c','#ffd23f','#3a1a4f','#ffd23f'),felix:PP('#a86a3a','#f0c49c','#e53935','#ffffff','#222'),noah:PP('#3a2a1a','#c48a62','#1abc9c','#3d5c8a','#fff'),
 rick:PP('#5a3a1a','#e2a77f','#2b2b2b','#3a3a46','#111'),mona:PP('#111111','#c98d64','#6a2fd0','#1d1d24','#111'),fee:PP('#e8d06a','#f2cdb0','#f2f2f2','#2b2b44','#c0392b'),bodo:PP('#111','#9a6644','#1d1d24','#1d1d24','#000'),bea:PP('#c9302c','#f0c49c','#1d1d24','#1d1d24','#000'),
-tempus:PP('#39d353','#e2a77f','#111111','#22223b','#39d353'),mrg:PP('#ffd23f','#e9bd98','#6a2fd0','#14062a','#ffd23f'),jo:PP('#2b2b2b','#f0c49c','#e53935','#3a3a46','#222')};
+tempus:PP('#39d353','#e2a77f','#111111','#22223b','#39d353'),mrg:PP('#ffd23f','#e9bd98','#6a2fd0','#14062a','#ffd23f'),jo:PP('#2b2b2b','#f0c49c','#e53935','#3a3a46','#222'),
+kapitaen:PP('#e0b84a','#f0c49c','#2e9e4f','#ffffff','#111'),schiri:PP('#1f1f1f','#e2a77f','#111111','#111111','#111'),torwart:PP('#6b4a2b','#c48a62','#f2c500','#1d1d24','#111'),fan:PP('#c0392b','#f0c49c','#e53935','#2f4a7a','#fff'),
+reporter:PP('#3a2a1a','#e9bd98','#7a8a99','#2b2b33','#111'),maskottchen:PP('#f2c500','#f2c500','#f2c500','#f2c500','#e53935'),coach:PP('#7a2e1f','#f0c49c','#1a4f99','#1a4f99','#ffffff'),
+zeugwart:PP('#9a9a9a','#e2a77f','#2e9e4f','#3a3a46','#222'),kiosk:PP('#e6b85c','#f2cdb0','#e53935','#3d3d5c','#222'),stadionsani:PP('#2b1d12','#b67b55','#e53935','#ffffff','#222'),
+mila:PP('#f2f2f2','#f0c49c','#7fd3f0','#ffffff','#e0428f'),bernd:PP('#6b4a2b','#e2a77f','#8a5a30','#3a3a46','#222'),greta:PP('#c0662a','#f0c49c','#c0392b','#2b2b44','#222'),finn:PP('#e0b84a','#f2cdb0','#2f80ed','#2b2b44','#222'),
+carla:PP('#3a1a4f','#c98d64','#6a2fd0','#1d1d24','#111'),wim:PP('#c0392b','#f0c49c','#27ae60','#c0392b','#27ae60'),frostine:PP('#e0f8ff','#f0d6c4','#7fd3f0','#2a6aa0','#ffffff'),polaris:PP('#ffffff','#e9bd98','#2a6aa0','#0a1a33','#ffd23f'),
+oma:PP('#d6d6d6','#f0c49c','#8a2f3f','#3d3d5c','#222'),postbote:PP('#2b1d12','#c48a62','#f2c500','#2f4a7a','#222'),doc:PP('#7a7a7a','#f0c49c','#ffffff','#7fb5ff','#222'),lina:PP('#a8603a','#f2cdb0','#ff6fd0','#3d3d5c','#fff')};
 
 function drawArt(g,art,pal,x,y,flip){const w=art[0].length;for(let j=0;j<art.length;j++){const r=art[j];for(let i=0;i<r.length;i++){const c=r[i];if(c==='.')continue;g.fillStyle=pal[c]||'#f0f';g.fillRect(x+(flip?w-1-i:i),y+j,1,1)}}}
 function bigSprite(cv,art,pal,flip){cv.width=12;cv.height=12;const g=cv.getContext('2d');g.clearRect(0,0,12,12);drawArt(g,ART[art],PAL[pal],0,0,flip)}
 
 /* ---------- Karten ---------- */
-const MAPS={},MAPORDER=['school','fest','back','center'];
+const MAPS={},MAPORDER=['school','fest','back','center','stadium','winter'];
 function newMap(id,name,w,h,fill){const M=Array.from({length:h},()=>Array(w).fill(fill||'.'));const m={id,name,w,h,M,signs:{},warps:[],tdef:[],ndef:[],trainers:[],npcs:[]};
  m.R=(x,y,ww,hh,c)=>{for(let j=y;j<y+hh;j++)for(let i=x;i<x+ww;i++)M[j][i]=c};m.S=(x,y,c)=>{M[y][x]=c};MAPS[id]=m;return m}
 function placeTrees(m,list){list.forEach(([x,y])=>{if(m.M[y][x]==='.'||m.M[y][x]===',')m.M[y][x]='T'})}
@@ -689,9 +793,11 @@ R(10,16,4,6,',');R(2,11,10,2,',');R(21,16,12,6,',');R(21,9,12,3,',');
 [[16,6],[19,6],[16,10],[19,10],[16,18],[19,18],[16,21],[19,21]].forEach(([x,y])=>S(x,y,'o'));
 S(14,18,'H');
 placeTrees(m,[[1,1],[2,1],[33,1],[34,1],[1,24],[34,24],[34,12],[1,9],[33,22],[10,24],[26,24]]);
-m.signs={"20,24":"Sunny Lake Festival: Main Stage links, Food Court rechts, Campsite hinten rechts, Backstage ganz oben.","5,13":"Lake. No swimming after the fireworks!","20,15":"Campsite. Please put up your tent here."};
+S(35,26,'+');S(2,22,'$');
+m.signs={"33,25":"Osttor: Weg zum Grammon-Stadion. Öffnet sich, sobald Mister G. besiegt ist.","20,24":"Sunny Lake Festival: Main Stage links, Food Court rechts, Campsite hinten rechts, Backstage ganz oben.","5,13":"Lake. No swimming after the fireworks!","20,15":"Campsite. Please put up your tent here."};
 placeSigns(m);
 m.warps=[{x:7,y:26,to:'school',tx:13,ty:43,dir:'up',cond:()=>true,go:["Rosis Bus bringt dich zurück zur Schule."]},
+ {x:35,y:26,to:'stadium',tx:16,ty:24,dir:'up',cond:()=>isB('mrg'),no:["Das Osttor ist verschlossen.","Es öffnet sich erst, wenn du Festival-Gründer Mister G. auf der Hauptbühne besiegt hast."],go:["Das Osttor quietscht. Ein Weg führt zum Grammon-Stadion …"]},
  {x:18,y:2,to:'back',tx:12,ty:25,dir:'up',cond:()=>isB('marla'),no:["Backstage – VIP only!","Nur wer Festival-Chefin Marla besiegt, darf hinein."],go:["Du betrittst den Backstage-Bereich …"]}];
 m.heal=[[14,19]];m.dmg=1.25;m.xp=1.3;m.music='fest';
 m.arena=()=> 'fest';
@@ -711,7 +817,7 @@ m.tdef=[
 m.ndef=[
 {x:15,y:18,id:'felix',name:'Sanitäter Felix',lines:()=>["Hier ist das Erste-Hilfe-Zelt. Stell dich auf das rote Kreuz, dann bist du wieder fit."]},
 {x:9,y:26,id:'rosi',name:'Busfahrerin Rosi',lines:()=>["Willkommen beim Sunny Lake Festival! Mein Bus bringt dich jederzeit zurück zur Schule.","Hier fragen dich alle nach Wörtern zu special days and holidays. Unter „Regeln“ findest du eine Wortliste!"]},
-{x:20,y:12,id:'noah',name:'Festival-Fan Noah',lines:()=>["Ich liebe special days! Merk dir: Heiligabend ist Christmas Eve, Silvester ist New Year's Eve.","Man sagt Happy birthday und Merry Christmas – aber nie Merry birthday!","Die Security läuft Streife. Wenn sie dich sieht, musst du kämpfen!"]}
+{x:20,y:12,id:'noah',name:'Festival-Fan Noah',gift:6,lines:()=>["Ich liebe special days! Merk dir: Heiligabend ist Christmas Eve, Silvester ist New Year's Eve.","Man sagt Happy birthday und Merry Christmas – aber nie Merry birthday!","Die Security läuft Streife. Wenn sie dich sieht, musst du kämpfen!"]}
 ];}
 
 /* Backstage */
@@ -720,7 +826,7 @@ R(1,1,22,5,'B');R(1,7,22,8,'B');R(1,16,22,10,'B');
 S(12,6,'q');S(4,15,'B');S(19,15,'B');
 R(6,1,12,2,'S');S(5,2,'A');S(18,2,'A');
 [[3,8],[20,7],[8,12],[16,12],[2,13],[21,13],[7,17],[16,17],[3,22],[20,22],[9,23],[14,23]].forEach(([x,y])=>S(x,y,'C'));
-S(2,24,'H');S(12,26,'E');
+S(2,24,'H');S(12,26,'E');S(21,25,'$');
 m.warps=[{x:12,y:26,to:'fest',tx:18,ty:3,dir:'down',cond:()=>true,go:["Du gehst zurück aufs Festivalgelände."]}];
 m.heal=[[2,25]];m.dmg=1.5;m.xp=1.6;m.music='fest';
 m.arena=()=> 'stage';
@@ -734,8 +840,8 @@ m.tdef=[
 {x:12,y:8,id:'tempus',name:'Headliner DJ Tempus',foe:'beatbass',lv:[5,6,8],hp:12,boss:4,auto:11,autoDmg:18,specials:['haste','konter','shield','fog'],every:3,req:['rick','mona','fee'],
  wait:"Yo! I only battle real pros. Beat Rick, Mona and Fee first!",
  lines:["Yo! I'm DJ Tempus, tonight's headliner!","My beats get faster and faster. Can you keep up?"],after:["Unbelievable! The door to the main stage is open."]},
-{x:12,y:3,id:'mrg',name:'Festival-Gründer Mister G.',foe:'grammatikon',lv:[2,3,4,5,6,7,8],hp:15,boss:5,final:true,auto:9,autoDmg:20,specials:['haste','konter','shield','fog','heal'],every:2,
- lines:["So you made it to the main stage.","I founded this festival to find the true grammar champion.","Grammatikon – show them everything!"],after:["You are the true Simple Present Champion!"]}
+{x:12,y:3,id:'mrg',name:'Festival-Gründer Mister G.',foe:'grammatikon',lv:[2,3,4,5,6,7,8],hp:15,boss:5,auto:9,autoDmg:20,specials:['haste','konter','shield','fog','heal'],every:2,
+ lines:["So you made it to the main stage.","I founded this festival to find the true grammar champion.","Grammatikon – show them everything!"],after:["You are a true festival champion!","But your journey isn't over. The east gate of the festival is open now – it leads to the Grammon Stadium!"]}
 ];
 m.ndef=[{x:3,y:24,id:'jo',name:'Crew-Sanitäter Jo',lines:()=>["Stell dich aufs rote Kreuz neben mir. Ganz oben wartet die Hauptbühne – viel Glück!"]}];}
 
@@ -749,17 +855,88 @@ m.tdef=[];
 m.ndef=[{x:6,y:4,id:'lumen',name:'Professorin Lumen',action:'shop',lines:()=>["Willkommen im Grammon-Zentrum! Ich erforsche Grammon, die Sprache lieben.","Für Grammotaler vertraue ich dir neue Grammon an. Jedes hat eigene Fähigkeiten und einen eigenen Skillbaum."]},
  {x:3,y:8,id:'pfleger',name:'Grammon-Pfleger Ben',lines:()=>["Du kannst dein aktives Grammon jederzeit unter „Team“ wechseln.","Nur das aktive Grammon sammelt Erfahrung. Trainiere also jedes Grammon einzeln!","Das rote Kreuz hier heilt dein ganzes Team."]}];}
 
+
+/* Grammon-Stadion */
+{const m=newMap('stadium','Grammon-Stadion',32,26),R=m.R,S=m.S;
+R(0,0,32,1,'F');R(0,25,32,1,'F');R(0,0,1,26,'F');R(31,0,1,26,'F');
+R(1,1,30,3,'j');R(16,1,1,3,'=');S(16,0,'+');
+R(1,4,30,18,'t');R(3,6,26,14,'s');S(3,12,'a');S(3,13,'a');S(28,12,'a');S(28,13,'a');
+R(1,22,10,3,',');R(21,22,10,3,',');R(11,22,10,3,'=');S(16,25,'+');S(13,23,'H');S(1,24,'$');S(30,24,'$');
+m.signs={"18,23":"Grammon-Stadion: Besiege alle sechs Spielerinnen und Spieler, dann wartet Coach Victoria im Mittelkreis. Hinter der Nordtribüne liegt das Winterdorf."};
+placeSigns(m);
+m.warps=[{x:16,y:25,to:'fest',tx:34,ty:26,dir:'left',cond:()=>true,go:["Du gehst zurück zum Sunny Lake Festival."]},
+ {x:16,y:0,to:'winter',tx:17,ty:30,dir:'up',cond:()=>isB('coach'),no:["Das Nordtor ist verschlossen.","Coach Victoria hat den Schlüssel. Besiege sie im Mittelkreis!"],go:["Hinter dem Stadion wird es kalt. Schnee knirscht unter deinen Füßen …"]}];
+m.heal=[[13,23]];m.dmg=1.75;m.xp=2;m.music='fest';
+m.arena=()=>'stadium';
+m.zone=(x,y)=>({pool:['kickslime','pokalix','tribuenix','pfiffix'],lv:[9,9,4],hp:4});
+m.deco=g=>{g.fillStyle='#f4fff0';const fx=3*T+2,fy=6*T+2,fw=26*T-4,fh=14*T-4;g.fillRect(fx,fy,fw,2);g.fillRect(fx,fy+fh-2,fw,2);g.fillRect(fx,fy,2,fh);g.fillRect(fx+fw-2,fy,2,fh);g.fillRect(16*T-1,fy,2,fh);
+ for(let a=0;a<36;a++){const ang=a/36*Math.PI*2;g.fillRect(16*T+Math.round(Math.cos(ang)*26)-1,13*T+Math.round(Math.sin(ang)*26)-1,2,2)}};
+m.tdef=[
+{x:8,y:9,id:'kapitaen',name:'Kapitänin Sophie',foe:'kickslime',lv:[9],hp:6,timer:18,lines:["I'm the captain of our team. I train every single day.","Let's see if you know your sports words!"],after:["Good game! Shake hands?"]},
+{x:5,y:13,id:'torwart',name:'Torwart Ole',foe:'tribuenix',lv:[9,6],hp:6,timer:18,lines:["Nobody scores against me. I catch every ball!","Try to get past my questions!"],after:["Goal! You got me."]},
+{x:24,y:8,id:'fan',name:'Fan-Club-Chefin Lu',foe:'pokalix',lv:[9,8],hp:6,timer:16,lines:["Our fans sing at every match. Lalala!","Do you know the rules of the game? And of grammar?"],after:["You're our new favourite player!"]},
+{x:20,y:16,id:'maskottchen',name:'Maskottchen Leo',foe:'kickslime',lv:[9,1,2],hp:6,timer:16,lines:["Roooar! I'm the team mascot. I dance at half-time.","Let's play!"],after:["Roar! Well done!"]},
+{x:2,y:4,id:'schiri',name:'Schiedsrichter Paul',foe:'pfiffix',lv:[9,3,4],hp:6,timer:15,patrol:[[2,4],[29,4]],lines:["Tweeeet! Foul! You're running on my track!","A referee checks every rule. Show me yours!"],after:["Okay, no yellow card for you."]},
+{x:30,y:6,id:'reporter',name:'Sportreporter Max',foe:'pokalix',lv:[9,5,6],hp:6,timer:15,patrol:[[30,6],[30,19]],lines:["Breaking news! A new challenger enters the stadium!","Quick interview: answer my questions live on air!"],after:["And that's the end of our live report!"]},
+{x:16,y:12,id:'coach',name:'Coach Victoria',foe:'tortitan',lv:[9,5,6,8],hp:14,boss:6,auto:10,autoDmg:22,specials:['haste','konter','shield','fog','heal'],every:3,req:['kapitaen','torwart','fan','maskottchen','schiri','reporter'],
+ wait:"Every player in my team trains hard. Beat all six of them first!",
+ lines:["Welcome to my stadium. I coach the best team in the country.","My Tor-Titan never lets a ball through. Show me your best shot!"],after:["What a match! Here is the key to the north gate. Behind the stadium you find the Winter Village."]}
+];
+m.ndef=[{x:12,y:23,id:'stadionsani',name:'Sanitäterin Nele',lines:()=>["Stell dich aufs rote Kreuz neben mir. Dann geht es fit in die nächste Halbzeit!"]},
+ {x:6,y:20,id:'zeugwart',name:'Zeugwart Hannes',gift:7,lines:()=>["Ich kümmere mich um Bälle, Trikots und Netze. Jeden Tag!","Hier im Stadion lernst du Sportwörter: referee, team, match, draw, goalkeeper …","Die Gegner hier haben kurze Countdowns. Der Skill „Fokus“ hilft!"]},
+ {x:26,y:23,id:'kiosk',name:'Kiosk-Gabi',lines:()=>["Pommes? Limo? Nein? Dann einen Tipp: In den Ecken des Stadions stehen Schatztruhen.","Mit einer Spielerserie von 10 richtigen Antworten bekommst du flammende Fußspuren. Schau unter „Erfolge“!"]}];}
+
+/* Winterdorf */
+{const m=newMap('winter','Winterdorf Frostheim',34,32,'~'),R=m.R,S=m.S;
+R(0,0,34,1,'v');R(0,31,34,1,'v');R(0,0,1,32,'v');R(33,0,1,32,'v');S(17,31,'+');
+R(11,1,13,8,'Ä');R(12,2,11,6,'R');S(17,8,'Ö');S(13,3,'$');S(21,6,'H');
+R(17,9,1,22,'=');R(10,13,15,8,'=');S(17,16,'M');
+[[11,13],[13,13],[21,13],[23,13],[11,20],[23,20]].forEach(([x,y])=>S(x,y,'l'));
+R(2,2,7,4,'ö');R(25,2,7,4,'ö');
+R(2,22,9,6,'R');R(24,22,9,6,'*');R(2,8,8,4,'*');R(25,8,7,4,'*');
+[[9,29],[25,29],[5,17],[29,17]].forEach(([x,y])=>S(x,y,'z'));S(6,15,'@');
+[[3,19],[30,19],[12,26],[22,26],[1,15],[32,13]].forEach(([x,y])=>S(x,y,'v'));
+S(15,28,'H');S(2,27,'$');S(32,27,'$');
+m.signs={"18,29":"Winterdorf Frostheim: Weihnachtsmarkt in der Mitte, Eisbahn links, Eispalast im Norden."};
+placeSigns(m);
+m.warps=[{x:17,y:31,to:'stadium',tx:16,ty:1,dir:'down',cond:()=>true,go:["Du gehst zurück ins Grammon-Stadion."]}];
+m.heal=[[15,28],[21,6]];m.dmg=2;m.xp=2.4;m.music='winter';
+m.arena=()=>'winter';
+m.zone=(x,y)=>({pool:['schneeballi','eiszapfi','lebkuchler','glockix'],lv:[10,10,9,8],hp:5});
+m.tdef=[
+{x:6,y:24,id:'mila',name:'Eisläuferin Mila',foe:'eiszapfi',lv:[10],hp:7,timer:16,lines:["I skate on the frozen lake every morning.","Careful, the ice is slippery – and so are my questions!"],after:["Wow, you never slip!"]},
+{x:12,y:14,id:'bernd',name:'Maronen-Bernd',foe:'lebkuchler',lv:[10,7],hp:7,timer:16,lines:["Hot chestnuts! I sell them every winter.","But first you need to answer my questions!"],after:["Here, take a chestnut. You deserve it!"]},
+{x:22,y:17,id:'carla',name:'Chorleiterin Carla',foe:'glockix',lv:[10,7,8],hp:7,timer:15,specials:['fog'],every:3,lines:["Our choir sings carols every evening.","Listen carefully – my Glockix rings very loud!"],after:["What a beautiful performance!"]},
+{x:28,y:10,id:'wim',name:'Wichtel Wim',foe:'glockix',lv:[10,6],hp:7,timer:14,specials:['haste'],every:3,lines:["Hihi! I wrap presents for Santa every night.","Hurry, hurry! I don't have much time!"],after:["Back to work for me. Merry Christmas!"]},
+{x:24,y:21,id:'greta',name:'Schlittenfahrerin Greta',foe:'schneeballi',lv:[10,9],hp:7,timer:14,patrol:[[24,21],[32,21]],lines:["Whoosh! Get out of my way!","My sledge is fast – are you faster?"],after:["You win! Want a ride later?"]},
+{x:2,y:12,id:'finn',name:'Schneeballprofi Finn',foe:'schneeballi',lv:[10,2,3],hp:7,timer:14,patrol:[[2,12],[9,12]],lines:["Snowball fight! I always win!","Answer my questions or get a snowball!"],after:["Okay, okay. Truce!"]},
+{x:17,y:10,id:'frostine',name:'Schneekönigin Frostine',foe:'eisdrache',lv:[10,7,8,9],hp:16,boss:7,auto:9,autoDmg:24,specials:['haste','konter','shield','fog','heal'],every:3,req:['mila','bernd','carla','wim','greta','finn'],
+ wait:"Only the bravest may face me. Beat the six champions of my village first!",
+ lines:["Who dares to come to my ice palace?","Every winter, my Eisdrachus freezes the lake. Today it freezes you!"],after:["The ice melts … The gate to my palace is open now. Professor Polaris waits inside."]},
+{x:17,y:3,id:'polaris',name:'Professor Polaris',foe:'polargrammatikon',lv:[1,2,3,4,5,6,7,8,9,10],hp:18,boss:8,final:true,auto:8,autoDmg:26,specials:['haste','konter','shield','fog','heal'],every:2,
+ lines:["Ah, at last. I study grammar at the North Pole every day.","I created the Polar-Grammatikon – it knows every rule you learned.","Show me that you are the true Simple Present Champion!"],after:["You are the true Simple Present Champion!"]}
+];
+m.ndef=[{x:14,y:28,id:'doc',name:'Doktor Frost',lines:()=>["Brrr! Stell dich aufs rote Kreuz. Dann ist dein Team wieder warm und fit."]},
+ {x:7,y:15,id:'oma',name:'Oma Ilse',gift:8,lines:()=>["Komm ans Feuer, Kind! Hier ist es schön warm.","Im Winter sagt man: It snows a lot. Sledge ist der Schlitten, gloves sind Handschuhe.","Ich stricke jeden Winter Mützen. Eine habe ich für dich!"]},
+ {x:20,y:24,id:'postbote',name:'Postbote Pete',gift:9,lines:()=>["Ich bringe jeden Tag Hunderte Weihnachtskarten.","Oh, ein Päckchen für dich!"]},
+ {x:27,y:15,id:'lina',name:'Lina',lines:()=>["Im Eispalast wohnt Professor Polaris. Er ist der allerletzte Gegner.","Wenn du ihn besiegst, kannst du „Spiel+“ starten: alles nochmal, aber mit stärkeren Gegnern und mehr Belohnungen!"]}];}
+
+const REW=[{map:'stadium',x:1,y:24,coins:150},{map:'stadium',x:30,y:24,coins:150},{map:'winter',x:2,y:27,coins:200},{map:'winter',x:32,y:27,coins:200},{map:'winter',x:13,y:3,coins:500},
+ {map:'fest',x:2,y:22,coins:60},{npc:'noah',coins:40},{npc:'zeugwart',coins:80},{npc:'oma',hat:4},{npc:'postbote',coins:120},{map:'back',x:21,y:25,coins:100}];
+let rewBits=0;
+const rewGot=i=>!!(rewBits&(1<<i)),rewAt=(map,x,y)=>REW.findIndex(r=>r.map===map&&r.x===x&&r.y===y);
 const LOCKS={L:{open:()=>['jonas','mia','lea','bruno'].every(isB),msg:()=>["Das Lehrerzimmer ist abgeschlossen.","Besiege erst Jonas, Mia, Lea und Bruno ("+['jonas','mia','lea','bruno'].filter(isB).length+"/4)."]},
  Q:{open:()=>isB('konrektor'),msg:()=>["Das Tor zum Neubau ist abgeschlossen.","Herr Kloppe öffnet es, sobald du Konrektor Dr. Zeitmann im Lehrerzimmer besiegt hast."]},
- q:{open:()=>isB('tempus'),msg:()=>["Die Tür zur Hauptbühne ist verschlossen.","Nur wer Headliner DJ Tempus besiegt, darf auf die Hauptbühne."]}};
-const SOLID=new Set(['N','I','W','#','K','T','F','d','b','n','P','m','h','c','i','x','r','u','S','A','C','k','e','w','o','Z','O','Y','U','X','V','E']);
+ q:{open:()=>isB('tempus'),msg:()=>["Die Tür zur Hauptbühne ist verschlossen.","Nur wer Headliner DJ Tempus besiegt, darf auf die Hauptbühne."]},
+ 'Ö':{open:()=>isB('frostine'),msg:()=>["Das Tor zum Eispalast ist zugefroren.","Nur wer Schneekönigin Frostine besiegt, kann es öffnen."]}};
+const SOLID=new Set(['N','I','W','#','K','T','F','d','b','n','P','m','h','c','i','x','r','u','S','A','C','k','e','w','o','Z','O','Y','U','X','V','E','j','l','M','v','a','z','+','@','$','ö','Ä']);
 let ALL=[];
 const isB=id=>{const t=ALL.find(t=>t.id===id);return !!(t&&t.beaten)};
 function makeChars(){ALL=[];for(const id of MAPORDER){const m=MAPS[id];
  m.trainers=m.tdef.map(t=>({...t,map:id,beaten:false,dir:t.patrol?'right':'down',pi:1,mv:false,next:0,fx:t.x,fy:t.y,alert:0}));
  m.npcs=m.ndef.map(n=>({...n,dir:'down'}));ALL.push(...m.trainers)}}
 makeChars();
-const TOTALB=ALL.filter(t=>!t.boss).length;
+const TOTALB=ALL.filter(t=>!t.boss).length,TOTALBOSS=ALL.filter(t=>t.boss).length;
 $('hBadgeMax').textContent=TOTALB;
 
 /* ---------- Kacheln zeichnen ---------- */
@@ -774,6 +951,7 @@ function wall(X,Y){F(X,Y,T,T,'#b85a3e');for(let r=0;r<4;r++){F(X,Y+r*4+3,T,1,'#8
 function bwall(X,Y){F(X,Y,T,T,'#2a2838');for(let r=0;r<4;r++){F(X,Y+r*4+3,T,1,'#1c1a28');F(X+(r%2?2:9),Y+r*4,5,1,'#3a3850')}}
 function path(X,Y,y){F(X,Y,T,T,'#bdb6a8');for(let i=0;i<6;i++)F(X+(rnd()*14|0),Y+(rnd()*14|0),2,2,rnd()<.5?'#aaa395':'#cdc7ba');F(X,Y+7,T,1,'#ada697');F(X+((y%2)?3:11),Y,1,7,'#ada697');F(X+((y%2)?11:3),Y+8,1,8,'#ada697')}
 function sand(X,Y){F(X,Y,T,T,'#e3c98f');for(let i=0;i<7;i++)F(X+(rnd()*15|0),Y+(rnd()*15|0),1,1,rnd()<.5?'#cfb070':'#f0dca8')}
+function snow(X,Y){F(X,Y,T,T,'#eef4fb');for(let i=0;i<6;i++)F(X+(rnd()*15|0),Y+(rnd()*15|0),1,1,rnd()<.5?'#d4e2f0':'#ffffff')}
 function bfloor(X,Y){F(X,Y,T,T,'#3b3a48');F(X,Y,T,1,'#45445a');F(X,Y,1,T,'#45445a');if(rnd()<.25)F(X+3,Y+7,10,2,'#d9c23a')}
 function drawTile(x,y){
  const c=M[y][x],X=x*T,Y=y*T;seed=(x*73856093^y*19349663)>>>0||7;const back=CUR.id==='back';
@@ -813,7 +991,7 @@ function drawTile(x,y){
  case 'X':path(X,Y,y);F(X+2,Y+1,12,14,'#f2c500');F(X+3,Y+2,10,12,'#a88a00');F(X+4,Y+3,8,8,'#1d1d24');F(X+5,Y+5,6,2,'#ffffff');F(X+7,Y+11,2,2,'#1d1d24');break;
  case 'u':grass(X,Y);F(X,Y+1,T,4,'#7f9cb5');F(X,Y+1,T,1,'#b8d0e3');F(X+1,Y+5,2,10,'#5a6573');F(X+13,Y+5,2,10,'#5a6573');F(X+3,Y+10,10,3,'#b07a45');break;
  case 'H':if(back)bfloor(X,Y);else tiles(X,Y);F(X+1,Y+1,14,14,'#e0e0e0');F(X+2,Y+2,12,12,'#fafafa');F(X+6,Y+4,4,8,'#e53935');F(X+4,Y+6,8,4,'#e53935');break;
- case 'P':grass(X,Y);F(X+7,Y+9,2,7,'#7a5530');F(X+2,Y+2,12,8,'#8a6236');F(X+3,Y+3,10,6,'#c79a5a');F(X+4,Y+4,8,1,'#7a5530');F(X+4,Y+6,6,1,'#7a5530');break;
+ case 'P':if(CUR.id==='winter')snow(X,Y);else grass(X,Y);F(X+7,Y+9,2,7,'#7a5530');F(X+2,Y+2,12,8,'#8a6236');F(X+3,Y+3,10,6,'#c79a5a');F(X+4,Y+4,8,1,'#7a5530');F(X+4,Y+6,6,1,'#7a5530');break;
  case 'S':F(X,Y,T,T,'#1d1d24');F(X,Y,T,2,'#3a3a46');F(X+(x*5%12),Y+5,3,3,['#ff6fd0','#4fb3ff','#ffd23f','#39d353'][x%4]);F(X,Y+14,T,2,'#55556a');break;
  case 'A':if(back)bfloor(X,Y);else grass(X,Y);F(X+2,Y,12,16,'#111116');F(X+5,Y+3,6,6,'#3a3a46');F(X+6,Y+4,4,4,'#1d1d24');F(X+6,Y+11,4,3,'#3a3a46');break;
  case 'C':bfloor(X,Y);F(X+1,Y+2,14,12,'#1d1d24');F(X+1,Y+2,14,1,'#9aa3b5');F(X+1,Y+13,14,1,'#9aa3b5');F(X+1,Y+2,1,12,'#9aa3b5');F(X+14,Y+2,1,12,'#9aa3b5');F(X+6,Y+7,4,2,'#d6dbe6');break;
@@ -826,6 +1004,22 @@ function drawTile(x,y){
  case 'I':tiles(X,Y);F(X+2,Y+9,12,6,'#6b7385');F(X+3,Y+1,10,9,'rgba(160,220,255,.55)');F(X+3,Y+1,10,1,'#ffffff');{const ids=['blitz','frost','stein','schattix','melodino','glitzer','pixel'];const id=ids[(x+y)%ids.length];const a=ART[id+'0'],p=PAL[id+'0'];for(let j=0;j<12;j+=2)for(let i=0;i<12;i+=2){const c=a[j][i];if(c!=='.'){mg.fillStyle=p[c];mg.fillRect(X+5+i/2,Y+3+j/2,1,1)}}}break;
  case 'W':wall(X,Y);F(X+2,Y+1,12,15,'#2f86d1');F(X+3,Y+2,10,13,'#7cc4f5');F(X+5,Y+4,6,6,'#ffffff');F(X+7,Y+5,2,4,'#e53935');F(X+6,Y+6,4,2,'#e53935');break;
  case 'O':grass(X,Y);F(X+1,Y+1,14,14,'#c0392b');F(X+1,Y+1,14,3,'#ffffff');F(X+3,Y+6,10,5,'#7fb5ff');F(X+3,Y+12,10,2,'#7a1f1a');break;
+ case '~':snow(X,Y);break;
+ case '*':snow(X,Y);for(let k=0;k<2;k++)for(let i=0;i<4;i++){const bx=X+1+i*4+(k?2:0),by=Y+2+k*7;F(bx,by+1,2,5,'#3f7a55');F(bx,by,2,2,'#ffffff')}break;
+ case 't':F(X,Y,T,T,'#c4553a');for(let i=0;i<5;i++)F(X+(rnd()*15|0),Y+(rnd()*15|0),1,1,'#b04a30');F(X,Y+7,T,1,'#efe3d8');break;
+ case 'j':F(X,Y,T,T,'#4a5260');for(let r=0;r<4;r++){F(X,Y+r*4,T,3,['#2f80ed','#e53935','#ffd23f','#2e9e4f'][(y+r)%4]);F(X,Y+r*4+3,T,1,'#2b3038')}for(let i=0;i<2;i++)if(rnd()<.6){const hx=X+(rnd()*12|0),hy=Y+(rnd()*12|0);F(hx,hy,3,3,['#f0c49c','#c48a62','#8d5a3b'][rnd()*3|0]);F(hx,hy,3,1,['#2b1d12','#e0b84a','#111'][rnd()*3|0])}break;
+ case 'a':F(X,Y,T,T,'#46a242');for(let i=2;i<T;i+=3){F(X+i,Y,1,T,'#d0d6e0');F(X,Y+i,T,1,'#d0d6e0')}F(X+(x<10?12:2),Y,2,T,'#ffffff');F(X,Y+(M[y-1]&&M[y-1][x]==='a'?14:0),T,2,'#ffffff');break;
+ case 'l':snow(X,Y);for(let i=0;i<4;i++)F(X+i*4,Y+1,4,4,i%2?'#ffffff':(x%2?'#c0392b':'#27ae60'));F(X+1,Y+5,14,9,'#8a5a30');F(X+1,Y+5,14,1,'#b07a45');for(let i=0;i<4;i++)F(X+2+i*3,Y+7,2,2,['#e53935','#ffd23f','#7fd3f0','#ff8ad0'][(i+x)%4]);F(X+2,Y+14,2,2,'#5e3b1a');F(X+12,Y+14,2,2,'#5e3b1a');break;
+ case 'M':if(CUR.id==='winter')path(X,Y,y);else snow(X,Y);F(X+7,Y+13,2,3,'#6b4a2b');for(let r=0;r<12;r++){const w=2+Math.floor(r*1.1);F(X+8-w/2|0,Y+1+r,w,1,r%4===3?'#1e5a30':'#2e7d46')}F(X+7,Y,2,2,'#ffd23f');[[5,5],[10,7],[6,10],[11,11],[8,8]].forEach(([i,j],k)=>F(X+i,Y+j,1,1,['#e53935','#ffd23f','#7fd3f0','#ff8ad0','#ffffff'][k]));break;
+ case 'R':F(X,Y,T,T,'#bfe3f5');F(X+((x*5+y*3)%10),Y+3,5,1,'#e8f7ff');F(X+((x*3+y*7)%9)+2,Y+10,6,1,'#e8f7ff');F(X+((x+y)%12),Y+6,1,1,'#ffffff');break;
+ case 'v':snow(X,Y);F(X+7,Y+12,2,4,'#5e3b1a');for(let r=0;r<12;r++){const w=2+r;F(X+8-w/2|0,Y+r,w,1,'#235a3a')}F(X+6,Y+1,4,1,'#ffffff');F(X+4,Y+5,8,1,'#ffffff');F(X+2,Y+9,12,1,'#ffffff');break;
+ case 'z':snow(X,Y);F(X+4,Y+9,8,6,'#ffffff');F(X+5,Y+4,6,5,'#ffffff');F(X+5,Y+1,6,2,'#1d1d24');F(X+4,Y+3,8,1,'#1d1d24');F(X+6,Y+5,1,1,'#1d1d24');F(X+9,Y+5,1,1,'#1d1d24');F(X+7,Y+6,3,1,'#f08a24');F(X+4,Y+9,8,1,'#c0392b');F(X+7,Y+11,1,1,'#1d1d24');F(X+7,Y+13,1,1,'#1d1d24');break;
+ case '+':F(X,Y,T,T,'#3a3f4a');for(let i=1;i<T;i+=3)F(X+i,Y,1,T,'#9aa3b5');F(X,Y+2,T,1,'#c6ccd8');F(X,Y+13,T,1,'#c6ccd8');F(X+5,Y+5,6,6,'#ffd23f');F(X+7,Y+6,2,4,'#3a3f4a');break;
+ case '@':snow(X,Y);F(X+2,Y+12,12,3,'#6b4a2b');F(X+4,Y+10,8,2,'#8a5a30');F(X+5,Y+4,6,7,'#f08a24');F(X+6,Y+2,4,4,'#ffd23f');F(X+7,Y+6,2,4,'#fff3a0');F(X+3,Y+7,2,3,'#e53935');F(X+11,Y+6,2,4,'#e53935');break;
+ case '$':if(CUR.id==='winter')snow(X,Y);else if(CUR.id==='back')bfloor(X,Y);else grass(X,Y);{const op=rewAt(CUR.id,x,y);const got=op>=0&&rewGot(op);F(X+2,Y+5,12,9,'#8a5a30');F(X+2,Y+13,12,1,'#5e3b1a');if(got){F(X+2,Y+2,12,3,'#6b4423');F(X+3,Y+6,10,5,'#2b1d12')}else{F(X+2,Y+4,12,3,'#a8703f');F(X+2,Y+7,12,1,'#ffd23f');F(X+7,Y+6,2,4,'#ffd23f');F(X+7,Y+8,2,1,'#5a4300')}}break;
+ case 'ö':F(X,Y,T,T,'#8a5a30');for(let r=0;r<4;r++)F(X,Y+r*4+3,T,1,'#5e3b1a');if(!(M[y-1]&&M[y-1][x]==='ö'))F(X,Y,T,5,'#ffffff');if(M[y+1]&&M[y+1][x]!=='ö'&&x%3===1){F(X+4,Y+7,8,7,'#ffd27a');F(X+7,Y+7,1,7,'#5e3b1a');F(X+4,Y+10,8,1,'#5e3b1a')}break;
+ case 'Ä':F(X,Y,T,T,'#7fc4e8');for(let r=0;r<4;r++){F(X,Y+r*4+3,T,1,'#4f9cc8');F(X+(r%2?2:9),Y+r*4,5,1,'#d6f4ff')}break;
+ case 'Ö':if(LOCKS['Ö'].open()){F(X,Y,T,T,'#bfe3f5');F(X+1,Y,2,T,'#ffd23f');F(X+13,Y,2,T,'#ffd23f')}else{F(X,Y,T,T,'#7fc4e8');F(X+2,Y+1,12,15,'#2a6aa0');F(X+3,Y+2,10,14,'#4fb3ff');F(X+6,Y+6,4,4,'#ffd23f');F(X+7,Y+7,2,2,'#5a4300')}break;
  default:grass(X,Y);
  }}
 function renderMap(){mapC.width=MW*T;mapC.height=MH*T;for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)drawTile(x,y);if(CUR.deco)CUR.deco(mg)}
@@ -833,49 +1027,125 @@ function setMap(id){CUR=MAPS[id];M=CUR.M;MW=CUR.w;MH=CUR.h;renderMap()}
 
 /* ---------- Zustand ---------- */
 const cv=$('cv'),g=cv.getContext('2d');
-let team=[],active=0,coins=0;
+let team=[],active=0,coins=0,ng=0,ngClears=0,wins=0,bestStreak=0,coinsEarned=0,achBits=0,trailSel=0,hatSel=0,FLAGS=new Set();
+function addCoins(n){n=Math.round(n);coins+=n;coinsEarned+=n}
+const ngDmg=()=>ng?(1+.2*ng)*(1+Math.max(0,lvl-15)*.015):1,ngXp=()=>1+.5*ng,ngTime=()=>ng?Math.max(.6,1-.08*ng):1,ngAuto=()=>ng?Math.max(.55,1-.1*ng):1;
+const ngHp=h=>ng?h+Math.ceil(h*.3*ng)+Math.floor(lvl/12):h;
 let st='start',mon=null,stage=0,lvl=1,xp=0,sp=0,sk={},hp=100,score=0,streak=0,right=0,total=0,cool=0,held=null,scale=3,champion=false;
 const P={x:6,y:15,dir:'up',moving:false,t0:0,fx:6,fy:15,tx:6,ty:15,step:0};
 const DUR=170,PDUR=330,DIRS={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
-const SAVE='grammon-save-v3',MAXLV=30;
+const SAVE='grammon-save-v3',MAXLV=50;
 let best=0;try{best=+localStorage.getItem('grammon-best')||0}catch(e){}
-const maxHp=()=>100+15*K('vital')+(mon&&mon.id==='stein'?30:0);
+const maxHp=()=>100+15*K('vital')+(mon&&mon.id==='stein'?30:0)+5*stage;
 const chargeMax=()=>mon&&mon.id==='pixel'?4:3;
 const dodgeP=()=>.08*K('dodge')+(mon&&mon.id==='schattix'?.15:0);
-const xpMul=()=>1+.1*K('xpboost')+(mon&&mon.id==='melodino'?.1:0);
+const xpMul=()=>(1+.1*K('xpboost')+(mon&&mon.id==='melodino'?.1:0)+(mon&&mon.id==='rentier'?.05:0))*(1+.5*ng);
 const need=l=>40+l*20;
 const mName=()=>mon.names[stage],mAtk=()=>mon.atks[stage],mSp=()=>mon.sps[stage],mKey=()=>mon.id+stage;
 const badges=()=>ALL.filter(t=>t.beaten&&!t.boss).length,bossCount=()=>ALL.filter(t=>t.beaten&&t.boss).length;
 function resetSk(){sk={};Object.keys(SKP).forEach(k=>sk[k]=0)}
 resetSk();
 function newMonState(id){const o={id,stage:0,lvl:1,xp:0,sp:0,sk:{},hp:0};Object.keys(SKP).forEach(k=>o.sk[k]=0);o.hp=100+(id==='stein'?30:0);return o}
+function monMaxHp(o){const m0=mon,s0=sk,st0=stage;mon=MONS[o.id];sk=o.sk;stage=o.stage;const v=maxHp();mon=m0;sk=s0;stage=st0;return v}
+function giveXP(o,n){if(o.lvl>=MAXLV)return;o.xp+=Math.round(n);while(o.lvl<MAXLV&&o.xp>=need(o.lvl)){o.xp-=need(o.lvl);o.lvl++;o.sp++}if(o.lvl>=MAXLV)o.xp=0;o.stage=Math.max(o.stage,evoTarget(o.lvl))}
 function snap(){if(!mon||!team[active])return;Object.assign(team[active],{id:mon.id,stage,lvl,xp,sp,sk:{...sk},hp})}
 function useMon(i){snap();active=i;const o=team[i];mon=MONS[o.id];stage=o.stage;lvl=o.lvl;xp=o.xp;sp=o.sp;sk={...o.sk};hp=Math.min(maxHp(),o.hp);hud()}
-function healAll(){snap();team.forEach(o=>{const m0=mon,s0=sk;mon=MONS[o.id];sk=o.sk;o.hp=maxHp();mon=m0;sk=s0});hp=maxHp()}
+function healAll(){snap();team.forEach(o=>{o.hp=monMaxHp(o)});hp=maxHp()}
 
-function hud(){$('hScore').textContent=score;$('hBadge').textContent=badges();$('hCoins').textContent=coins;$('hLv').textContent=lvl;
+function hud(){$('hScore').textContent=score;$('hBadge').textContent=badges();$('hCoins').textContent=coins;$('hLv').textContent=lvl+(ng?'★'+ng:'');
  const p=Math.max(0,hp/maxHp()*100);$('hHp').style.width=p+'%';$('hHp').style.background=p>50?'#5be37d':p>25?'#ffd23f':'#ff5a5a';
  $('hXp').style.width=(lvl>=MAXLV?100:xp/need(lvl)*100)+'%';$('spDot').hidden=!sp;$('spDot').textContent=sp;
  if(mon)bigSprite($('hudMon'),mKey(),mKey(),false)}
 
 /* ---------- Speichern: lokal + Code ---------- */
 function skPack(o){return parseInt(MONS[o.id].skills.map(k=>o.sk[k]||0).join(''),4)||0}
+const HDR=v=>v===5?20:12;
 function stateArr(){snap();const bits=ALL.map(t=>t.beaten?'1':'0').join('');
- const head=[4,coins,active,score,right,total,champion?1:0,parseInt(bits.split('').reverse().join(''),2)||0,MAPORDER.indexOf(CUR.id),P.x,P.y,team.length];
+ const head=[5,coins,active,score,right,total,champion?1:0,parseInt(bits.split('').reverse().join(''),2)||0,MAPORDER.indexOf(CUR.id),P.x,P.y,team.length,ng,achBits,trailSel,hatSel,bestStreak,coinsEarned,rewBits,wins];
  team.forEach(o=>head.push(MONIDS.indexOf(o.id),o.stage,o.lvl,o.xp,o.sp,skPack(o),o.hp));return head}
 function chk(s){let h=7;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%1679616;return h.toString(36).toUpperCase().padStart(4,'0')}
 function makeCode(){const body=stateArr().map(n=>Math.max(0,Math.floor(n)).toString(36)).join('-').toUpperCase();return 'GRM'+chk(body)+'-'+body}
 function parseCode(code){const c=code.toUpperCase().replace(/\s+/g,'').replace(/[–—_]/g,'-');const m=/^GRM([0-9A-Z]{4})-(.+)$/.exec(c);if(!m)return null;if(chk(m[2])!==m[1])return null;
- const a=m[2].split('-').map(x=>parseInt(x,36));if(a.some(n=>isNaN(n))||a[0]!==4||a.length<12)return null;const n=a[11];if(n<1||n>10||a.length!==12+7*n)return null;return a}
-function applyArr(a){resetGame();coins=a[1];score=a[3];right=a[4];total=a[5];champion=!!a[6];
+ const a=m[2].split('-').map(x=>parseInt(x,36));if(a.some(n=>isNaN(n))||(a[0]!==4&&a[0]!==5)||a.length<HDR(a[0]))return null;const n=a[11];if(n<1||n>MONIDS.length||a.length!==HDR(a[0])+7*n)return null;return a}
+function applyArr(a){resetGame();coins=a[1];score=a[3];right=a[4];total=a[5];champion=!!a[6];const H=HDR(a[0]),SL=a[0]===5?8:6;
+ if(a[0]===5){ng=a[12];achBits=a[13];trailSel=a[14];hatSel=a[15];bestStreak=a[16];coinsEarned=a[17];rewBits=a[18];wins=a[19]}
  const bits=a[7].toString(2).split('').reverse();ALL.forEach((t,i)=>t.beaten=bits[i]==='1');
- team=[];for(let i=0;i<a[11];i++){const b=a.slice(12+7*i,19+7*i);const id=MONIDS[b[0]]||'fire';if(team.some(o=>o.id===id))continue;const o=newMonState(id);o.stage=Math.min(2,b[1]);o.lvl=Math.min(MAXLV,Math.max(1,b[2]));o.xp=b[3];o.sp=b[4];
-  const sks=b[5].toString(4).padStart(6,'0').slice(-6);MONS[id].skills.forEach((k,j)=>o.sk[k]=Math.min(3,+sks[j]||0));o.hp=Math.max(1,b[6]);team.push(o)}
+ team=[];for(let i=0;i<a[11];i++){const b=a.slice(H+7*i,H+7+7*i);const id=MONIDS[b[0]]||'fire';if(team.some(o=>o.id===id))continue;const o=newMonState(id);o.stage=Math.min(4,b[1]);o.lvl=Math.min(MAXLV,Math.max(1,b[2]));o.xp=b[3];o.sp=b[4];
+  const sks=b[5].toString(4).padStart(SL,'0').slice(-SL);MONS[id].skills.slice(0,SL).forEach((k,j)=>o.sk[k]=Math.min(3,+sks[j]||0));o.stage=Math.max(o.stage,Math.min(evoTarget(o.lvl),o.stage+0));o.hp=Math.max(1,b[6]);team.push(o)}
  active=Math.min(a[2],team.length-1);mon=null;const o=team[active];mon=MONS[o.id];stage=o.stage;lvl=o.lvl;xp=o.xp;sp=o.sp;sk={...o.sk};hp=Math.min(maxHp(),o.hp);
+ if(!trailOwned(trailSel))trailSel=0;if(!hatOwned(hatSel))hatSel=0;
  setMap(MAPORDER[a[8]]||'school');P.x=a[9];P.y=a[10];
  if(!M[P.y]||M[P.y][P.x]===undefined||isSolid(P.x,P.y)||who(P.x,P.y)){const h=CUR.heal[0];P.x=h[0];P.y=h[1]}}
 function save(){if(!mon)return;try{localStorage.setItem(SAVE,makeCode())}catch(e){}}
 function loadLocal(){try{const c=localStorage.getItem(SAVE);return c?parseCode(c):null}catch(e){return null}}
+
+/* ---------- Erfolge & Accessoires ---------- */
+const TRAILS=[{name:'Keine'},{name:'Funken'},{name:'Flammen'},{name:'Schneeflocken'},{name:'Regenbogen'},{name:'Seifenblasen'},{name:'Musiknoten'},{name:'Goldtaler'},{name:'Herbstblätter'},{name:'Sternenstaub'},{name:'Konfetti'},{name:'Herzen'}];
+const HATS=[{name:'Keine'},{name:'Cap'},{name:'Sonnenbrille'},{name:'Kopfhörer'},{name:'Weihnachtsmütze'},{name:'Krone'},{name:'Heiligenschein'},{name:'Doktorhut'},{name:'Rentiergeweih'},{name:'Partyhut'}];
+const teamMax=k=>{snap();return Math.max(0,...team.map(o=>o[k]))};
+const ACH=[
+{id:'win1',name:'Erster Sieg',desc:'Gewinne deinen ersten Kampf.',test:()=>wins>=1,trail:1},
+{id:'streak5',name:'Serienstar',desc:'Schaffe eine Serie von 5 richtigen Antworten.',test:()=>bestStreak>=5,hat:1},
+{id:'streak10',name:'Feuer und Flamme',desc:'Schaffe eine Serie von 10 richtigen Antworten.',test:()=>bestStreak>=10,trail:2},
+{id:'streak20',name:'Grammatik-Legende',desc:'Schaffe eine Serie von 20 richtigen Antworten.',test:()=>bestStreak>=20,trail:4},
+{id:'boss1',name:'Bossjäger',desc:'Besiege deinen ersten Boss.',test:()=>bossCount()>=1,hat:2},
+{id:'perfect',name:'Makellos',desc:'Besiege einen Boss ohne einen einzigen Treffer.',test:()=>false,trail:9},
+{id:'fest',name:'Festival-Held',desc:'Besiege Mister G. auf der Hauptbühne.',test:()=>isB('mrg'),hat:3},
+{id:'stadion',name:'Stadionsieg',desc:'Besiege Coach Victoria im Grammon-Stadion.',test:()=>isB('coach'),trail:10},
+{id:'winter',name:'Eisbrecher',desc:'Besiege Schneekönigin Frostine.',test:()=>isB('frostine'),trail:3},
+{id:'champ',name:'Champion',desc:'Besiege Professor Polaris im Eispalast.',test:()=>champion,hat:5},
+{id:'ng1',name:'Spiel+ Pionier',desc:'Starte Spiel+.',test:()=>ng>=1,trail:11},
+{id:'ng2',name:'Unermüdlich',desc:'Starte Spiel+ Stufe 2.',test:()=>ng>=2,hat:8},
+{id:'team5',name:'Sammler',desc:'Habe 5 Grammon im Team.',test:()=>team.length>=5,trail:5},
+{id:'team14',name:'Alle gefunden!',desc:'Habe alle 14 Grammon im Team.',test:()=>team.length>=14,hat:6},
+{id:'evo4',name:'Meisterform',desc:'Bringe ein Grammon auf die 5. Entwicklungsstufe (Level 28).',test:()=>teamMax('stage')>=4,hat:9},
+{id:'rich',name:'Goldene Taschen',desc:'Verdiene insgesamt 1000 Grammotaler.',test:()=>coinsEarned>=1000,trail:7},
+{id:'right100',name:'Fleißig',desc:'Beantworte 100 Fragen richtig.',test:()=>right>=100,trail:8},
+{id:'right250',name:'Ohrwurm',desc:'Beantworte 250 Fragen richtig.',test:()=>right>=250,trail:6},
+{id:'right500',name:'Professorin/Professor',desc:'Beantworte 500 Fragen richtig.',test:()=>right>=500,hat:7}];
+const achOn=i=>!!(achBits&(1<<i));
+function rwName(a){return a.trail?'Fußspur „'+TRAILS[a.trail].name+'“':'Kopfbedeckung „'+HATS[a.hat].name+'“'}
+let achQ=[],achShow=false;
+function banner(){if(achShow||!achQ.length)return;achShow=true;const a=achQ.shift();const d=document.createElement('div');d.className='achb';d.innerHTML='<b></b><span></span>';d.querySelector('b').textContent='Erfolg: '+a.name;d.querySelector('span').textContent=rwName(a)+' freigeschaltet · +50 Taler';$('screen').append(d);
+ setTimeout(()=>{d.remove();achShow=false;banner()},2600)}
+function unlockAch(id){const i=ACH.findIndex(a=>a.id===id);if(i<0||achOn(i))return;achBits|=1<<i;addCoins(50);achQ.push(ACH[i]);try{SFX.levelup()}catch(e){}banner()}
+function checkAch(){ACH.forEach((a,i)=>{if(!achOn(i)&&a.test())unlockAch(a.id)})}
+const trailOwned=k=>k===0||ACH.some((a,i)=>a.trail===k&&achOn(i));
+const hatOwned=k=>k===0||ACH.some((a,i)=>a.hat===k&&achOn(i))||REW.some((r,i)=>r.hat===k&&rewGot(i));
+function renderAch(){const n=ACH.filter((a,i)=>achOn(i)).length;$('achSum').textContent=n+' von '+ACH.length+' Erfolgen freigeschaltet'+(ng?' · Spiel+ Stufe '+ng:'')+' · Beste Serie: '+bestStreak;
+ const mk=(box,list,own,sel,set)=>{box.innerHTML='';list.forEach((x,k)=>{const b=document.createElement('button');b.textContent=x.name;b.disabled=!own(k);if(k===sel)b.className='on';b.onclick=()=>{set(k);SFX.select();save();renderAch()};box.append(b)})};
+ mk($('trailList'),TRAILS,trailOwned,trailSel,k=>trailSel=k);mk($('hatList'),HATS,hatOwned,hatSel,k=>hatSel=k);
+ const L=$('achList');L.innerHTML='';ACH.forEach((a,i)=>{const d=document.createElement('div');d.className='ach'+(achOn(i)?' on':'');d.innerHTML='<i></i><b></b><small></small>';d.querySelector('i').textContent=achOn(i)?'★':'☆';d.querySelector('b').textContent=a.name;d.querySelector('small').textContent=a.desc+' Belohnung: '+rwName(a)+'.';L.append(d)})}
+
+/* ---------- Fußspuren ---------- */
+const TR=[];let trLast=0;
+function trailSpawn(t,x,y){if(!trailSel||t-trLast<55)return;trLast=t;for(let i=0;i<2;i++)TR.push({x:x+4+Math.random()*8,y:y+11+Math.random()*4,t0:t,k:trailSel,r:Math.random()});if(TR.length>120)TR.splice(0,TR.length-120)}
+function trailDraw(t){for(let i=TR.length-1;i>=0;i--){const p=TR[i],a=(t-p.t0)/800;if(a>=1){TR.splice(i,1);continue}const X=Math.round(p.x),Y=Math.round(p.y);g.globalAlpha=1-a;
+ switch(p.k){
+  case 1:g.fillStyle=p.r<.5?'#ffffff':'#ffd23f';if((t/90|0)%2)g.fillRect(X,Y,1,1);else{g.fillRect(X-1,Y,3,1);g.fillRect(X,Y-1,1,3)}break;
+  case 2:{const yy=Y-a*10;g.fillStyle=a<.3?'#fff3a0':a<.6?'#ffb020':'#e53935';const s=a<.5?3:2;g.fillRect(X,Math.round(yy),s,s);break}
+  case 3:g.fillStyle='#ffffff';g.fillRect(X+Math.round(Math.sin(t/200+p.r*6)*2),Math.round(Y+a*4),2,2);g.fillStyle='#bfe3f5';g.fillRect(X+Math.round(Math.sin(t/200+p.r*6)*2),Math.round(Y+a*4)+2,1,1);break;
+  case 4:g.fillStyle='hsl('+((p.t0/4)%360)+',90%,60%)';g.fillRect(X,Y,3,2);break;
+  case 5:{const yy=Math.round(Y-a*12);g.fillStyle='#bfe3f5';g.fillRect(X,yy,3,1);g.fillRect(X,yy+2,3,1);g.fillRect(X-1,yy+1,1,1);g.fillRect(X+3,yy+1,1,1);g.fillStyle='#ffffff';g.fillRect(X,yy,1,1);break}
+  case 6:{const yy=Math.round(Y-a*10);g.fillStyle=p.r<.5?'#6a2fd0':'#1d1d24';g.fillRect(X,yy+2,2,2);g.fillRect(X+1,yy-2,1,4);g.fillRect(X+2,yy-2,1,1);break}
+  case 7:{const yy=Math.round(Y-Math.sin(a*Math.PI)*6);g.fillStyle='#ffd23f';g.fillRect(X,yy,3,3);g.fillStyle='#a88a00';g.fillRect(X+1,yy+1,1,1);break}
+  case 8:g.fillStyle=['#d9822b','#b5531a','#e0b000'][p.r*3|0];g.fillRect(X+Math.round(Math.sin(t/150+p.r*9)*2),Math.round(Y+a*3),2,2);break;
+  case 9:g.fillStyle=p.r<.5?'#ffd23f':'#c49aff';g.fillRect(X,Y-Math.round(a*4),1,1);if(p.r>.7){g.fillRect(X-1,Y-Math.round(a*4),3,1)}break;
+  case 10:g.fillStyle=['#e53935','#2f80ed','#27ae60','#ffd23f','#ff6fd0'][p.r*5|0];g.fillRect(X,Math.round(Y+a*4),2,1);break;
+  case 11:{const yy=Math.round(Y-a*8);g.fillStyle='#ff5a8a';g.fillRect(X,yy,1,1);g.fillRect(X+2,yy,1,1);g.fillRect(X,yy+1,3,1);g.fillRect(X+1,yy+2,1,1);break}}
+ }g.globalAlpha=1}
+function drawHat(x,y,dir){if(!hatSel)return;const L=dir==='left',R=dir==='right',U=dir==='up',D=dir==='down';
+ const f=(i,j,w,h,c)=>{g.fillStyle=c;g.fillRect(L?x+10-i-w:x+i,y+j,w,h)};
+ switch(hatSel){
+  case 1:f(0,-1,10,3,'#e53935');f(1,-2,8,1,'#e53935');if(D)f(0,2,10,1,'#a32020');else if(!U)f(7,1,5,1,'#a32020');f(4,-2,2,1,'#ffffff');break;
+  case 2:if(U)break;if(D){f(1,3,3,2,'#111');f(6,3,3,2,'#111');f(4,3,2,1,'#111');f(1,3,1,1,'#7fb5ff');f(6,3,1,1,'#7fb5ff')}else{f(5,3,5,2,'#111');f(1,3,4,1,'#111');f(6,3,1,1,'#7fb5ff')}break;
+  case 3:f(0,-2,10,1,'#2b2b33');if(D||U){f(-1,1,2,4,'#e53935');f(9,1,2,4,'#e53935')}else f(3,1,3,4,'#e53935');break;
+  case 4:f(0,0,10,2,'#ffffff');f(1,-3,8,3,'#e53935');f(3,-5,5,2,'#e53935');f(7,-6,3,2,'#e53935');f(9,-7,2,2,'#ffffff');break;
+  case 5:f(1,-3,8,3,'#ffd23f');f(1,-5,1,2,'#ffd23f');f(4,-5,2,2,'#ffd23f');f(8,-5,1,2,'#ffd23f');f(4,-2,2,1,'#e53935');f(2,-2,1,1,'#2f80ed');f(7,-2,1,1,'#2f80ed');break;
+  case 6:g.fillStyle='#fff3a0';g.fillRect(x+1,y-6,8,1);g.fillRect(x,y-5,1,1);g.fillRect(x+9,y-5,1,1);g.fillRect(x+1,y-4,8,1);break;
+  case 7:f(-1,-2,12,2,'#1d1d24');f(1,0,8,2,'#2b2b33');f(9,-2,1,4,'#ffd23f');f(9,2,1,1,'#ffd23f');break;
+  case 8:f(1,-1,1,2,'#6b4423');f(0,-4,1,3,'#6b4423');f(1,-5,1,1,'#6b4423');f(-1,-3,1,1,'#6b4423');f(8,-1,1,2,'#6b4423');f(9,-4,1,3,'#6b4423');f(8,-5,1,1,'#6b4423');f(10,-3,1,1,'#6b4423');break;
+  case 9:f(3,-2,5,2,'#2f80ed');f(4,-4,3,2,'#e53935');f(5,-6,1,2,'#ffd23f');f(4,-7,3,1,'#ff6fd0');f(3,-2,1,1,'#ffd23f');f(6,-3,1,1,'#ffffff');break}}
 
 /* ---------- Dialog ---------- */
 let dq=[],dcb=null;
@@ -898,6 +1168,7 @@ function tryMove(d){
  const c=who(nx,ny);if(c){held=null;clearPad();return talk(c)}
  const t=M[ny][nx];const w=warpAt(nx,ny);if(w)return doWarp(w);
  if(t==='P'){held=null;clearPad();return say([CUR.signs[nx+','+ny]])}
+ if(t==='$'){held=null;clearPad();return openChest(nx,ny)}
  if(LOCKS[t]&&!LOCKS[t].open()){held=null;clearPad();return say(LOCKS[t].msg())}
  if(SOLID.has(t))return;
  P.moving=true;P.t0=performance.now();P.fx=P.x;P.fy=P.y;P.tx=nx;P.ty=ny;}
@@ -905,18 +1176,21 @@ function arrive(){P.x=P.tx;P.y=P.ty;P.moving=false;P.step++;
  const t=M[P.y][P.x];if(cool>0)cool--;
  if(checkSight())return;
  if(t==='H'){held=null;clearPad();SFX.heal();healAll();streak=0;hud();say([["Rotes Kreuz","Fertig! Dein ganzes Team ist wieder topfit."]])}
- else if(t===','&&cool===0&&Math.random()<.13)wild();
+ else if((t===','||t==='*')&&cool===0&&Math.random()<.13)wild();
  if(P.step%5===0)save();}
+function rewText(r){return r.hat?'Neues Accessoire: '+HATS[r.hat].name+'! Du kannst es unter „Erfolge“ anziehen.':'+'+r.coins+' Grammotaler!'}
+function giveRew(i){const r=REW[i];rewBits|=1<<i;if(r.coins)addCoins(Math.round(r.coins*(1+.5*ng)));SFX.levelup();hud();checkAch();save();return r.hat?rewText(r):'+'+Math.round(r.coins*(1+.5*ng))+' Grammotaler!'}
+function openChest(x,y){const i=rewAt(CUR.id,x,y);if(i<0||rewGot(i))return say(["Die Truhe ist leer."]);const txt=giveRew(i);renderMap();say([["Schatztruhe","Du öffnest die Truhe … "+txt]])}
 function talk(c){
  const face={up:'down',down:'up',left:'right',right:'left'};c.dir=face[P.dir];
- if(!c.foe)return say(c.lines().map(l=>[c.name,l]),c.action==='shop'?openShop:null);
+ if(!c.foe){const gi=c.gift;return say(c.lines().map(l=>[c.name,l]),c.action==='shop'?openShop:(gi!==undefined&&!rewGot(gi))?()=>{const txt=giveRew(gi);say([[c.name,'Das ist für dich! '+txt]])}:null)}
  if(c.beaten)return say(c.after.map(l=>[c.name,l]));
  if(c.req&&!c.req.every(isB)){const names=c.req.map(id=>ALL.find(t=>t.id===id).name);return say([[c.name,c.wait],"Noch zu besiegen: "+c.req.filter(id=>!isB(id)).map(id=>ALL.find(t=>t.id===id).name).join(', ')+" ("+c.req.filter(isB).length+"/"+c.req.length+")"])}
  say(c.lines.map(l=>[c.name,l]),()=>battle(mkFoe(c)));}
-function mkFoe(c){return {...FOES[c.foe],hp:c.hp,lv:c.lv,trainer:c,timer:c.timer||0,auto:c.auto||0,autoDmg:c.autoDmg||0,specials:c.specials||null,every:c.every||3}}
+function mkFoe(c){return {...FOES[c.foe],hp:ngHp(c.hp),lv:ng?c.lv.concat(c.lv.map(l=>Math.min(10,l+2))):c.lv,timerX:1,trainer:c,timer:c.timer||0,auto:c.auto||0,autoDmg:c.autoDmg||0,specials:c.specials||null,every:c.every||3}}
 function wild(){const z=CUR.zone(P.x,P.y);if(!z)return;
  held=null;clearPad();st='busy';const f=z.pool[Math.random()*z.pool.length|0];
- battle({...FOES[f],hp:z.hp,lv:z.lv,trainer:null,timer:0,auto:0,specials:null});}
+ battle({...FOES[f],hp:ngHp(z.hp),lv:ng?z.lv.concat(z.lv.map(l=>Math.min(9,l+1))):z.lv,trainer:null,timer:0,auto:0,specials:null});}
 
 /* ---------- Patrouillen ---------- */
 function resetPatrol(t){if(!t.patrol)return;t.x=t.patrol[0][0];t.y=t.patrol[0][1];t.fx=t.x;t.fy=t.y;t.pi=1;t.mv=false;t.next=0;t.alert=0}
@@ -938,15 +1212,15 @@ function updPatrols(now){
   t.fx=t.x;t.fy=t.y;t.x=nx;t.y=ny;t.mv=true;t.t0=now}}
 
 /* ---------- Erfahrung & Skills ---------- */
-function addXP(n){const msgs=[];if(lvl>=MAXLV)return msgs;xp+=Math.round(n);
+function addXP(n){const msgs=[];if(K('mentor')){snap();team.forEach((o,i)=>{if(i!==active)giveXP(o,n*.1*K('mentor'))})}if(lvl>=MAXLV)return msgs;xp+=Math.round(n);
  while(lvl<MAXLV&&xp>=need(lvl)){xp-=need(lvl);lvl++;sp++;msgs.push('Level up! '+mName()+' ist jetzt Level '+lvl+' · +1 Skillpunkt')}
  if(lvl>=MAXLV)xp=0;if(msgs.length)SFX.levelup();return msgs}
-function evoTarget(){return lvl>=10?2:lvl>=5?1:0}
+function evoTarget(l){l=l||lvl;return l>=28?4:l>=18?3:l>=10?2:l>=5?1:0}
 function renderSkills(){
  bigSprite($('skSpr'),mKey(),mKey(),false);
  $('skName').textContent=mName()+' · Lv '+lvl;
- const nx=stage===0?'Entwicklung zu '+mon.names[1]+' ab Level 5':stage===1?'Entwicklung zu '+mon.names[2]+' ab Level 10':'Höchste Entwicklungsstufe erreicht';
- $('skInfo').textContent='Typ '+mon.type+' · Fähigkeit: '+mon.perk+' · Attacke: '+mAtk()+' · Spezial: '+mSp()+' ('+mon.spDesc+') · '+hp+'/'+maxHp()+' LP · '+coins+' Taler · Bosse: '+bossCount()+'/5';
+ const nx=stage<4?'Entwicklung zu '+mon.names[stage+1]+' ab Level '+EVO[stage+1]:'Höchste Entwicklungsstufe erreicht';
+ $('skInfo').textContent='Typ '+mon.type+' · Fähigkeit: '+mon.perk+' · Attacke: '+mAtk()+' · Spezial: '+mSp()+' ('+mon.spDesc+') · '+hp+'/'+maxHp()+' LP · '+coins+' Taler · Bosse: '+bossCount()+'/'+TOTALBOSS;
  $('skXp').style.width=(lvl>=MAXLV?100:xp/need(lvl)*100)+'%';
  $('skNext').textContent=(lvl>=MAXLV?'Maximales Level':'XP '+xp+' / '+need(lvl))+' · '+nx;
  $('skPts').textContent=sp?('Du hast '+sp+' Skillpunkt'+(sp>1?'e':'')+'!'):'Keine Skillpunkte. Sammle Erfahrung in Kämpfen.';
@@ -965,6 +1239,8 @@ function closeOv(id){$(id).hidden=true;st=prevSt}
 $('skillBtn').onclick=()=>{SFX.blip();if(st==='map'){renderSkills();openOv('skills')}};
 $('skClose').onclick=()=>closeOv('skills');
 $('rulesBtn').onclick=()=>{SFX.blip();openOv('rules')};
+$('achBtn').onclick=()=>{SFX.blip();if(st==='map'&&mon){renderAch();openOv('achOv')}};
+$('achClose').onclick=()=>closeOv('achOv');
 $('rulesClose').onclick=()=>closeOv('rules');
 $('saveBtn').onclick=()=>{SFX.blip();if(st!=='map'||!mon)return;save();$('saveCode').textContent=makeCode();$('copyMsg').textContent='';openOv('saveOv')};
 $('saveClose').onclick=()=>closeOv('saveOv');
@@ -974,9 +1250,9 @@ function renderShop(){snap();$('shopCoins').textContent='Deine Grammotaler: '+co
  MONIDS.filter(id=>MONS[id].price).forEach(id=>{const m=MONS[id];const own=team.some(o=>o.id===id);const d=document.createElement('div');d.className='sitem';
   const c=document.createElement('canvas');bigSprite(c,id+'0',id+'0',false);d.append(c);
   const h=document.createElement('div');h.innerHTML='<b></b><span class="ty"></span>';h.querySelector('b').textContent=m.names[0];const ty=h.querySelector('.ty');ty.textContent=m.type;ty.style.background=m.col;d.append(h);
-  const sm=document.createElement('small');sm.textContent='Fähigkeit: '+m.perk+' · Spezial „'+m.sps[0]+'“: '+m.spDesc+' · Skillbaum: '+m.skills.map(k=>SKP[k].name).join(', ')+' · Entwickelt sich zu '+m.names[1]+' und '+m.names[2]+'.';d.append(sm);
+  const sm=document.createElement('small');sm.textContent='Fähigkeit: '+m.perk+' · Spezial „'+m.sps[0]+'“: '+m.spDesc+' · Skillbaum: '+m.skills.map(k=>SKP[k].name).join(', ')+' · Entwicklungen: '+m.names.slice(1).map((n,i)=>n+' (Lv '+EVO[i+1]+')').join(', ')+'.';d.append(sm);
   const b=document.createElement('button');b.textContent=own?'Im Team':m.price+' Taler';b.disabled=own||coins<m.price;
-  b.onclick=()=>{if(own||coins<m.price)return;coins-=m.price;team.push(newMonState(id));SFX.evolve();hud();save();renderShop();
+  b.onclick=()=>{if(own||coins<m.price)return;coins-=m.price;team.push(newMonState(id));SFX.evolve();checkAch();hud();save();renderShop();
    $('shopCoins').textContent='Super! '+m.names[0]+' gehört jetzt zu deinem Team. Wechsle unter „Team“, um es einzusetzen. Taler: '+coins};d.append(b);L.append(d)})}
 $('shopClose').onclick=()=>{$('shopOv').hidden=true;st='map'};
 let loadFrom='map';
@@ -992,12 +1268,12 @@ let B=null,bT=null;
 function battle(foe){
  st='busy';held=null;SFX.encounter();const t=foe.trainer;music(t&&t.boss?(t.boss>=3?'boss2':'boss'):'battle');const sc=$('screen');sc.classList.remove('flash');void sc.offsetWidth;sc.classList.add('flash');
  setTimeout(()=>{
-  B={...foe,cur:foe.hp,max:foe.hp,joker:K('joker'),hint:K('hint'),retry:K('retry'),charge:Math.min(chargeMax(),K('charge')),armed:false,turn:0,g:0,shield:0,q:null};st='battle';$('app').classList.add('inbattle');$('battle').hidden=false;
+  B={...foe,cur:foe.hp,max:foe.hp,barrier:K('frostshield'),err:false,sw:false,joker:K('joker'),hint:K('hint'),retry:K('retry'),charge:Math.min(chargeMax(),K('charge')),armed:false,turn:0,g:0,shield:0,q:null};st='battle';$('app').classList.add('inbattle');$('battle').hidden=false;
   $('arena').className='arena '+(t&&t.final?'final':t&&t.boss?'boss':CUR.arena(P.x,P.y));
   const fs=$('fSpr');bigSprite(fs,foe.art,foe.pal,false);fs.className=t&&t.boss?'big':'';drawMe();
   $('fName').textContent=foe.name;$('fInfo').textContent=t?'von '+t.name:'wildes Grammon';
   bars();
-  $('flee').hidden=!!t;$('qTopic').textContent=t?(t.final?'Finale!':t.boss?'Bosskampf '+t.boss+'/5':'Trainerkampf'):'Wildes Grammon';
+  $('flee').hidden=!!t;$('qTopic').textContent=(ng?'Spiel+ '+ng+' · ':'')+(t?(t.final?'Finale!':t.boss?'Bosskampf '+t.boss+'/'+TOTALBOSS:'Trainerkampf'):'Wildes Grammon');
   let intro=t?t.name+' schickt '+foe.name+' in den Kampf!':'Ein wildes '+foe.name+' springt aus dem Gras!';
   const notes=[];if(foe.auto)notes.push(foe.name+' greift alle '+foe.auto+' Sekunden von selbst an');if(foe.timer)notes.push('Countdown: '+foe.timer+' Sekunden pro Frage');if(foe.specials)notes.push('Spezialattacken möglich');
   $('qText').textContent=intro;$('timer').hidden=true;
@@ -1008,7 +1284,7 @@ function battle(foe){
 function drawMe(){const c=$('mSpr');bigSprite(c,mKey(),mKey(),true);c.className='s'+stage;$('mName').textContent=mName()}
 function bars(){if(!B)return;$('fHp').style.width=(B.cur/B.max*100)+'%';const p=Math.max(0,hp/maxHp()*100);$('mHp').style.width=p+'%';$('mHp').style.background=p>50?'#5be37d':p>25?'#ffd23f':'#ff5a5a';
  $('mXp').style.width=(lvl>=MAXLV?100:xp/need(lvl)*100)+'%';$('mInfo').textContent='Lv '+lvl+' · '+hp+'/'+maxHp()+' LP';
- const tags=[];if(B.shield)tags.push('Schild');if(B.konter)tags.push('Konter');if(B.haste)tags.push('Zeitraffer');if(B.fog)tags.push('Nebel');
+ const tags=[];if(B.barrier)$('mInfo').textContent+=' · Schild '+B.barrier;if(B.shield)tags.push('Schild');if(B.konter)tags.push('Konter');if(B.haste)tags.push('Zeitraffer');if(B.fog)tags.push('Nebel');
  $('fStat').innerHTML=tags.map(x=>'<i>'+x+'</i>').join('');hud()}
 const focusMul=()=>1+.15*K('focus');
 function timerUI(){const box=$('timer');if(!B||!B.q||B.lock||(!B.timer&&!B.auto)){box.hidden=true;return}box.hidden=false;
@@ -1019,11 +1295,11 @@ function btick(){if(!B||st!=='battle'||B.lock||!B.q||B.frozen)return;const sp2=B
  if(B.auto){B.g+=.1*sp2;if(B.g>=B.autoT){B.g=0;bossAuto()}}
  timerUI()}
 function toast(msg){const b=$('toastBox');b.innerHTML='';const d=document.createElement('div');d.className='toast';d.textContent=msg;b.append(d)}
-function bossAuto(){let dmg=Math.max(5,Math.round(B.autoDmg*CUR.dmg)-2*K('armor')-(mon.id==='pixel'?5:0));
- if(B.barrier){B.barrier=0;bars();toast('Steinmauer blockt den Angriff!');return}
+function bossAuto(){let dmg=Math.max(5,Math.round(B.autoDmg*CUR.dmg*ngDmg())-2*K('armor')-(mon.id==='pixel'?5:0));
+ if(B.barrier){B.barrier--;bars();toast('Schild blockt den Angriff!');return}
  if(Math.random()<dodgeP()){toast(mName()+' weicht aus!');return}
  if(Math.random()<.12*K('thorns')&&B.cur>1){B.cur--;setTimeout(()=>anim($('fSpr'),'hit'),200);toast('Stachelhaut kontert! Treffer!')}
- hp=Math.max(0,hp-dmg);
+ hp=Math.max(0,hp-dmg);B.err=true;if(hp<=0&&K('secondwind')&&!B.sw){B.sw=true;hp=1+Math.round(maxHp()*.1*K('secondwind'));setTimeout(()=>toast('Zähigkeit! '+mName()+' hält durch!'),700)}
  anim($('fSpr'),'lungeL');setTimeout(()=>{anim($('mSpr'),'hit');SFX.hurt()},200);if(!$('toastBox').firstChild||!/kontert/.test($('toastBox').textContent))toast(B.name+' greift an! −'+dmg+' LP');setTimeout(bars,250);
  if(hp<=0){B.lock=true;$('timer').hidden=true;$('skbar').innerHTML='';[...$('opts').children].forEach(b=>b.disabled=true);setTimeout(lose,900)}}
 function skillBar(){const bar=$('skbar');bar.innerHTML='';if(!B||B.lock||!B.q)return;
@@ -1042,8 +1318,8 @@ function useHint(){if(!B||B.lock||!B.hint||B.hinted)return;B.hint--;B.hinted=tru
 const gapify=(s,fill)=>{let i=0;const parts=fill?fill.split(' … '):null;return s.replace(/___/g,()=>parts?'<span class="gap okw">'+parts[Math.min(i++,parts.length-1)]+'</span>':'<span class="gap">&nbsp;</span>')};
 function ask(){
  SFX.blip();const {lv,q}=pickQ(B.lv);B.q=q;B.qlv=lv;B.lock=false;B.counted=false;B.retried=false;B.jokered=false;B.hinted=false;
- if(B.timer){B.limit=B.timer*focusMul()*(mon.id==='blitz'?1.2:1);B.left=B.limit}
- if(B.auto){B.autoT=B.auto*focusMul()*(1+.12*K('freeze'))*(mon.id==='frost'?1.25:1)}
+ if(B.timer){B.limit=B.timer*focusMul()*(mon.id==='blitz'?1.2:1)*(mon.id==='schnee'?1.1:1)*ngTime();B.left=B.limit}
+ if(B.auto){B.autoT=B.auto*focusMul()*(1+.12*K('freeze'))*(mon.id==='frost'?1.25:1)*(mon.id==='schnee'?1.2:1)*ngAuto()}
  $('qTopic').textContent=TOPIC[lv];
  $('qText').innerHTML=gapify(q[0]);
  const opts=shuffle(q[1].map((t,i)=>({t,ok:i===q[2]})));
@@ -1063,9 +1339,9 @@ function answer(btn,o,timeout){
  const ans=B.q[1][B.q[2]];if(B.q[0].includes('___'))$('qText').innerHTML=gapify(B.q[0],ans);
  let html,lv=[];
  if(o.ok){
-  if(B.retried)streak=0;else{right++;streak++}
+  if(B.retried)streak=0;else{right++;streak++;bestStreak=Math.max(bestStreak,streak)}
   const pts=B.retried?5:10+Math.min(streak-1,4)*5+(mon.id==='fire'?5:0)+4*K('hunter');score+=pts;
-  const gain=B.retried?1:2+K('greed')+(mon.id==='glitzer'?1:0);coins+=gain;
+  const gain=Math.round((B.retried?1:2+K('greed')+(mon.id==='glitzer'?1:0)+(mon.id==='rentier'?2:0))*(1+.5*ng));addCoins(gain);
   let dmg=1,extra='',xpx=1;const crit=Math.random()<.15*K('crit');if(crit)dmg=2;const cm=crit?2:1;
   if(B.armed){B.armed=false;B.charge=0;SFX.special();const eff=B.konter||B.haste||B.fog||B.shield;let ex='';
    switch(mon.id){
@@ -1074,22 +1350,28 @@ function answer(btn,o,timeout){
     case 'grass':dmg=2*cm;B.konter=false;B.haste=false;B.g=0;ex=' Alle Boss-Effekte sind gestoppt.';break;
     case 'blitz':dmg=2*cm;B.g=0;B.haste=false;B.charge=1;ex=' Der Boss-Angriff ist zurückgesetzt.';break;
     case 'frost':dmg=2*cm;B.freezeNext=true;ex=' Countdown und Boss-Angriff frieren bei der nächsten Frage ein.';break;
-    case 'stein':dmg=2*cm;B.barrier=1;ex=' Eine Steinmauer schützt dich vor dem nächsten Schaden.';break;
+    case 'stein':dmg=2*cm;B.barrier=(B.barrier||0)+1;ex=' Eine Steinmauer schützt dich vor dem nächsten Schaden.';break;
     case 'schattix':dmg=(eff?3:2)*cm;B.konter=false;ex=eff?' Der aktive Effekt verstärkt den Schatten!':'';break;
     case 'melodino':{dmg=2*cm;const h=Math.round(maxHp()*.15);hp=Math.min(maxHp(),hp+h);xpx=2;ex=' Du heilst '+h+' LP und bekommst doppelte Erfahrung.';break}
-    case 'glitzer':dmg=2*cm;coins+=10;B.autoJoker=true;ex=' +10 Taler! Bei der nächsten Frage verschwinden zwei falsche Antworten.';break}
+    case 'glitzer':dmg=2*cm;addCoins(10);B.autoJoker=true;ex=' +10 Taler! Bei der nächsten Frage verschwinden zwei falsche Antworten.';break;
+    case 'pferd':dmg=2*cm;B.giveCharge=1;ex=' Doppeltritt! 1 Ladepunkt kommt sofort zurück.';break;
+    case 'kicker':dmg=(streak>=3?3:2)*cm;ex=streak>=3?' Hattrick! Dreifacher Schaden!':'';break;
+    case 'schnee':dmg=2*cm;B.barrier=(B.barrier||0)+1;B.freezeNext=true;ex=' Ein Frostschild schützt dich, die nächste Frage ist eingefroren.';break;
+    case 'rentier':{dmg=2*cm;const r=Math.random();if(r<.34){const h=Math.round(maxHp()*.3);hp=Math.min(maxHp(),hp+h);ex=' Geschenk: '+h+' LP Heilung!'}else if(r<.67){addCoins(25);ex=' Geschenk: 25 Taler!'}else{B.giveCharge=chargeMax();ex=' Geschenk: volle Spezialladung!'}break}}
    B.shield=0;extra=mSp()+' trifft mit voller Wucht!'+ex}
   else if(B.shield){if(Math.random()<.25*K('pierce')){B.shield=0;extra='Durchschlag! Der Schild bricht.'}else{dmg=0;B.shield=0;extra='Der Schutzschild blockt den Treffer!'}}
   if(!B.retried&&!extra.startsWith(mSp()))B.charge=Math.min(chargeMax(),B.charge+1);
+  if(B.giveCharge){B.charge=B.giveCharge;B.giveCharge=0}
+  if(dmg&&!extra.startsWith(mSp())){if(Math.random()<.1*K('doublehit')){dmg++;extra+=(extra?' ':'')+'Doppelschlag!'}if(streak>=3&&Math.random()<.15*K('combo')){dmg++;extra+=(extra?' ':'')+'Kombo!'}if(mon.id==='kicker'&&streak>=3&&Math.random()<.3){dmg++;extra+=(extra?' ':'')+'Teamgeist!'}}
   if(K('regen')){const r=4*K('regen');hp=Math.min(maxHp(),hp+r)}
   B.cur=Math.max(0,B.cur-dmg);
-  lv=addXP((B.retried?4:10+2*Math.min(streak,5))*CUR.xp*xpMul()*xpx);
+  lv=addXP((B.retried?4:10+2*Math.min(streak,5))*CUR.xp*xpMul()*xpx);checkAch();
   SFX.correct();anim($('mSpr'),'lungeR');if(dmg)setTimeout(()=>{anim($('fSpr'),'hit');SFX.hit()},300);
   html='<div class="fb ok"><strong>'+(crit&&dmg?'Volltreffer! ':'Richtig! ')+mName()+' setzt '+mAtk()+' ein. +'+pts+' Punkte'+(streak>1?' (Serie '+streak+')':'')+'</strong>'+(extra?'<b>'+extra+'</b><br>':'')+'+'+gain+' Taler · '+B.q[3]+'</div>';}
  else{if(btn)btn.classList.add('wrong');streak=0;B.charge=0;B.armed=false;
-  let dmg=Math.max(6,Math.round((mon.id==='water'?18:25)*CUR.dmg)-4*K('armor')-(mon.id==='pixel'?5:0));const k=B.konter;if(k)dmg*=2;let blk='';
-  if(B.barrier){B.barrier=0;dmg=0;blk='Die Steinmauer blockt den Schaden! '}else if(Math.random()<dodgeP()){dmg=0;blk=mName()+' weicht aus! '}
-  hp=Math.max(0,hp-dmg);
+  B.err=true;let dmg=Math.max(6,Math.round((mon.id==='water'?18:25)*CUR.dmg*ngDmg())-4*K('armor')-(mon.id==='pixel'?5:0));const k=B.konter;if(k)dmg*=2;let blk='';
+  if(B.barrier){B.barrier--;dmg=0;blk='Ein Schild blockt den Schaden! '}else if(Math.random()<dodgeP()){dmg=0;blk=mName()+' weicht aus! '}
+  hp=Math.max(0,hp-dmg);if(hp<=0&&K('secondwind')&&!B.sw){B.sw=true;hp=1+Math.round(maxHp()*.1*K('secondwind'));blk+='Zähigkeit! '+mName()+' hält durch! '}
   SFX.wrong();anim($('fSpr'),'lungeL');setTimeout(()=>{anim($('mSpr'),'hit');SFX.hurt()},420);
   html='<div class="fb no"><strong>'+(timeout?'Zeit abgelaufen! ':'Leider falsch. ')+(k&&dmg?'Konter! ':'')+blk+'Richtig ist: '+ans+' (−'+dmg+' LP)</strong>'+B.q[3]+'</div>';}
  B.konter=false;B.haste=false;B.fog=false;B.frozen=false;if(B.freezeNext){B.freezeNext=false;B.frozen=true}
@@ -1107,11 +1389,14 @@ function foeSpecial(){const k=B.specials[Math.random()*B.specials.length|0];cons
 function foeSpecialAlt(){const alt=B.specials.filter(k=>k!=='heal');if(!alt.length)return ask();B.specials=alt.concat(['heal']);const save2=B.specials;B.specials=alt;foeSpecial();B.specials=save2}
 function win(){
  const t=B.trainer,boss=t&&t.boss;clearInterval(bT);if(!(t&&t.final))SFX.win();
- const bonus=Math.round((t?(boss?100+50*boss:60):20)*CUR.xp);score+=bonus;
- const lvm=addXP((t?(boss?100+30*boss:45):15)*CUR.xp*xpMul());const cw=Math.round((t?(boss?50*boss:15):5)*CUR.xp);coins+=cw;
+ wins++;const bonus=Math.round((t?(boss?100+50*boss:60):20)*CUR.xp*ngXp());score+=bonus;
+ const lvm=addXP((t?(boss?100+30*boss:45):15)*CUR.xp*xpMul());const cw=Math.round((t?(boss?50*boss:15):5)*CUR.xp*ngXp());addCoins(cw);
+ let giftMsg='';if(Math.random()<.2*K('gift')){if(Math.random()<.5){addCoins(20);giftMsg=' Bescherung: +20 Taler!'}else{hp=maxHp();giftMsg=' Bescherung: volle Heilung!'}}
+ if(boss&&!B.err)unlockAch('perfect');
  if(mon.id==='grass')hp=Math.min(maxHp(),hp+20);
  let msg=B.name+' ist besiegt! +'+bonus+' Bonuspunkte und +'+cw+' Grammotaler.';
- if(t&&!t.beaten){t.beaten=true;if(!boss)msg+=' Du erhältst ein Abzeichen ('+badges()+'/'+TOTALB+').';else msg+=' Boss '+boss+' von 5 besiegt!';renderMap()}
+ if(t&&!t.beaten){t.beaten=true;if(!boss)msg+=' Du erhältst ein Abzeichen ('+badges()+'/'+TOTALB+').';else msg+=' Boss '+boss+' von '+TOTALBOSS+' besiegt!';renderMap()}
+ msg+=giftMsg;checkAch();
  if(mon.id==='grass')msg+=' '+mName()+' heilt sich.';
  $('qTopic').textContent='Sieg!';$('flee').hidden=true;$('timer').hidden=true;
  $('qText').textContent=msg;$('opts').innerHTML='';$('skbar').innerHTML='';bars();
@@ -1133,10 +1418,15 @@ function lose(){clearInterval(bT);if(!B)return;B.lock=true;
 function endBattle(cb){clearInterval(bT);snap();if(st!=='end')music(CUR.music);$('battle').hidden=true;$('app').classList.remove('inbattle');B=null;cool=4;st='map';hud();requestAnimationFrame(()=>{resize();cb&&cb()})}
 $('flee').onclick=()=>{if(B&&!B.trainer&&!B.lock)endBattle(()=>say(["Du bist entkommen."]))};
 
-function finish(){st='end';champion=true;SFX.fanfare();setTimeout(()=>{if(st==='end')music('title')},2600);try{if(score>best){best=score;localStorage.setItem('grammon-best',best)}}catch(e){}save();
+function finish(){st='end';champion=true;checkAch();$('endTxt').innerHTML='Du hast Professor Polaris und den Polar-Grammatikon im Eispalast besiegt und bist der <b style="color:#fff">wahre Simple-Present-Champion</b>!'+(ng?' Spiel+ Stufe '+ng+' geschafft!':'');$('ngBtn').textContent='Spiel+ '+(ng+1)+' starten';SFX.fanfare();setTimeout(()=>{if(st==='end')music('title')},2600);try{if(score>best){best=score;localStorage.setItem('grammon-best',best)}}catch(e){}save();
  $('eScore').textContent=score;$('eAcc').textContent=(total?Math.round(right/total*100):0)+' %';$('eRight').textContent=right+' / '+total;$('eLv').textContent=lvl;$('eBest').textContent=Math.max(best,score);$('end').hidden=false}
+function startNG(){ng++;ngClears++;ALL.forEach(t=>t.beaten=false);REW.forEach((r,i)=>{if(r.map)rewBits&=~(1<<i)});makeCharsKeep();
+ healAll();setMap('school');P.x=6;P.y=15;P.dir='up';P.moving=false;st='map';$('end').hidden=true;music(CUR.music);checkAch();hud();save();
+ say([['Hausmeister Herr Kloppe','Willkommen zu Spiel+ '+ng+'! Alle Trainer und Bosse sind zurück, und sie haben trainiert.'],['Hausmeister Herr Kloppe','Die Gegner haben mehr Lebenspunkte, machen mehr Schaden und haben kürzere Countdowns. Sie passen sich an dein Level an.'],['Hausmeister Herr Kloppe','Dafür gibt es mehr Punkte, Erfahrung und Taler. Auch die Schatztruhen sind wieder gefüllt. Viel Erfolg!']])}
+function makeCharsKeep(){for(const id of MAPORDER){const m=MAPS[id];m.trainers.forEach(t=>{resetPatrol(t);t.dir=t.patrol?'right':'down'})}renderMap()}
+$('ngBtn').onclick=()=>{SFX.select();startNG()};
 $('keep').onclick=()=>{$('end').hidden=true;st='map';say(["Du kannst weiter trainieren und deinen Punktestand verbessern. Denk an „Speichern“!"])};
-function resetGame(){team=[];active=0;coins=0;mon=null;score=0;streak=0;right=0;total=0;hp=100;cool=0;stage=0;lvl=1;xp=0;sp=0;champion=false;resetSk();makeChars();setMap('school');P.x=6;P.y=15;P.dir='up';P.moving=false}
+function resetGame(){ng=0;ngClears=0;wins=0;bestStreak=0;coinsEarned=0;achBits=0;trailSel=0;hatSel=0;rewBits=0;achQ=[];TR.length=0;team=[];active=0;coins=0;mon=null;score=0;streak=0;right=0;total=0;hp=100;cool=0;stage=0;lvl=1;xp=0;sp=0;champion=false;resetSk();makeChars();setMap('school');P.x=6;P.y=15;P.dir='up';P.moving=false}
 $('again').onclick=()=>{try{localStorage.removeItem(SAVE)}catch(e){}resetGame();$('end').hidden=true;showStart();hud()};
 
 /* ---------- 8-Bit-Sound ---------- */
@@ -1173,6 +1463,11 @@ fest:{bpm:140,ch:[
  {w:'p12',v:.03,n:tok(arp(['G4 B4 D5','G4 B4 D5','C5 E5 G5','D5 F#5 A5','E4 G4 B4','C5 E5 G5','D5 F#5 A5','G4 B4 D5']))},
  {w:'triangle',v:.22,n:tok(bassl(['G2','G2','C3','D3','E2','C3','D3','G2']))},
  {w:'drum',n:tok("k . h . s . h k k . h . s . h h")}]},
+winter:{bpm:120,ch:[
+ {w:'p25',v:.07,n:tok("E5 . G5 . A5 . G5 . E5 . D5 . C5 . . . D5 . E5 . G5 . E5 . D5 . . . . . E5 . G5 . A5 . C6 . B5 . A5 . G5 . . . A5 . G5 . E5 . D5 . C5 . . . . .")},
+ {w:'p12',v:.03,n:tok(arp(['C4 E4 G4','A3 C4 E4','F3 A3 C4','G3 B3 D4','C4 E4 G4','F3 A3 C4','G3 B3 D4','C4 E4 G4']))},
+ {w:'triangle',v:.2,n:tok(bassl(['C3','A2','F2','G2','C3','F2','G2','C3']))},
+ {w:'drum',n:tok("k . . h s . . h k . . h s . h .")}]},
 battle:{bpm:168,ch:[
  {w:'p25',v:.075,n:tok("A4 . A4 C5 . A4 E5 . D5 . C5 . B4 . C5 D5 E5 . E5 G5 . E5 A5 . G5 . F5 . E5 . D5 . F5 . F5 A5 . F5 C6 . B5 . A5 . G5 . F5 E5 E5 . . . G#5 . B5 . E6 . D6 . B5 . G#5 .")},
  {w:'p12',v:.03,n:tok(arp(['A3 C4 E4','A3 C4 E4','C4 E4 G4','C4 E4 G4','F3 A3 C4','F3 A3 C4','E3 G#3 B3','E3 G#3 B3']))},
@@ -1233,13 +1528,13 @@ fsUI();
  const c=document.createElement('canvas');bigSprite(c,id+'0',id+'0',false);
  b.append(c);b.insertAdjacentHTML('beforeend','<b>'+m.names[0]+'</b><span class="ty" style="background:'+m.col+'">'+m.type+'</span><small>'+m.perk+'</small>');
  b.onclick=()=>{goFS();SFX.select();music('title');resetGame();team=[newMonState(id)];active=0;mon=null;useMon(0);$('start').hidden=true;hud();save();
-  say([['Hausmeister Herr Kloppe','Willkommen auf dem Schulgelände! Du hast dich für '+m.names[0]+' entschieden.'],['Hausmeister Herr Kloppe','Vor dir liegen vier Gebiete und fünf Bosse: Schulhof, Neubau & Sporthalle, das Sunny Lake Festival und der Backstage-Bereich.'],['Hausmeister Herr Kloppe','Besiege zuerst Jonas, Mia, Lea und Bruno. Dann wartet im Lehrerzimmer der erste Boss.'],['Hausmeister Herr Kloppe','Lerne Skills mit „Skills“ und denk an „Speichern“: Dort bekommst du einen Code für deinen Spielstand!']])};
+  say([['Hausmeister Herr Kloppe','Willkommen auf dem Schulgelände! Du hast dich für '+m.names[0]+' entschieden.'],['Hausmeister Herr Kloppe','Vor dir liegen sechs Gebiete und acht Bosse: Schulhof, Neubau & Sporthalle, das Sunny Lake Festival, Backstage, das Grammon-Stadion und das Winterdorf.'],['Hausmeister Herr Kloppe','Besiege zuerst Jonas, Mia, Lea und Bruno. Dann wartet im Lehrerzimmer der erste Boss.'],['Hausmeister Herr Kloppe','Lerne Skills mit „Skills“ und denk an „Speichern“: Dort bekommst du einen Code für deinen Spielstand!']])};
  $('cards').append(b)});
 function showStart(){st='start';$('start').hidden=false;const s=loadLocal();const cb=$('contBtn');
- if(s){cb.hidden=false;cb.innerHTML='Weiterspielen<small></small>';const nb=s[7].toString(2).split('').reverse();const nB=ALL.filter((t,i)=>nb[i]==='1'&&!t.boss).length,nBo=ALL.filter((t,i)=>nb[i]==='1'&&t.boss).length;const ab=s.slice(12+7*Math.min(s[2],s[11]-1));
-  cb.querySelector('small').textContent=MONS[MONIDS[ab[0]]].names[Math.min(2,ab[1])]+' · Level '+ab[2]+' · Team: '+s[11]+' · '+nB+'/'+TOTALB+' Abzeichen · '+nBo+'/5 Bosse · '+s[3]+' Punkte';$('newHead').textContent='Oder neues Spiel: Wähle dein Grammon'}
+ if(s){cb.hidden=false;cb.innerHTML='Weiterspielen<small></small>';const nb=s[7].toString(2).split('').reverse();const nB=ALL.filter((t,i)=>nb[i]==='1'&&!t.boss).length,nBo=ALL.filter((t,i)=>nb[i]==='1'&&t.boss).length;const ab=s.slice(HDR(s[0])+7*Math.min(s[2],s[11]-1));
+  cb.querySelector('small').textContent=MONS[MONIDS[ab[0]]].names[Math.min(4,ab[1])]+' · Level '+ab[2]+' · Team: '+s[11]+' · '+nB+'/'+TOTALB+' Abzeichen · '+nBo+'/'+TOTALBOSS+' Bosse · '+s[3]+' Punkte'+(s[0]===5&&s[12]?' · Spiel+ '+s[12]:'');$('newHead').textContent='Oder neues Spiel: Wähle dein Grammon'}
  else{cb.hidden=true;$('newHead').textContent='Wähle dein Grammon'}}
-$('contBtn').onclick=()=>{goFS();const s=loadLocal();if(!s)return;SFX.select();applyArr(s);music(CUR.music);$('start').hidden=true;st='map';hud();say(["Willkommen zurück! "+mName()+" freut sich, dich zu sehen. Ort: "+CUR.name+"."])};
+$('contBtn').onclick=()=>{goFS();const s=loadLocal();if(!s)return;SFX.select();applyArr(s);music(CUR.music);$('start').hidden=true;st='map';hud();checkAch();say(["Willkommen zurück! "+mName()+" freut sich, dich zu sehen. Ort: "+CUR.name+"."])};
 
 /* ---------- Eingabe ---------- */
 const padBtns=[...document.querySelectorAll('.dpad button')];
@@ -1269,19 +1564,20 @@ function loop(t){
  if(st==='map'&&!P.moving&&held)tryMove(held);
  updPatrols(t);
  let px=P.x,py=P.y,frame=0;
- if(P.moving){const k=Math.min(1,(t-P.t0)/DUR);px=P.fx+(P.tx-P.fx)*k;py=P.fy+(P.ty-P.fy)*k;frame=k<.5?(P.step%2?1:2):0;if(k>=1)arrive()}
+ if(P.moving){const k=Math.min(1,(t-P.t0)/(mon&&mon.id==='pferd'?DUR*.55:DUR));px=P.fx+(P.tx-P.fx)*k;py=P.fy+(P.ty-P.fy)*k;frame=k<.5?(P.step%2?1:2):0;if(k>=1)arrive()}
  const vw=cv.width/scale,vh=cv.height/scale;
  let cx=px*T+8-vw/2,cy=py*T+8-vh/2;
  cx=vw>MW*T?(MW*T-vw)/2:Math.max(0,Math.min(MW*T-vw,cx));cy=vh>MH*T?(MH*T-vh)/2:Math.max(0,Math.min(MH*T-vh,cy));
  g.setTransform(1,0,0,1,0,0);g.fillStyle='#1a1c2a';g.fillRect(0,0,cv.width,cv.height);g.imageSmoothingEnabled=false;
  g.setTransform(scale,0,0,scale,Math.round(-cx*scale),Math.round(-cy*scale));
  g.drawImage(mapC,0,0);
+ if(P.moving)trailSpawn(t,px*T,py*T);trailDraw(t);
  const list=[];
  for(const c of CUR.trainers){let x=c.x,y=c.y,fr=0;if(c.mv){const k=Math.min(1,(t-c.t0)/PDUR);x=c.fx+(c.x-c.fx)*k;y=c.fy+(c.y-c.fy)*k;fr=k<.5?((c.x+c.y)%2?1:2):0}list.push({c,x,y,fr})}
  for(const n of CUR.npcs)list.push({c:n,x:n.x,y:n.y,fr:0});
  list.push({p:1,x:px,y:py,fr:frame});list.sort((a,b)=>a.y-b.y);
  for(const o of list){
-  if(o.p){person(PEOPLE.player,Math.round(px*T),Math.round(py*T)-2,P.dir,frame);continue}
+  if(o.p){const X=Math.round(px*T),Y=Math.round(py*T)-2;person(PEOPLE.player,X,Y,P.dir,frame);drawHat(X+3,Y+(frame?0:1),P.dir);continue}
   const c=o.c,X=Math.round(o.x*T),Y=Math.round(o.y*T);person(PEOPLE[c.id]||PEOPLE.emma,X,Y-2,c.dir,o.fr);
   if(c.foe&&!c.beaten&&!(c.req&&!c.req.every(isB))){const by=Y-12+Math.round(Math.sin(t/220)*1.5);g.fillStyle=c.boss?'#ffd23f':'#ffffff';g.fillRect(X+5,by,6,8);g.fillStyle='#1b1b22';g.fillRect(X+7,by+1,2,4);g.fillRect(X+7,by+6,2,1)}
   if(c.alert){g.fillStyle='#e53935';g.fillRect(X+3,Y-20,10,12);g.fillStyle='#ffffff';g.fillRect(X+7,Y-18,2,6);g.fillRect(X+7,Y-11,2,2)}
