@@ -163,6 +163,11 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .achb{position:absolute;left:50%;top:8px;transform:translateX(-50%);z-index:9;background:#1d1d24;color:#fff;border:3px solid var(--acc);border-radius:12px;padding:8px 12px;font-size:14px;max-width:92%;box-shadow:0 4px 0 #0c0d16;text-align:center;animation:achIn .35s ease-out}
 .achb b{display:block;font-family:'Pixelify Sans';color:var(--acc);font-size:16px}
 @keyframes achIn{from{transform:translate(-50%,-30px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+.patch{display:grid;gap:8px;max-width:30em;margin:8px auto 0;text-align:left}
+.patch div{background:rgba(255,255,255,.08);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.4;color:#e6e8f8}
+.patch b{display:block;font-family:'Pixelify Sans';font-size:17px;color:var(--acc);margin-bottom:2px}
+.patch canvas{width:36px;height:36px;image-rendering:pixelated;vertical-align:middle;margin-right:4px}
+.vtag{display:inline-block;background:var(--acc);color:var(--dark);font-family:'Pixelify Sans';font-size:14px;border-radius:20px;padding:2px 12px;margin-top:4px}
 .achlist{display:grid;gap:6px;max-width:30em;margin:0 auto;text-align:left}
 .ach{display:grid;grid-template-columns:34px minmax(0,1fr);gap:2px 10px;align-items:center;background:rgba(255,255,255,.06);border-radius:12px;padding:8px 10px;opacity:.55}
 .ach.on{opacity:1;background:rgba(255,210,63,.16)}
@@ -229,6 +234,7 @@ textarea.codebox{min-height:96px;resize:none;color:#fff;-webkit-user-select:text
       <p style="font-family:'Pixelify Sans';font-size:18px;color:#fff">Simple Present Edition</p><p style="font-size:13px">Mit Ton spielen: Handy nicht auf lautlos stellen.</p><p class="fshint" id="fsHint">Tippe einmal auf den Bildschirm – dann startet das Vollbild.</p>
       <button class="cont" id="contBtn" hidden></button>
       <button class="cont alt" id="codeStart">Mit Speichercode laden</button>
+      <button class="cont alt" id="patchBtn">Neu in Version 5: Patch Notes</button>
       <h2 id="newHead">Wähle dein Grammon</h2>
       <div class="cards" id="cards"></div>
       <ul class="howto">
@@ -239,6 +245,23 @@ textarea.codebox{min-height:96px;resize:none;color:#fff;-webkit-user-select:text
         <li>6 Gebiete, 8 Bosse: Schulhof, Neubau & Sporthalle, Sunny Lake Festival, Backstage, Grammon-Stadion und Winterdorf. Danach wartet „Spiel+“ mit stärkeren Gegnern.</li><li>Unter „Erfolge“ schaltest du Fußspuren und Hüte für deine Spielfigur frei, z. B. flammende Fußspuren.</li><li>Neben dem Simple Present lernst du Wortschatz zu „special days and holidays“.</li><li>Sammle Grammotaler und hol dir im Grammon-Zentrum auf dem Schulhof bis zu 7 weitere Grammon, jedes mit eigenen Fähigkeiten und Skills.</li>
         <li>„Speichern“ gibt dir einen Code. Mit „Laden“ geht es später weiter, auch auf einem anderen Gerät.</li>
       </ul>
+    </div>
+    <div class="ov" id="patchOv" hidden>
+      <h1 style="font-size:32px">Patch Notes</h1>
+      <span class="vtag">Version 5 · Winter-Update</span>
+      <p>Grammon ist größer geworden! Das ist neu:</p>
+      <div class="patch">
+        <div><b>🌟 Neue Entwicklungsstufen</b>Jedes Grammon entwickelt sich jetzt fünfmal: bei Level 5, 10, 18 und 28. Die letzte Stufe leuchtet golden. Das Höchstlevel ist jetzt 50.</div>
+        <div><b>🐴⚽⛄🦌 Vier neue Grammon</b><span id="patchMons"></span>Im Grammon-Zentrum warten Kickix (Fußball: Hattrick bei Serien), Hufi (Pferd: du läufst doppelt so schnell), Flöckchen (Schneemann: Frostschilde und langsamere Bosse) und Rudi (Rentier: Geschenke und extra Taler).</div>
+        <div><b>⚔️ Sechs neue Skills</b>Doppelschlag, Kombo, Frostschild, Zähigkeit, Bescherung und Mentor. Jeder Skillbaum hat jetzt 8 Skills.</div>
+        <div><b>🏟️ Neues Gebiet: Grammon-Stadion</b>Hinter dem Osttor des Festivals (nach Mister G.). Sechs Sportler, Coach Victoria als Boss und Fragen zu Sport & Freizeit.</div>
+        <div><b>❄️ Neues Gebiet: Winterdorf Frostheim</b>Weihnachtsmarkt, Eisbahn und Eispalast. Schneekönigin Frostine und der neue Endboss Professor Polaris warten auf dich. Fragen zu Winter & Weihnachten.</div>
+        <div><b>🎁 Truhen & Geschenke</b>In den Gebieten stehen Schatztruhen. Manche Figuren haben ein Geschenk für dich, zum Beispiel Oma Ilse am Lagerfeuer.</div>
+        <div><b>🏆 Erfolge & Style</b>Neuer Button „Erfolge“: 19 Erfolge bringen Taler, Fußspuren (z. B. flammende Fußspuren, Schneeflocken, Regenbogen) und Hüte (z. B. Krone, Weihnachtsmütze, Rentiergeweih) für deine Spielfigur.</div>
+        <div><b>🔁 Spiel+</b>Nach dem Endboss kannst du nochmal spielen. Die Gegner sind stärker und an dein Level angepasst. Team, Taler und Erfolge bleiben, dafür gibt es mehr Belohnungen.</div>
+        <div><b>💾 Speichern</b>Deine alten Speichercodes funktionieren weiter. Neue Codes speichern auch Erfolge, Accessoires und Spiel+.</div>
+      </div>
+      <button class="go" id="patchClose" style="max-width:20em;margin:14px auto 0">Los geht's!</button>
     </div>
     <div class="ov" id="skills" hidden>
       <h1 style="font-size:28px">Team & Skills</h1><p style="font-size:14px">Tippe ein Grammon an, um es ins Team-Feld zu schicken. Jedes Grammon hat einen eigenen Skillbaum.</p><div class="team" id="teamRow"></div>
@@ -1583,6 +1606,11 @@ function loop(t){
   if(c.alert){g.fillStyle='#e53935';g.fillRect(X+3,Y-20,10,12);g.fillStyle='#ffffff';g.fillRect(X+7,Y-18,2,6);g.fillRect(X+7,Y-11,2,2)}
  }
  requestAnimationFrame(loop);}
+const PATCH='5';
+function openPatch(){const box=$('patchMons');if(box&&!box.childElementCount){['pferd','kicker','schnee','rentier'].forEach(id=>{const c=document.createElement('canvas');bigSprite(c,id+'0',id+'0',false);box.append(c)});box.append(document.createElement('br'))}$('patchOv').hidden=false;$('patchOv').scrollTop=0}
+$('patchBtn').onclick=()=>{SFX.select();openPatch()};
+$('patchClose').onclick=()=>{SFX.select();$('patchOv').hidden=true;try{localStorage.setItem('grammon-patch',PATCH)}catch(e){}};
 setMap('school');resize();hud();showStart();requestAnimationFrame(loop);
+try{if(localStorage.getItem('grammon-patch')!==PATCH)openPatch()}catch(e){openPatch()}
 }
 </script></body></html>
