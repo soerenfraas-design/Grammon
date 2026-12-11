@@ -289,6 +289,7 @@ textarea.codebox{min-height:96px;resize:none;color:#fff;-webkit-user-select:text
       <span class="vtag">Version 7 · Abenteuer-Update</span>
       <p>Neu in diesem Update:</p>
       <div class="patch">
+        <div><b>🔄 Neues Spiel</b>Im Menü gibt es jetzt „Neues Spiel“. Damit startet man auf demselben Gerät (z. B. Schul-iPads) von vorn. Vorher kann man seinen Speichercode sichern und später weiterspielen.</div>
         <div><b>🗺️ Weltkarte & Questmarker</b>Im Menü gibt es eine Weltkarte mit allen Gebieten. Oben auf dem Bildschirm steht dein nächstes Ziel, und ein gelber Pfeil zeigt dir den Weg.</div>
         <div><b>🏝️ Geheimnisvolle Insel</b>Mit dem Ruderboot am Eismeer (nach Kapitänin Koralla) erreichst du eine geheime Insel: Dschungel mit goldenem Grammon, Wunschbrunnen (jeden Tag ein Wunsch), Höhle, Schätze und Geisterpirat Graubart als Bonusboss.</div>
         <div><b>✨ Geheimnisse & Umhänge</b>In jedem großen Gebiet glitzert in einer abgelegenen Ecke ein Geheimnis. Dort gibt es Umhänge für deine Figur, die es nirgendwo sonst gibt – z. B. Heldenumhang, Eismantel oder Königsmantel.</div>
@@ -350,8 +351,19 @@ textarea.codebox{min-height:96px;resize:none;color:#fff;-webkit-user-select:text
         <button class="go" id="rulesBtn">Regeln</button>
         <button class="go" id="loadBtnPad">Laden</button>
         <button class="go" id="patchBtn2">Patch Notes</button>
+        <button class="go alt" id="newBtn" style="grid-column:1/-1">Neues Spiel</button>
       </div>
       <button class="go alt" id="menuClose" style="max-width:20em;margin:16px auto 0">Zurück</button>
+    </div>
+    <div class="ov" id="newOv" hidden>
+      <h1 style="font-size:30px">Neues Spiel?</h1>
+      <p>Der aktuelle Spielstand auf diesem Gerät wird gelöscht, und das Spiel beginnt von vorn. Praktisch, wenn mehrere Kinder dasselbe iPad nutzen.</p>
+      <p><b style="color:#fff">Tipp:</b> Wer später weiterspielen will, sichert vorher seinen Speichercode. Damit lässt sich der Spielstand jederzeit wieder laden – auch auf einem anderen Gerät.</p>
+      <div class="menu">
+        <button class="go alt" id="newSave">Erst Speichercode sichern</button>
+        <button class="go" id="newYes">Ja, neues Spiel starten</button>
+      </div>
+      <button class="go alt" id="newNo" style="max-width:20em;margin:14px auto 0">Abbrechen</button>
     </div>
     <div class="ov" id="wmOv" hidden>
       <h1 style="font-size:30px">Weltkarte</h1>
@@ -1779,6 +1791,10 @@ $('achBtn').onclick=()=>{SFX.blip();if(st==='map'&&mon){renderAch();openOv('achO
 $('menuGrid').addEventListener('click',()=>{if(!$('menuOv').hidden){$('menuOv').hidden=true;st='map'}},true);
 $('menuBtn').onclick=()=>{SFX.blip();if(st==='map'&&mon){updDots();openOv('menuOv')}};
 $('menuClose').onclick=()=>closeOv('menuOv');
+$('newBtn').onclick=()=>{SFX.blip();if(st==='map'&&mon)openOv('newOv')};
+$('newNo').onclick=()=>closeOv('newOv');
+$('newSave').onclick=()=>{closeOv('newOv');$('saveBtn').onclick()};
+$('newYes').onclick=()=>{SFX.select();try{localStorage.removeItem(SAVE);localStorage.removeItem('grammon-sum')}catch(e){}$('newOv').hidden=true;closeAllOv();resetGame();for(const k in WL)delete WL[k];FOL.show=false;FOL.map='';$('qtip').hidden=true;hud();music('title');showStart()};
 $('wmBtn').onclick=()=>{SFX.blip();if(st==='map'&&mon){renderWorld();openOv('wmOv')}};$('wmClose').onclick=()=>closeOv('wmOv');
 $('invBtn2').onclick=()=>{SFX.blip();if(st==='map'&&mon){$('bagMsg').innerHTML='';renderBag();openOv('bagOv')}};
 $('optBtn').onclick=()=>{SFX.blip();if(st==='map'&&mon){renderOpt();openOv('optOv')}};$('optClose').onclick=()=>closeOv('optOv');
@@ -2005,6 +2021,7 @@ function startNG(){ng++;ngClears++;ALL.forEach(t=>t.beaten=false);REW.forEach((r
 function makeCharsKeep(){for(const id of MAPORDER){const m=MAPS[id];m.trainers.forEach(t=>{resetPatrol(t);t.dir=t.patrol?'right':'down'})}renderMap()}
 $('ngBtn').onclick=()=>{SFX.select();startNG()};
 $('keep').onclick=()=>{$('end').hidden=true;st='map';say(["Du kannst weiter trainieren und deinen Punktestand verbessern. Denk an „Speichern“!"])};
+function closeAllOv(){document.querySelectorAll('.ov').forEach(o=>{if(o.id!=='start')o.hidden=true});const d=$('dlg');if(d)d.hidden=true}
 function resetGame(){ITEMIDS.forEach(id=>inv[id]=0);opt={auto:1,diff:1,follow:1,quest:1};wishDay=0;avOwn=new Set();avSel={skin:1,style:0,hair:0,shirt:0,pat:0,pants:0,shoes:0,glass:0,cape:0};advBits=0;ng=0;ngClears=0;wins=0;bestStreak=0;coinsEarned=0;achBits=0;trailSel=0;hatSel=0;rewBits=0;achQ=[];TR.length=0;team=[];active=0;coins=0;mon=null;score=0;streak=0;right=0;total=0;hp=100;cool=0;stage=0;lvl=1;xp=0;sp=0;champion=false;resetSk();makeChars();setMap('school');P.x=6;P.y=15;P.dir='up';P.moving=false}
 $('again').onclick=()=>{try{localStorage.removeItem(SAVE)}catch(e){}resetGame();$('end').hidden=true;showStart();hud()};
 
@@ -2167,7 +2184,7 @@ function loop(t){
  }
  if(opt.quest&&st!=='start')drawQuest(t);
  requestAnimationFrame(loop);}
-const PATCH='7';
+const PATCH='7b';
 function openPatch(){const box=$('patchMons');if(box&&!box.childElementCount){['pferd','kicker','schnee','rentier'].forEach(id=>{const c=document.createElement('canvas');bigSprite(c,id+'0',id+'0',false);box.append(c)});box.append(document.createElement('br'))}$('patchOv').hidden=false;$('patchOv').scrollTop=0}
 $('patchBtn').onclick=()=>{SFX.select();openPatch()};
 $('patchClose').onclick=()=>{SFX.select();$('patchOv').hidden=true;if(st==='menu'&&$('start').hidden)st='map';try{localStorage.setItem('grammon-patch',PATCH)}catch(e){}};
